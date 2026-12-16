@@ -1,4 +1,5 @@
 // /pair and /pairings: announce who plays whom, and see who has not met yet.
+// Players in the same alliance never play each other.
 const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
 const S = require('./store');
 
@@ -21,13 +22,19 @@ const pair = new SlashCommandBuilder()
 
 const pairings = new SlashCommandBuilder()
   .setName('pairings')
-  .setDescription('Organiser only: see how many games each player has and who they have not played yet')
+  .setDescription('Organiser only: see how many games each player has and which opponents in other alliances they have not played yet')
   .setDefaultMemberPermissions(ORG);
 
 async function handlePair(i) {
   const a = i.options.getUser('player_a', true);
   const b = i.options.getUser('player_b', true);
   if (a.bot || b.bot || a.id === b.id) return S.say(i, 'Pick two different players.');
+
+  const roster = S.loadRoster();
+  const alA = roster[a.id]?.alliance;
+  if (alA && alA === roster[b.id]?.alliance) {
+    return S.say(i, `${roster[a.id].name} and ${roster[b.id].name} are both in the ${alA}. Alliances do not play against each other, so pick someone from another alliance.`);
+  }
 
   await i.guild.channels.fetch();
   const channel = i.guild.channels.cache.find((c) => c.name === CHANNEL_NAME && c.isTextBased());
@@ -65,12 +72,12 @@ async function handlePairings(i) {
   const rows = roster.map((r) => {
     const mine = matches.filter((m) => m.playerA.id === r.id || m.playerB.id === r.id);
     const played = new Set(mine.map((m) => (m.playerA.id === r.id ? m.playerB.id : m.playerA.id)));
-    const open = roster.filter((o) => o.id !== r.id && !played.has(o.id)).map((o) => o.name);
+    const open = roster.filter((o) => o.id !== r.id && o.alliance !== r.alliance && !played.has(o.id)).map((o) => o.name);
     return { name: r.name, games: mine.length, open };
   }).sort((x, y) => x.games - y.games || x.name.localeCompare(y.name));
   return S.say(
     i,
-    rows.map((r) => `${r.name}, ${r.games} ${r.games === 1 ? 'game' : 'games'}: ${r.open.length ? 'not yet played ' + r.open.join(', ') : 'has played everyone'}`).join('\n'),
+    rows.map((r) => `${r.name}, ${r.games} ${r.games === 1 ? 'game' : 'games'}: ${r.open.length ? 'not yet played ' + r.open.join(', ') : 'has played everyone outside their alliance'}`).join('\n'),
   );
 }
 
