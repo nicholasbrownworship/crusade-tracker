@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyrannic War Crusade</title>
 <style>
-  @font-face { font-family: "Cinzel"; font-weight: 600; font-display: swap; src: url(fonts/cinzel-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel"; font-weight: 800; font-display: swap; src: url(fonts/cinzel-latin-800-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel"; font-weight: 900; font-display: swap; src: url(fonts/cinzel-latin-900-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cinzel Decorative"; font-weight: 700; font-display: swap; src: url(fonts/cinzel-decorative-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Cinzel Decorative"; font-weight: 900; font-display: swap; src: url(fonts/cinzel-decorative-latin-900-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Stardos Stencil"; font-weight: 400; font-display: swap; src: url(fonts/stardos-stencil-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Stardos Stencil"; font-weight: 700; font-display: swap; src: url(fonts/stardos-stencil-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "IM Fell DW Pica"; font-weight: 400; font-display: swap; src: url(fonts/im-fell-dw-pica-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "IM Fell DW Pica"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/barlow-latin-400-italic.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
@@ -15,258 +18,279 @@
 
   :root {
     --infest: .22;
-    --bg: #101113;
-    --plate: #1a1c20;
-    --plate2: #23262b;
-    --line: #3a3426;
-    --brass: #b8964a;
-    --brass-dim: #6f5d33;
-    --parch: #e4dac0;
-    --muted: #a39d8a;
-    --vein: #c23fa5;
+    --bg: #0d0c0b; --iron: #1b1914; --iron2: #26231c; --line: #44391f;
+    --brass: #b8964a; --brass-dim: #6e5b2b;
+    --bone: #e8dfc4; --muted: #a79f88; --ink: #2a2014; --blood: #8f1a17;
     --defenders: #5b92ee; --invaders: #cc45b0; --raiders: #e07a30; --none: #6d6a5e;
-    --display: "Cinzel", "Trajan Pro", "Palatino Linotype", Georgia, serif;
+    --gothic: "Cinzel Decorative", "Trajan Pro", Georgia, serif;
+    --stencil: "Stardos Stencil", "Arial Narrow", Impact, sans-serif;
+    --old: "IM Fell DW Pica", "Palatino Linotype", Georgia, serif;
     --body: "Barlow", "Segoe UI", system-ui, sans-serif;
-    --slant: 34px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; color: var(--parch); font: 400 17px/1.55 var(--body);
+    margin: 0; color: var(--bone); font: 400 17px/1.55 var(--body); min-height: 100vh; overflow-x: hidden;
     background-color: var(--bg);
     background-image:
-      radial-gradient(900px 420px at 50% -8%, rgba(184,150,74,.10), transparent 70%),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px),
+      radial-gradient(900px 420px at 50% -6%, rgba(184,150,74,.10), transparent 70%),
+      linear-gradient(90deg, transparent 0 calc(50% - 600px), rgba(255,255,255,.015) calc(50% - 600px) calc(50% - 599px), transparent calc(50% - 599px) calc(50% + 599px), rgba(255,255,255,.015) calc(50% + 599px) calc(50% + 600px), transparent calc(50% + 600px)),
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
-    min-height: 100vh;
-  }
-  /* the creep: purple bleeding in from the corners, stronger as the campaign goes on */
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(700px 420px at 0% 100%, rgba(194,63,165, calc(.20 * var(--infest))), transparent 70%),
-      radial-gradient(700px 420px at 100% 100%, rgba(120,40,140, calc(.22 * var(--infest))), transparent 70%),
-      radial-gradient(500px 300px at 100% 0%, rgba(194,63,165, calc(.14 * var(--infest))), transparent 70%);
   }
   :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
   .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+  #creep { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  #creep .tyr { position: absolute; }
 
-  /* iron plates with brass corners and rivets */
+  /* ---- the hive fleet: flesh and bone growing over the plates ---- */
+  .tyr { position: absolute; z-index: 2; width: var(--w); height: calc(var(--w) * .7273); pointer-events: none;
+    background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 3px 5px rgba(0,0,0,.6)); }
+  .tyr.tl.f0 { background-image: var(--flesh0tl); }
+  .tyr.tr.f0 { background-image: var(--flesh0tr); }
+  .tyr.bl.f0 { background-image: var(--flesh0bl); }
+  .tyr.br.f0 { background-image: var(--flesh0br); }
+  .tyr.tl.f1 { background-image: var(--flesh1tl); }
+  .tyr.tr.f1 { background-image: var(--flesh1tr); }
+  .tyr.bl.f1 { background-image: var(--flesh1bl); }
+  .tyr.br.f1 { background-image: var(--flesh1br); }
+  .tyr.tl.f2 { background-image: var(--flesh2tl); }
+  .tyr.tr.f2 { background-image: var(--flesh2tr); }
+  .tyr.bl.f2 { background-image: var(--flesh2bl); }
+  .tyr.br.f2 { background-image: var(--flesh2br); }
+  .tyr.tl { top: calc(var(--w) * -.09); left: calc(var(--w) * -.09); }
+  .tyr.tr { top: calc(var(--w) * -.09); right: calc(var(--w) * -.09); }
+  .tyr.bl { bottom: calc(var(--w) * -.09); left: calc(var(--w) * -.09); }
+  .tyr.br { bottom: calc(var(--w) * -.09); right: calc(var(--w) * -.09); }
+  .claw { position: absolute; z-index: 4; width: var(--w); height: calc(var(--w) * .652); pointer-events: none;
+    background: var(--claw0) no-repeat 0 0 / 100% 100%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.65)); }
+  .claw.tr { top: calc(var(--w) * -.2); right: calc(var(--w) * .85); transform: scaleX(-1) rotate(-6deg); }
+  .claw.br { bottom: calc(var(--w) * -.3); right: calc(var(--w) * .85); transform: scale(-1, -1) rotate(-6deg); }
+  .claw.tl { top: calc(var(--w) * -.2); left: calc(var(--w) * .85); transform: rotate(-6deg); }
+  .claw.bl { bottom: calc(var(--w) * -.3); left: calc(var(--w) * .85); transform: scaleY(-1) rotate(-6deg); }
+
+  /* ---- iron plates with brass filigree ---- */
   .plate {
-    position: relative; overflow: hidden;
+    position: relative;
     background:
-      radial-gradient(circle at 9px 9px, #8d7740 1.6px, transparent 2.6px),
-      radial-gradient(circle at calc(100% - 9px) 9px, #8d7740 1.6px, transparent 2.6px),
-      radial-gradient(circle at 9px calc(100% - 9px), #8d7740 1.6px, transparent 2.6px),
-      radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #8d7740 1.6px, transparent 2.6px),
-      linear-gradient(180deg, #202328, #16181b);
-    border: 1px solid var(--line); border-radius: 3px;
-    box-shadow: inset 0 0 0 1px rgba(184,150,74,.12), inset 0 1px 0 rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.45);
+      var(--fil-tl) top 3px left 3px / 40px no-repeat, var(--fil-tr) top 3px right 3px / 40px no-repeat,
+      var(--fil-bl) bottom 3px left 3px / 40px no-repeat, var(--fil-br) bottom 3px right 3px / 40px no-repeat,
+      linear-gradient(180deg, #25231d, #15130f);
+    border: 2px solid var(--line);
+    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--brass-dim), 0 8px 22px rgba(0,0,0,.6);
   }
-  .plate > *:not(.vein) { position: relative; z-index: 1; }
-  svg.vein { overflow: visible; }
-  .vein { position: absolute; z-index: 0; width: min(46%, 120px); height: auto; pointer-events: none;
-    opacity: calc(.28 + .42 * var(--infest)); }
-  .vein.tl { top: 0; left: 0; }
-  .vein.tr { top: 0; right: 0; transform: scaleX(-1); }
-  .vein.bl { bottom: 0; left: 0; transform: scaleY(-1); }
-  .vein.br { bottom: 0; right: 0; transform: scale(-1, -1); }
-  .vein.big { width: 340px; opacity: .9; }
-  .dlg-head .vein, .mx-wrap .vein { width: 150px; }
-  path.grow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 2.6s cubic-bezier(.3,.6,.3,1) forwards; }
-  @keyframes grow { to { stroke-dashoffset: 0; } }
+  .plate > *:not(.tyr):not(.claw) { position: relative; z-index: 3; }
 
-  /* masthead */
-  .mast { position: relative; padding: 2.4rem 0 1.2rem; }
-  .mast .vein { position: absolute; top: -12px; right: -24px; transform: scaleX(-1); width: min(78vw, 380px); height: auto; opacity: .95; }
-  .mast h1 { position: relative; margin: 0; font: 900 clamp(2.3rem, 7.4vw, 4.8rem)/1 var(--display);
-    letter-spacing: .05em; text-transform: uppercase; color: var(--parch);
-    text-shadow: 0 2px 0 #000, 0 0 28px rgba(184,150,74,.25); max-width: 11em; }
-  .mast .threat { position: relative; margin: 1rem 0 0; display: inline-flex; align-items: center; gap: .7rem;
-    background: rgba(0,0,0,.45); border: 1px solid var(--line); border-left: 4px solid var(--vein);
-    padding: .35rem .9rem; border-radius: 2px; }
-  .mast .threat b { font: 800 .85rem var(--display); color: var(--vein); letter-spacing: .06em; }
-  .mast .threat span { color: var(--parch); }
-  .event { position: relative; margin-top: .9rem; }
-  .event b { font: 800 1.9rem/1 var(--display); color: var(--brass); }
+  /* ---- masthead ---- */
+  .mast { padding: 2.2rem 0 .4rem; }
+  .titleplate { padding: 2rem 2.4rem 1.6rem; }
+  .mast h1 { margin: 0; font: 900 clamp(2rem, 6.4vw, 4rem)/1.08 var(--gothic); letter-spacing: .03em; text-transform: uppercase;
+    color: var(--bone); text-shadow: 0 2px 0 #000, 0 0 22px rgba(184,150,74,.3); max-width: 15ch; }
+  .threat { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .8rem; padding: .35rem .9rem;
+    background: repeating-linear-gradient(135deg, rgba(184,150,74,.18) 0 8px, transparent 8px 16px), #0d0c0b;
+    border: 1px solid var(--brass-dim); border-left: 5px solid var(--blood); }
+  .threat b { font: 700 .85rem var(--stencil); letter-spacing: .08em; color: #d46a5f; text-transform: uppercase; }
+  .threat span { font: 400 1.02rem var(--old); color: var(--bone); }
+  .event { margin-top: .9rem; }
+  .event b { font: 700 1.7rem/1 var(--gothic); color: var(--brass); }
   .event span { color: var(--muted); margin-left: .5rem; }
-  .hazard { height: 8px; margin: .6rem 0 1.4rem; border-top: 1px solid #000; border-bottom: 1px solid #000;
-    background: repeating-linear-gradient(135deg, var(--brass) 0 12px, #15130e 12px 24px); opacity: .85; }
+  .hazard { height: 9px; margin: 1.3rem 0 1.5rem; border: 1px solid #000;
+    background: repeating-linear-gradient(135deg, var(--brass) 0 12px, #15130e 12px 24px); opacity: .8; }
 
-  h2.sec { display: flex; align-items: center; gap: .8rem; margin: 3.2rem 0 1.2rem;
-    font: 800 clamp(1.3rem, 3.5vw, 1.8rem)/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--parch); }
-  h2.sec::before { content: ""; width: 11px; height: 11px; background: var(--brass); transform: rotate(45deg); flex: none;
+  h2.sec { display: flex; align-items: center; gap: .9rem; margin: 3.4rem 0 1.3rem;
+    font: 700 clamp(1.2rem, 3.4vw, 1.7rem)/1.1 var(--gothic); letter-spacing: .05em; text-transform: uppercase; color: var(--bone); }
+  h2.sec::before { content: ""; width: 12px; height: 12px; background: var(--brass); transform: rotate(45deg); flex: none;
     box-shadow: 0 0 0 3px #15130e, 0 0 0 4px var(--brass-dim); }
-  h2.sec::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--brass-dim), transparent); }
+  h2.sec::after { content: ""; flex: 1; height: 3px; border-top: 1px solid var(--brass-dim); border-bottom: 1px solid var(--brass-dim); }
 
-  /* tabs */
-  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-  .tab { font: 700 .95rem var(--body); letter-spacing: .03em; color: var(--muted); background: var(--plate);
-    border: 1px solid var(--line); border-radius: 2px; padding: .4rem 1.1rem; cursor: pointer; }
-  .tab:hover { color: var(--parch); border-color: var(--brass-dim); }
-  .tab[aria-pressed="true"] { background: var(--brass); color: #15120a; border-color: var(--brass); }
+  /* ---- tabs and chips ---- */
+  .tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.4rem; }
+  .tab, .chip { font: 700 .92rem var(--stencil); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    background: linear-gradient(180deg, #26231c, #16140f); border: 1px solid var(--brass-dim); border-radius: 2px;
+    padding: .42rem 1.1rem; cursor: pointer; box-shadow: inset 0 0 0 2px #0d0c0b; }
+  .tab:hover, .chip:hover { color: var(--bone); border-color: var(--brass); }
+  .tab[aria-pressed="true"], .chip[aria-pressed="true"] { background: linear-gradient(180deg, #d1ac58, #a07f35); color: #15120a; border-color: #e1bf6e; }
+  .chip { display: inline-flex; gap: .5rem; align-items: center; }
+  .chip i { width: .7rem; height: .7rem; transform: rotate(45deg); background: var(--c, var(--none)); box-shadow: 0 0 0 1px #000; }
 
-  /* the front line */
-  .front { display: flex; min-height: 200px; margin: 0 calc(var(--slant) / 2 * -1) 0 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+  /* ---- the front line: banners hanging from a brass rod ---- */
+  .front { position: relative; display: flex; gap: 8px; padding-top: 26px; margin-bottom: 0; }
+  .rod { position: absolute; top: 4px; left: -14px; right: -14px; height: 16px; z-index: 5; border-radius: 8px;
+    background: linear-gradient(180deg, #e2c373, #a07d2a 45%, #5c4510); box-shadow: 0 4px 8px rgba(0,0,0,.6); }
+  .rod::before, .rod::after { content: ""; position: absolute; top: -6px; width: 26px; height: 28px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f0d48a, #a07d2a 60%, #5c4510); box-shadow: 0 3px 6px rgba(0,0,0,.6); }
+  .rod::before { left: -8px; } .rod::after { right: -8px; }
   .blade {
-    position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
-    padding: 1.2rem calc(var(--slant) + .6rem);
-    clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-    margin-right: calc(var(--slant) * -1 + 6px);
+    position: relative; flex: 1 1 0; min-width: 0; min-height: 250px; padding: 1.6rem 1.3rem 4.6rem;
     transition: flex-grow 1.1s cubic-bezier(.2,.8,.2,1);
-    color: #0c0b09; display: flex; flex-direction: column; justify-content: space-between;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+    color: #120c05; display: flex; flex-direction: column; justify-content: space-between;
     cursor: pointer; border: 0; text-align: left; font: inherit;
-    background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(0,0,0,.28)), repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 6px);
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,.35) 0, transparent 14px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.5));
+    background-blend-mode: normal; box-shadow: inset 0 0 40px rgba(0,0,0,.45);
   }
-  .blade > *:not(.vein) { position: relative; z-index: 1; }
-  .blade:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); padding-left: 1.5rem; }
-  .blade:last-child { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); margin-right: 0; padding-right: 1.5rem; }
-  .blade h2 { margin: 0; font: 900 1.35rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .blade .pts { font: 900 clamp(3rem, 9vw, 5.6rem)/.85 var(--display); }
-  .blade small { font: 700 .9rem var(--body); opacity: .8; }
-  .blade .vein { opacity: .8; width: 130px; }
-  .blade[aria-pressed="true"] { filter: brightness(1.12) saturate(1.1); }
-  .blade.dim { filter: saturate(.35) brightness(.65); }
-  .front-note { color: var(--muted); font-size: .95rem; margin: .9rem 0 0; min-height: 1.4em; }
+  .blade { filter: saturate(.72) brightness(.82); }
+  .blade h2 { margin: 0; font: 900 1.25rem/1.1 var(--gothic); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .blade .pts { font: 900 clamp(3rem, 9vw, 5.4rem)/.9 var(--gothic); }
+  .blade small { font: 700 .95rem var(--old); opacity: .85; }
+  .blade[aria-pressed="true"] { filter: brightness(1.14) saturate(1.1); }
+  .blade.dim { filter: saturate(.3) brightness(.6); }
+  .front > .tyr { z-index: 6; }
+  .front-note { color: var(--muted); font: italic 1.02rem var(--old); margin: .9rem 0 0; min-height: 1.4em; }
 
-  /* strategic points */
-  .strat { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-  .strat-card { padding: .9rem 1rem; }
-  .strat-card h3 { margin: 0 0 .6rem; font: 800 1.05rem var(--display); letter-spacing: .03em; }
-  .slots { display: flex; gap: .5rem; }
-  .slot { flex: 1; text-align: center; border: 1px dashed #5a4e32; border-radius: 2px; padding: .35rem 0;
-    font: 800 1.3rem/1 var(--display); color: var(--muted); background: rgba(0,0,0,.25); }
-  .slot small { display: block; font: 400 .72rem var(--body); margin-top: .15rem; }
-  .slot.won { border-style: solid; color: #0c0b09; box-shadow: 0 0 14px -2px currentColor; }
+  /* ---- strategic points ---- */
+  .strat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+  .strat-card { padding: 1rem 1.1rem 1rem; }
+  .strat-card h3 { margin: 0 0 .7rem; font: 700 .98rem var(--stencil); letter-spacing: .06em; text-transform: uppercase; padding-left: 1.2rem; }
+  .slots { display: flex; gap: .5rem; padding: 0 .9rem; }
+  .slot { flex: 1; text-align: center; border: 2px solid var(--brass-dim); border-radius: 50% / 40%; padding: .3rem 0;
+    font: 900 1.25rem/1 var(--gothic); color: var(--muted); background: #0d0c0b; }
+  .slot small { display: block; font: 400 .72rem var(--body); margin-top: .1rem; }
+  .slot.won { color: #120c05; border-color: #f0d48a; box-shadow: 0 0 14px -2px currentColor; }
 
-  /* controls */
-  .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.2rem; }
-  .chip { font: 700 .92rem var(--body); background: var(--plate); color: var(--parch); border: 1px solid var(--line);
-    border-radius: 2px; padding: .38rem .9rem; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
-  .chip i { width: .7rem; height: .7rem; transform: rotate(45deg); background: var(--c, var(--none)); }
-  .chip[aria-pressed="true"] { border-color: var(--brass); background: var(--plate2); }
+  /* ---- controls ---- */
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.4rem; }
   .controls .grow { flex: 1; min-width: 170px; }
-  input[type=search], select { width: 100%; background: #0d0e10; color: var(--parch); border: 1px solid var(--line);
+  input[type=search], select { width: 100%; background: #0d0c0b; color: var(--bone); border: 1px solid var(--brass-dim);
     border-radius: 2px; padding: .5rem .7rem; font: inherit; }
   select { width: auto; }
 
-  /* warbands */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1.1rem; }
-  .band { text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 1rem 1rem 1rem 1.4rem;
-    transition: transform .18s ease, border-color .18s ease; }
-  .band::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7px; background: var(--c, var(--none));
-    box-shadow: 0 0 12px -2px var(--c, transparent); z-index: 2; }
-  .band:hover { transform: translateY(-3px); border-color: var(--brass); }
-  .band h3 { margin: 0; font: 800 1.25rem/1.1 var(--display); letter-spacing: .02em; }
-  .band .who { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
-  .band .row { display: flex; align-items: end; justify-content: space-between; margin-top: .9rem; }
+  /* ---- warbands ---- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .band { text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 1.5rem 1.2rem 1.3rem; min-height: 190px;
+    transition: transform .18s ease; }
+  .band:hover { transform: translateY(-3px); }
+  .band:hover { border-color: var(--brass); }
+  .band .gem { position: absolute !important; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px; transform: rotate(45deg);
+    background: var(--c, var(--none)); border: 2px solid var(--brass); box-shadow: 0 0 10px -1px var(--c, transparent); z-index: 4 !important; }
+  .band h3 { margin: 0; font: 700 1.2rem/1.15 var(--gothic); letter-spacing: .02em; padding: 0 .4rem; }
+  .band .who { color: var(--muted); font: italic 1rem var(--old); margin: .25rem .4rem 0; }
+  .band .row { display: flex; align-items: end; justify-content: space-between; margin: 1rem .4rem 0; }
   .band .rec { color: var(--muted); font-size: .92rem; }
-  .band .big { font: 900 2.3rem/1 var(--display); color: var(--c, var(--parch)); }
-  .band .no-army { color: var(--muted); font-style: italic; font-size: .92rem; margin-top: .5rem; }
-  .band .ph { margin: -1rem -1rem .8rem -1.4rem; height: 150px; background: #0d0e10; border-bottom: 2px solid var(--brass-dim); }
+  .band .big { font: 900 2.2rem/1 var(--gothic); color: var(--c, var(--bone)); }
+  .band .no-army { color: var(--muted); font-style: italic; font-size: .92rem; margin: .5rem .4rem 0; }
+  .band .ph { margin: -.4rem .3rem .8rem; height: 150px; background: #0d0c0b; border: 2px solid var(--brass-dim); box-shadow: 0 0 0 1px #000; }
   .band .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pills { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
-  .pill { font: 800 .7rem var(--display); letter-spacing: .05em; background: rgba(0,0,0,.45); border: 1px solid var(--brass-dim);
+  .pills { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem .4rem 0; }
+  .pill { font: 700 .72rem var(--stencil); letter-spacing: .06em; background: #0d0c0b; border: 1px solid var(--brass-dim);
     color: var(--brass); border-radius: 2px; padding: .1rem .55rem; text-transform: uppercase; }
 
-  /* honors: wax-sealed commendations */
-  .honors { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.1rem; }
-  .honor { padding: 1rem 1rem 1rem 4.4rem; min-height: 120px; }
-  .honor .seal { position: absolute !important; left: 1rem; top: 1rem; width: 2.5rem; height: 2.5rem;
-    border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
-    background: radial-gradient(circle at 35% 30%, #c0577f, #7e1f3c 60%, #4a0f24);
-    box-shadow: 0 2px 6px rgba(0,0,0,.6), inset 0 0 0 3px rgba(0,0,0,.18); }
-  .honor .seal::after { content: ""; position: absolute; inset: 28%; border: 2px solid rgba(255,200,215,.35);
-    transform: rotate(45deg); border-radius: 2px; }
+  /* ---- parchment ---- */
+  .slip { filter: drop-shadow(0 5px 6px rgba(0,0,0,.6)); }
+  .parch {
+    position: relative; color: var(--ink); font-family: var(--old);
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='220' height='220' filter='url(%23p)'/></svg>"),
+      radial-gradient(130% 150% at 28% 18%, #e4d7ab, #cdbb86 68%, #b09c68);
+    box-shadow: inset 0 0 38px rgba(110,70,20,.5);
+    clip-path: polygon(0 4%, 2% 0, 6% 3%, 11% 0, 17% 2.5%, 24% 0, 32% 3%, 40% 0, 49% 2.5%, 57% 0, 66% 3%, 74% 0, 83% 2.5%, 91% 0, 96% 3%, 100% 0,
+      100% 95%, 97% 100%, 91% 96.5%, 84% 100%, 76% 96%, 67% 100%, 58% 96.5%, 49% 100%, 40% 96%, 31% 100%, 22% 96.5%, 13% 100%, 6% 96%, 0 100%);
+  }
+  .seal { position: relative; display: block; width: 46px; height: 46px; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+    background: radial-gradient(circle at 35% 30%, #c4382f, #7a1412 60%, #480908);
+    box-shadow: 0 2px 4px rgba(0,0,0,.55), inset 0 0 0 4px rgba(0,0,0,.14), inset 0 0 9px rgba(255,170,150,.28); }
+  .seal::after { content: ""; position: absolute; inset: 24%; border: 2px solid rgba(255,190,170,.4); transform: rotate(45deg); border-radius: 2px; }
+
+  /* honors: purity seals */
+  .honors { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.3rem; }
+  .honor { padding: 1.3rem 1rem 1.3rem 5.2rem; min-height: 120px; }
+  .honor .seal { position: absolute; left: 1rem; top: 1rem; z-index: 2; }
+  .honor .ribbon { position: absolute; left: 1.45rem; top: 3.1rem; width: 14px; height: 44px; background: #8f1a17; z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
   .honor.manual .seal { background: radial-gradient(circle at 35% 30%, #e2c373, #a07d2a 60%, #5c4510); }
   .honor.manual .seal::after { border-color: rgba(255,245,200,.5); }
-  .honor.manual { border-color: var(--brass-dim); }
-  .honor h3 { margin: 0; font: 800 1.1rem/1.15 var(--display); letter-spacing: .04em; text-transform: uppercase; }
-  .honor .who { font: 700 1.1rem var(--body); margin-top: .3rem; }
-  .honor p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+  .honor h3 { margin: 0; font: 700 .98rem/1.2 var(--gothic); letter-spacing: .04em; text-transform: uppercase; color: #3b2a12; }
+  .honor .who { font: 400 1.25rem/1.2 var(--old); font-weight: 700; margin-top: .3rem; }
+  .honor p { margin: .25rem 0 0; font: italic 1rem/1.3 var(--old); color: #5a4630; }
 
-  /* ledger */
-  .mx-wrap { overflow-x: auto; }
-  table.mx { border-collapse: separate; border-spacing: 3px; margin: .8rem; }
+  /* ---- ledger ---- */
+  .mx-wrap { overflow-x: auto; padding: .6rem; }
+  table.mx { border-collapse: separate; border-spacing: 3px; margin: .8rem 1rem; }
   table.mx th { font: 700 .95rem var(--body); padding: 0 .35rem; white-space: nowrap; text-align: right; }
   table.mx thead th { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 5.4rem; vertical-align: bottom; }
   table.mx td { width: 2.6rem; min-width: 2.6rem; height: 2.1rem; text-align: center; border-radius: 2px;
-    background: rgba(0,0,0,.35); font: 700 .92rem var(--body); }
+    background: rgba(0,0,0,.4); font: 700 .92rem var(--body); }
   table.mx td.self { background: repeating-linear-gradient(45deg, #2a2618 0 3px, transparent 3px 7px); }
   table.mx td.W { background: rgba(110,190,120,.2); color: #86d792; }
   table.mx td.L { background: rgba(224,110,100,.2); color: #e88b83; }
-  table.mx td.D { background: rgba(163,157,138,.2); color: var(--parch); }
+  table.mx td.D { background: rgba(163,157,138,.2); color: var(--bone); }
   table.mx td.M { background: rgba(184,150,74,.2); }
-  .mx-note { color: var(--muted); font-size: .92rem; margin: .7rem 0 0; }
+  .mx-note { color: var(--muted); font: italic 1rem var(--old); margin: .8rem 0 0; }
 
-  /* vox transmissions */
-  .feed { display: grid; gap: .9rem; }
-  .report { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .2rem 1rem; align-items: center; padding: .8rem 1rem .8rem 0; }
-  .report .n { font: 900 1.6rem var(--display); color: var(--brass); text-align: center; border-right: 1px solid var(--line);
-    align-self: stretch; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.3); }
-  .report .line { font: 800 1.25rem/1.15 var(--display); letter-spacing: .02em; }
-  .report .line .vs { font: 400 .95rem var(--body); color: var(--muted); margin: 0 .45rem; letter-spacing: 0; }
-  .report .line .w { color: var(--c); }
-  .report .meta { color: var(--muted); font-size: .9rem; text-align: right; }
-  .report .note { grid-column: 2 / 4; margin: .5rem 0 0; padding-left: .9rem; border-left: 3px solid var(--vein);
-    font-style: italic; color: #d4cab0; }
-  .empty { border: 1px dashed #5a4e32; border-radius: 3px; padding: 1.4rem; color: var(--muted); background: rgba(0,0,0,.25); }
+  /* ---- dispatches ---- */
+  .feed { display: grid; gap: 1.1rem; }
+  .report { display: grid; grid-template-columns: 4.4rem 1fr auto; gap: .1rem 1rem; align-items: center; padding: 1rem 1.4rem 1rem 1rem; }
+  .report .n { position: relative; width: 56px; height: 56px; display: grid; place-items: center; }
+  .report .n .seal { position: absolute; inset: 0; width: 56px; height: 56px; }
+  .report .n b { position: relative; z-index: 1; font: 900 1.25rem var(--gothic); color: #3a0a08; text-shadow: 0 1px 0 rgba(255,170,150,.4); }
+  .report .line { font: 400 1.5rem/1.15 var(--old); }
+  .report .line .vs { font: italic 1.02rem var(--old); color: #5a4630; margin: 0 .45rem; }
+  .report .line .w { font-weight: 700; color: var(--c); border-bottom: 2px solid currentColor; }
+  .report .meta { color: #5a4630; font: italic .98rem/1.3 var(--old); text-align: right; }
+  .report .note { grid-column: 2 / 4; margin: .5rem 0 0; padding-left: .9rem; border-left: 3px solid #8f1a17; font: italic 1.08rem/1.35 var(--old); color: #3d2e1a; }
+  .empty { border: 1px dashed var(--brass-dim); padding: 1.4rem; color: var(--muted); background: rgba(0,0,0,.3); font: italic 1.05rem var(--old); }
 
-  .how { margin: 3.4rem 0 4rem; padding: 1.3rem 1.5rem; }
-  .how h2 { margin: 0 0 .6rem; font: 800 1.3rem var(--display); letter-spacing: .05em; text-transform: uppercase; }
-  .how code { background: rgba(0,0,0,.45); border: 1px solid var(--line); padding: .05rem .45rem; border-radius: 2px; color: var(--brass); }
-  .how p { margin: .4rem 0; max-width: 68ch; }
+  .how { margin: 3.6rem 0 5rem; padding: 1.6rem 2rem; }
+  .how h2 { margin: 0 0 .6rem; font: 700 1.2rem var(--gothic); letter-spacing: .05em; text-transform: uppercase; }
+  .how code { background: #0d0c0b; border: 1px solid var(--brass-dim); padding: .05rem .45rem; border-radius: 2px; color: var(--brass); }
+  .how p { margin: .4rem 0; max-width: 66ch; }
 
-  /* dialog */
-  dialog { border: 1px solid var(--brass-dim); background: linear-gradient(180deg, #202328, #141518); color: var(--parch);
-    border-radius: 3px; padding: 0; width: min(660px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem);
-    box-shadow: 0 0 0 1px #000, 0 0 0 4px #15130e, 0 0 0 5px var(--brass-dim), 0 20px 60px rgba(0,0,0,.7); }
-  dialog::backdrop { background: rgba(6,5,8,.82); }
-  .dlg-head { padding: 1.4rem 1.5rem 1rem; border-top: 8px solid var(--c, var(--none)); position: relative; overflow: hidden; }
-  .dlg-head > *:not(.vein):not(.dlg-x) { position: relative; z-index: 1; }
-  .dlg-head h2 { margin: 0; font: 900 clamp(1.5rem, 5vw, 2.1rem)/1.1 var(--display); letter-spacing: .03em; max-width: 80%; }
-  .dlg-head p { margin: .3rem 0 0; color: var(--muted); }
-  .dlg-x { position: absolute; top: .9rem; right: .9rem; background: #0d0e10; color: var(--parch);
-    border: 1px solid var(--line); border-radius: 2px; padding: .3rem .8rem; cursor: pointer; font: 700 .9rem var(--body); z-index: 2; }
-  .dlg-body { padding: 0 1.5rem 1.5rem; overflow: auto; max-height: calc(100vh - 14rem); }
+  /* ---- dialog ---- */
+  dialog { border: 2px solid var(--line); color: var(--bone); padding: 0; width: min(670px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: visible;
+    background:
+      var(--fil-tl) top 3px left 3px / 40px no-repeat, var(--fil-tr) top 3px right 3px / 40px no-repeat,
+      var(--fil-bl) bottom 3px left 3px / 40px no-repeat, var(--fil-br) bottom 3px right 3px / 40px no-repeat,
+      linear-gradient(180deg, #25231d, #14120e);
+    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--brass-dim), 0 24px 60px rgba(0,0,0,.8); }
+  dialog::backdrop { background: rgba(5,4,6,.85); }
+  .dlg-head { padding: 1.9rem 2rem 1rem; position: relative; border-top: 10px solid var(--c, var(--none)); }
+  .dlg-head > *:not(.tyr):not(.claw):not(.dlg-x) { position: relative; z-index: 3; }
+  .dlg-head h2 { margin: 0; font: 900 clamp(1.4rem, 5vw, 2rem)/1.1 var(--gothic); letter-spacing: .03em; max-width: 78%; }
+  .dlg-head p { margin: .3rem 0 0; color: var(--muted); font: italic 1.05rem var(--old); }
+  .dlg-x { position: absolute; top: 1.2rem; right: 1.2rem; z-index: 6; background: #0d0c0b; color: var(--bone);
+    border: 1px solid var(--brass-dim); padding: .3rem .8rem; cursor: pointer; font: 700 .85rem var(--stencil); letter-spacing: .06em; text-transform: uppercase; }
+  .dlg-body { padding: 0 2rem 1.8rem; overflow: auto; max-height: calc(100vh - 14rem); }
   .dlg-photo { width: 100%; max-height: 340px; object-fit: cover; display: block; border: 2px solid var(--brass-dim); margin: .2rem 0 1rem; }
   .stats { display: flex; gap: 1.8rem; margin: .4rem 0 1rem; }
-  .stats div b { display: block; font: 900 2rem/1 var(--display); color: var(--brass); }
+  .stats div b { display: block; font: 900 1.9rem/1 var(--gothic); color: var(--brass); }
   .stats div span { color: var(--muted); font-size: .88rem; }
-  .btn { display: inline-block; background: var(--brass); color: #15120a; font-weight: 700; text-decoration: none; padding: .55rem 1.1rem; border-radius: 2px; }
-  .btn:hover { background: #d1ab58; }
+  .btn { display: inline-block; background: linear-gradient(180deg, #d1ac58, #a07f35); color: #15120a; font: 700 .9rem var(--stencil); letter-spacing: .06em;
+    text-transform: uppercase; text-decoration: none; padding: .6rem 1.2rem; border: 1px solid #e1bf6e; }
   .chars { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; }
-  .chars span { background: rgba(0,0,0,.4); border: 1px solid var(--line); border-radius: 2px; padding: .15rem .6rem; }
+  .chars span { background: rgba(0,0,0,.4); border: 1px solid var(--line); padding: .15rem .6rem; font-family: var(--old); }
   .hist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .5rem; }
-  .hist li { display: flex; justify-content: space-between; gap: 1rem; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 2px; padding: .5rem .8rem; }
-  .hist .res { font: 800 1.1rem var(--display); }
+  .hist li { display: flex; justify-content: space-between; gap: 1rem; background: rgba(0,0,0,.35); border: 1px solid var(--line); padding: .5rem .8rem; }
+  .hist .res { font: 900 1.1rem var(--gothic); }
   .res.W { color: #86d792; } .res.L { color: #e88b83; } .res.D { color: var(--muted); }
   .err { color: #e88b83; }
 
   @media (max-width: 760px) {
-    :root { --slant: 18px; }
-    .front { flex-direction: column; margin-right: 0; min-height: 0; filter: none; }
-    .blade, .blade:first-child, .blade:last-child { clip-path: none; margin: 0 0 6px; padding: .9rem 1.1rem; flex: none !important; min-height: 104px; border-radius: 3px; }
-    .report { grid-template-columns: 2.8rem 1fr; }
+    .titleplate { padding: 1.5rem 1.3rem 1.2rem; }
+    .front { flex-direction: column; padding-top: 0; }
+    .rod, .front > .tyr, .claw { display: none; }
+    .titleplate .tyr { --w: 80px !important; }
+    .blade { flex: none !important; min-height: 130px; padding: 1.1rem 1.2rem 3.2rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+    .report { grid-template-columns: 3.6rem 1fr; }
     .report .meta { grid-column: 2; text-align: left; }
     .report .note { grid-column: 2; }
-    .mast .vein { opacity: .6; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .blade, .band { transition: none; } html { scroll-behavior: auto; }
-    path.grow { animation: none; stroke-dashoffset: 0; }
-  }
+  @media (prefers-reduced-motion: reduce) { .blade, .band { transition: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="veindefs"></defs></svg>
+<div id="creep" aria-hidden="true"></div>
 <div class="wrap">
   <header class="mast">
-    <svg class="vein big" id="mastvein" viewBox="0 0 260 200" aria-hidden="true"></svg>
-    <h1 id="title">Tyrannic War Crusade</h1>
-    <div class="threat"><b>Threat level</b><span id="threat">Quiet</span></div>
-    <div class="event" id="event"></div>
-    <p id="subtitle" style="color:var(--muted);margin:.6rem 0 0"></p>
+    <div class="titleplate plate">
+      <div id="mastgrow" style="display:contents"></div>
+      <h1 id="title">Tyrannic War Crusade</h1>
+      <div class="threat"><b>Threat level</b><span id="threat">Quiet</span></div>
+      <div class="event" id="event"></div>
+      <p id="subtitle" style="color:var(--muted);margin:.6rem 0 0"></p>
+    </div>
   </header>
   <div class="hazard" aria-hidden="true"></div>
 
@@ -282,6 +306,7 @@
 <dialog id="dlg" aria-label="Warband details"></dialog>
 
 <script>
+
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
   (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -389,8 +414,7 @@ function buildFront() {
       aria-label="Filter to ${esc(a)}">
       <h2>${esc(a)}</h2>
       <div><div class="pts" data-pts>0</div><small>Campaign points</small></div>
-      ${vein('blade' + a, LEVEL, true, ['br'])}
-    </button>`).join('');
+    </button>`).join('') + '<span class="rod" aria-hidden="true"></span>' + tyr('rodR', LEVEL, { force: true, corners: ['tr'], w: 150 }) + tyr('rodL', LEVEL, { force: LEVEL > 0.55, corners: ['tl'], w: 110 });
   el.querySelectorAll('.blade').forEach((b) =>
     b.addEventListener('click', () => { state.alliance = state.alliance === b.dataset.a ? null : b.dataset.a; update(); }));
 }
@@ -436,7 +460,7 @@ function renderStrat() {
       const v = cfg.strategicPointsByPhase[i];
       return `<div class="slot ${won ? 'won' : ''}" ${won ? `style="background:${colorOf(a)};border-color:${colorOf(a)}"` : ''}>${v}<small>${esc(p.name)}</small></div>`;
     }).join('');
-    return `<div class="strat-card plate">${vein('strat' + a, LEVEL)}<h3 style="color:${colorOf(a)}">${esc(a)}: ${S.strategic[a]} strategic</h3><div class="slots">${slots}</div></div>`;
+    return `<div class="strat-card plate">${tyr('strat' + a, LEVEL, { w: 90 })}<h3 style="color:${colorOf(a)}">${esc(a)}: ${S.strategic[a]} strategic</h3><div class="slots">${slots}</div></div>`;
   }).join('');
 }
 
@@ -484,11 +508,11 @@ function computeHonors(plist, canon) {
 function renderHonors() {
   const el = document.getElementById('honors');
   if (!S.honors.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">Honors appear once games are reported: Warlord, Unbeaten, Hot streak and more. Painting awards are added by hand.</div>'; return; }
-  el.innerHTML = S.honors.map((h) => `<div class="honor plate ${h.manual ? 'manual' : ''}">
-    ${vein('honor' + h.title, LEVEL)}<span class="seal" aria-hidden="true"></span>
+  el.innerHTML = S.honors.map((h) => `<div class="slip"><div class="honor parch ${h.manual ? 'manual' : ''}">
+    <span class="seal" aria-hidden="true"></span><span class="ribbon" aria-hidden="true"></span>
     <h3>${esc(h.title)}</h3>
-    <div class="who">${h.who.map((p) => `<span style="color:${colorVar(p.rec && p.rec.alliance)}">${esc(p.name)}</span>`).join(', ')}</div>
-    <p>${esc(h.why)}</p></div>`).join('');
+    <div class="who">${h.who.map((p) => `<span style="color:${p.rec && p.rec.alliance ? shade(colorOf(p.rec.alliance), .62) : 'inherit'}">${esc(p.name)}</span>`).join(', ')}</div>
+    <p>${esc(h.why)}</p></div></div>`).join('');
 }
 const honorsFor = (key) => (S.honors || []).filter((h) => h.who.some((p) => p.key === key));
 
@@ -514,64 +538,96 @@ function renderMatrix() {
     return `<td class="${cls}" title="${esc(a.name)} vs ${esc(b.name)}">${esc(txt)}</td>`;
   }).join('')}</tr>`).join('');
   const total = ps.length * (ps.length - 1) / 2;
-  el.innerHTML = `<div class="mx-wrap plate">${vein('matrix', LEVEL, true, ['tr'])}<table class="mx"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+  el.innerHTML = `<div class="mx-wrap plate">${tyr('matrix', LEVEL, { force: true, corners: ['tr'], w: 120 })}<table class="mx"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="mx-note">${met} of ${total} possible pairings played. Each cell shows the row player's result against the column player. Empty cells have not met yet.</p>`;
 }
 
 
-/* ---------- the infestation ---------- */
+/* ---------- the hive fleet ---------- */
 function seeded(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
 function hashStr(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const dataUri = (svg) => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
 
-// A vein system growing from the top-left corner of a 260x200 box.
-function veinMarkup(seed, animate) {
-  const r = seeded(seed), segs = [], nodes = [];
-  function branch(x, y, ang, len, w, depth, delay) {
-    const pts = [[x, y]]; let a = ang;
-    const steps = Math.max(3, Math.round(len / 14));
-    for (let i = 0; i < steps; i++) {
-      a += (r() - 0.5) * 0.9;
-      x += Math.cos(a) * 14; y += Math.sin(a) * 14;
-      pts.push([x, y]);
-      if (depth < 3 && i > 1 && r() < 0.22) branch(x, y, a + (r() < .5 ? -1 : 1) * (0.5 + r() * 0.7), len * 0.55, w * 0.62, depth + 1, delay + i * 0.06);
-    }
-    segs.push({ pts, w, depth, delay });
-    nodes.push({ x: pts[pts.length - 1][0], y: pts[pts.length - 1][1], r: 1.6 + w * 0.7 });
-  }
-  const roots = 3 + Math.floor(r() * 2);
-  for (let k = 0; k < roots; k++) branch(-6, -6 + k * 5, 0.25 + k * 0.38 + r() * 0.2, 150 + r() * 70, 5.2 - k * 0.5, 0, k * 0.15);
-  const d = (pts) => 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
-  let out = '';
-  segs.forEach((s) => {
-    const cls = animate ? ` class="grow" style="animation-delay:${(s.delay + s.depth * 0.5).toFixed(2)}s" pathLength="1"` : '';
-    const dd = d(s.pts);
-    out += `<path d="${dd}" fill="none" stroke="#c23fa5" stroke-opacity=".28" stroke-width="${(s.w * 3).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"${cls}/>`;
-    out += `<path d="${dd}" fill="none" stroke="#3a1138" stroke-width="${s.w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"${cls}/>`;
-    out += `<path d="${dd}" fill="none" stroke="#e06cc0" stroke-opacity=".7" stroke-width="${Math.max(.7, s.w * 0.28).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"${cls}/>`;
-  });
-  nodes.forEach((n) => { out += `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="#e06cc0" opacity=".85"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(n.r * 2.6).toFixed(1)}" fill="#c23fa5" opacity=".18"/>`; });
-  for (let i = 0; i < 9; i++) out += `<circle cx="${(r() * 250).toFixed(0)}" cy="${(r() * 190).toFixed(0)}" r="${(0.6 + r() * 1.3).toFixed(1)}" fill="#e06cc0" opacity="${(0.2 + r() * 0.4).toFixed(2)}"/>`;
-  return out;
+// Wet flesh: a lumpy mass lit like skin. Rendered once to a cached image, so the page stays fast.
+function fleshSVG(seed, corner) {
+  const fx = corner === 'tr' || corner === 'br', fy = corner === 'bl' || corner === 'br';
+  const tf = `translate(${fx ? 340 : 0},${fy ? 220 : 0}) scale(${fx ? -1 : 1},${fy ? -1 : 1})`;
+  const r = seeded(seed), j = (s) => s.replace(/-?\d+(\.\d+)?/g, (n) => (+n + (r() - .5) * 18).toFixed(1));
+  const bump = (0.016 + r() * 0.01).toFixed(3), warp = (0.02 + r() * 0.012).toFixed(3);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 440 320" width="440" height="320">
+  <defs>
+   <radialGradient id="g" cx="25%" cy="25%" r="90%"><stop offset="0" stop-color="#85304f"/><stop offset=".5" stop-color="#58193d"/><stop offset="1" stop-color="#240a1f"/></radialGradient>
+   <filter id="f" filterUnits="userSpaceOnUse" x="-160" y="-160" width="700" height="520" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="${warp}" numOctaves="3" seed="${seed % 90}" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="30" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency="${bump}" numOctaves="2" seed="${(seed * 7) % 90}" result="bump"/>
+    <feDiffuseLighting in="bump" surfaceScale="3" diffuseConstant="1" lighting-color="#e8a9c0" result="diff"><feDistantLight azimuth="230" elevation="58"/></feDiffuseLighting>
+    <feComposite in="diff" in2="shape" operator="in" result="diffIn"/>
+    <feBlend in="shape" in2="diffIn" mode="multiply" result="shaded"/>
+    <feSpecularLighting in="bump" surfaceScale="3" specularConstant=".42" specularExponent="36" lighting-color="#ffd9e6" result="spec"><fePointLight x="60" y="20" z="160"/></feSpecularLighting>
+    <feComposite in="spec" in2="shape" operator="in" result="specIn"/>
+    <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+   </filter>
+  </defs>
+  <g filter="url(#f)" fill="url(#g)"><g transform="${tf}">
+   <path d="${j('M-30,-30 L250,-30 C245,10 220,30 196,40 C170,52 190,86 150,92 C118,98 112,128 82,134 C56,140 50,176 24,196 C10,208 -6,214 -30,214 Z')}"/>
+   <path d="${j('M196,40 C230,58 262,52 292,86 C300,106 280,118 256,112 C232,106 210,86 196,40 Z')}"/>
+   <path d="${j('M82,134 C60,168 70,206 104,226 C120,236 140,226 128,204 C112,176 112,154 82,134 Z')}"/>
+   <path d="${j('M150,92 C190,100 214,122 236,160 C246,180 226,190 208,176 C186,158 168,130 150,92 Z')}"/>
+  </g></g>
+  <g transform="${tf}"><g fill="none" stroke="#14060f" stroke-width="3" stroke-linecap="round" opacity=".55">
+   <path d="${j('M40,20 C90,30 120,60 150,92')}"/><path d="${j('M10,60 C60,72 90,100 118,130')}"/><path d="${j('M80,0 C130,14 170,34 200,60')}"/><path d="${j('M20,110 C50,120 70,146 80,176')}"/>
+  </g></g></svg>`;
 }
-const VEIN_COUNT = 4;
-function injectVeinSymbols() {
-  let defs = '';
-  for (let i = 0; i < VEIN_COUNT; i++) defs += `<symbol id="v${i}" viewBox="0 0 260 200" overflow="visible">${veinMarkup(101 + i * 17, false)}</symbol>`;
-  document.getElementById('veindefs').innerHTML = defs;
+// Bone talons.
+function clawSVG() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 230 150" width="230" height="150">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ead0"/><stop offset=".55" stop-color="#cdbf99"/><stop offset="1" stop-color="#5f5539"/></linearGradient></defs>
+  <g stroke="#17120a" stroke-width="2.5" stroke-linejoin="round" fill="url(#b)">
+   <path d="M0,70 C20,24 76,8 140,34 C104,34 62,50 38,90 C28,104 8,104 0,70 Z"/>
+   <path d="M22,96 C40,52 94,40 168,74 C126,68 84,82 60,116 C50,128 30,126 22,96 Z"/>
+   <path d="M44,48 C66,10 118,-4 184,6 C146,16 110,30 84,58 C74,70 52,72 44,48 Z"/>
+  </g>
+  <g fill="none" stroke="#fff6dc" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
+   <path d="M18,64 C40,32 82,18 124,32"/><path d="M36,94 C56,64 96,54 140,70"/><path d="M60,44 C84,18 122,10 160,12"/></g></svg>`;
 }
-const CORNERS = ['tl', 'tr', 'bl', 'br'];
-function vein(key, level, force, corners) {
+function filigreeSVG(sx, sy) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" width="90" height="90"><g transform="translate(${sx < 0 ? 90 : 0},${sy < 0 ? 90 : 0}) scale(${sx},${sy})" fill="none" stroke="#b08d3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M4,86 L4,22 C4,10 12,4 24,4 L86,4"/><path d="M14,76 L14,28 C14,22 18,14 28,14 L76,14" stroke-width="1.6" stroke="#7a6530"/>
+   <path d="M24,24 C34,24 40,30 38,40 C36,48 28,50 24,44 C20,38 26,32 32,36" stroke-width="2.2"/>
+   <path d="M4,50 C14,46 14,58 6,60" stroke-width="2"/><path d="M50,4 C46,14 58,14 60,6" stroke-width="2"/>
+   <circle cx="24" cy="24" r="3.2" fill="#d4ae52" stroke="none"/></g></svg>`;
+}
+function installArt() {
+  const st = document.documentElement.style;
+  [11, 23, 37].forEach((sd, i) => ['tl', 'tr', 'bl', 'br'].forEach((c) => st.setProperty('--flesh' + i + c, dataUri(fleshSVG(sd, c)))));
+  st.setProperty('--claw0', dataUri(clawSVG()));
+  st.setProperty('--fil-tl', dataUri(filigreeSVG(1, 1)));
+  st.setProperty('--fil-tr', dataUri(filigreeSVG(-1, 1)));
+  st.setProperty('--fil-bl', dataUri(filigreeSVG(1, -1)));
+  st.setProperty('--fil-br', dataUri(filigreeSVG(-1, -1)));
+}
+// Place a growth on a panel. The higher the level, the more panels are touched and the bigger it gets.
+function tyr(key, level, o = {}) {
   const h = hashStr(key);
-  const cs = corners || ['tr', 'br'];
-  const odds = 0.15 + 0.8 * level;
-  if (!force && (h % 1000) / 1000 > odds) return '';
-  return `<svg class="vein ${cs[(h >> 3) % cs.length]}" viewBox="0 0 260 200" aria-hidden="true"><use href="#v${(h >> 5) % VEIN_COUNT}"/></svg>`;
+  if (!o.force && (h % 1000) / 1000 > 0.1 + 0.8 * level) return '';
+  const cs = o.corners || ['tr', 'br'];
+  const c = cs[(h >> 3) % cs.length];
+  const w = Math.round((o.w || 110) * (0.75 + 0.55 * level));
+  const claw = o.claws !== false && level > 0.4 && ((h >> 7) % 3 !== 0)
+    ? `<span class="claw ${c}" style="--w:${Math.round(w * 0.8)}px"></span>` : '';
+  return `<span class="tyr ${c} f${(h >> 5) % 3}" style="--w:${w}px"></span>${claw}`;
+}
+function shade(hex, f) { // darken a #rrggbb colour so it reads as ink on parchment
+  const n = parseInt(hex.replace('#', ''), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f));
+  return `rgb(${c.join(',')})`;
 }
 let LEVEL = 0.2;
 function threatInfo() {
   const lv = cfg.threatLevels || ['Quiet', 'Rising', 'Critical', 'Overrun'];
   const phase = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : -1;
-  let idx = phase < 0 ? 0 : phase;                   // 0..2
+  let idx = phase < 0 ? 0 : phase;
   if (cfg.finaleWinner) idx = 3;
   LEVEL = [0.22, 0.5, 0.8, 1][Math.min(idx, 3)];
   return lv[Math.min(idx, lv.length - 1)];
@@ -612,7 +668,7 @@ function renderBands() {
   if (!list.length) { el.innerHTML = '<div class="empty">Nobody matches that filter. Clear the search or pick Everyone.</div>'; return; }
   el.innerHTML = list.map(({ p, st }) => `
     <button class="band plate" data-k="${esc(p.key)}" style="--c:${colorVar(p.rec.alliance)}">
-      ${vein('band' + p.key, LEVEL)}
+      <span class="gem" aria-hidden="true"></span>${tyr('band' + p.key, LEVEL, { w: 105 })}
       ${p.rec.photo ? `<div class="ph"><img src="${esc(p.rec.photo)}" alt="${esc(p.rec.armyName || p.name)} army" loading="lazy" decoding="async"></div>` : ''}
       <h3>${esc(p.rec.armyName || p.name)}</h3>
       <div class="who">${esc(p.name)}${p.rec.faction ? ' plays ' + esc(p.rec.faction) : ''}</div>
@@ -640,10 +696,10 @@ function renderFeed() {
     const line = m.winner === null
       ? `<span>${esc(disp(a))}</span><span class="vs">drew with</span><span>${esc(disp(b))}</span>`
       : (() => { const l = m.winner === a ? b : a;
-          return `<span class="w" style="--c:${colorVar(alOf(m.winner))}">${esc(disp(m.winner))}</span><span class="vs">defeated</span><span>${esc(disp(l))}</span>`; })();
-    return `<article class="report plate"><div class="n">${esc(m.id)}</div><div class="line">${line}</div>
+          return `<span class="w" style="--c:${alOf(m.winner) ? shade(colorOf(alOf(m.winner)), .62) : 'inherit'}">${esc(disp(m.winner))}</span><span class="vs">defeated</span><span>${esc(disp(l))}</span>`; })();
+    return `<div class="slip"><article class="report parch"><div class="n"><span class="seal" aria-hidden="true"></span><b>${esc(m.id)}</b></div><div class="line">${line}</div>
       <div class="meta">${esc(m.size)} points, ${esc((m.missions || []).join(' / ') || 'no mission listed')}<br>${esc(cfg.phases[m.phase].name)}, ${esc(d)}</div>
-      ${(m.notes || []).map((x) => `<p class="note">${esc(x)}</p>`).join('')}</article>`;
+      ${(m.notes || []).map((x) => `<p class="note">${esc(x)}</p>`).join('')}</article></div>`;
   }).join('');
 }
 
@@ -669,7 +725,7 @@ function openPlayer(key) {
   const r = p.rec, dlg = document.getElementById('dlg');
   dlg.style.setProperty('--c', colorVar(r.alliance));
   dlg.innerHTML = `
-    <div class="dlg-head" style="--c:${colorVar(r.alliance)}">${vein('dlg' + p.key, LEVEL, true, ['tr'])}
+    <div class="dlg-head" style="--c:${colorVar(r.alliance)}">${tyr('dlg' + p.key, LEVEL, { force: true, corners: ['tr'], w: 150 })}
       <button class="dlg-x" id="dlgClose">Close</button>
       <h2>${esc(r.armyName || p.name)}</h2>
       <p>${esc(p.name)}${r.faction ? ', ' + esc(r.faction) : ''}${r.alliance ? ', ' + esc(r.alliance) : ''}</p>
@@ -744,8 +800,9 @@ function shell() {
     const threat = threatInfo();
     document.documentElement.style.setProperty('--infest', LEVEL);
     document.getElementById('threat').textContent = threat;
-    injectVeinSymbols();
-    document.getElementById('mastvein').innerHTML = veinMarkup(7, true);
+    installArt();
+    document.getElementById('mastgrow').innerHTML = tyr('mast', LEVEL, { force: true, corners: ['tr'], w: 300 }) + tyr('mast2', LEVEL, { force: LEVEL > 0.5, corners: ['tl'], w: 120, claws: false });
+    document.getElementById('creep').innerHTML = tyr('creepL', LEVEL, { force: true, corners: ['bl'], w: 220, claws: false }) + tyr('creepR', LEVEL, { force: true, corners: ['br'], w: 220, claws: false });
     shell(); buildFront(); renderStrat(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
     document.getElementById('app').innerHTML =
