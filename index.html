@@ -168,17 +168,6 @@
   .pill { font: 700 .8rem var(--display); letter-spacing: .03em; background: var(--panel2); border: 1px solid var(--line);
     border-radius: 99px; padding: .05rem .6rem; text-transform: uppercase; }
 
-  /* war map */
-  .map { width: 100%; height: auto; display: block; }
-  .map .terr { cursor: pointer; }
-  .map .terr polygon { transition: fill .6s ease, stroke .2s ease; }
-  .map .terr:hover polygon, .map .terr:focus-visible polygon { stroke: var(--bone); stroke-width: 3; }
-  .map text { font-family: var(--display); pointer-events: none; }
-  .map .t1 { font-weight: 900; font-size: 34px; letter-spacing: .01em; }
-  .map .t2 { font-weight: 700; font-size: 20px; letter-spacing: .02em; }
-  .map .t3 { font-family: var(--body); font-size: 15px; }
-  .map-key { color: var(--muted); font-size: .9rem; margin: .5rem 0 0; }
-
   /* matrix */
   .mx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
   table.mx { border-collapse: separate; border-spacing: 3px; margin: .6rem; }
@@ -429,12 +418,6 @@ function computeHonors(plist, canon) {
   const busy = top(played, (p) => st.get(p.key).games);
   if (busy.m >= 3) out.push({ title: 'Most battles', who: busy.who, why: `Played the most games (${busy.m}).` });
 
-  const draws = top(played, (p) => st.get(p.key).d);
-  if (draws.m >= 2) out.push({ title: 'Peacemaker', who: draws.who, why: `Most drawn games (${draws.m}).` });
-
-  const travelled = played.filter((p) => new Set(p.hist.map((h) => canon(h.opp))).size >= 4);
-  if (travelled.length) out.push({ title: 'Well travelled', who: travelled, why: 'Has faced four or more different opponents.' });
-
   cfg.alliances.forEach((a) => {
     const mem = played.filter((p) => p.rec.alliance === a && st.get(p.key).pts > 0);
     if (!mem.length) return;
@@ -480,75 +463,22 @@ function renderMatrix() {
     <p class="mx-note">${met} of ${total} possible pairings played. Each cell shows the row player's result against the column player. Empty cells have not met yet.</p>`;
 }
 
-/* ---------- war map ---------- */
-function seeded(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
-function shardPoints(x, y, w, h, seed, j = 12, step = 38) {
-  const r = seeded(seed), pts = [];
-  const edge = (x0, y0, x1, y1, nx, ny) => {
-    const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(len / step));
-    for (let i = 0; i < n; i++) {
-      const t = i / n, o = i === 0 ? 0 : (r() - .5) * 2 * j;
-      pts.push([x0 + (x1 - x0) * t + nx * o, y0 + (y1 - y0) * t + ny * o]);
-    }
-  };
-  edge(x, y, x + w, y, 0, 1); edge(x + w, y, x + w, y + h, 1, 0);
-  edge(x + w, y + h, x, y + h, 0, 1); edge(x, y + h, x, y, 1, 0);
-  return pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+/* ---------- road ahead ---------- */
+function renderRoad() {
+  const cur = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : 0;
+  const fmt = (d) => d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null;
+  let html = cfg.phases.map((p, i) => {
+    const when = p.start ? `Starts ${fmt(p.start)}` : 'Dates to be set';
+    const status = p.complete ? 'Complete' : (i === cur ? 'In progress' : 'Upcoming');
+    return `<div class="leg ${i === cur && !p.complete ? 'now' : ''}"><h3>${esc(p.name)}</h3>
+      <div class="sizes">${(p.sizes || []).map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+      <p>${esc(status)}. ${esc(when)}.</p></div>`;
+  }).join('');
+  html += `<div class="leg finale"><h3>The finale</h3>
+    <div class="sizes"><span>${esc(cfg.finaleSize || 2000)}</span></div>
+    <p>Everyone plays on one Saturday at the store. It breaks any tie in strategic points.</p></div>`;
+  document.getElementById('road').innerHTML = html;
 }
-let mapNarrow = null;
-function renderMap() {
-  const narrow = innerWidth < 760;
-  const el = document.getElementById('map');
-  const fmt = (v) => String(v);
-  const W = narrow ? 400 : 1000, H = narrow ? 780 : 330;
-  const slots = narrow
-    ? [[10, 10, 380, 165], [10, 190, 380, 165], [10, 370, 380, 165], [10, 550, 380, 220]]
-    : [[10, 50, 245, 230], [270, 30, 245, 260], [530, 45, 245, 240], [790, 10, 200, 310]];
-  const items = [...cfg.phases.map((p, i) => ({ type: 'phase', i, p })), { type: 'finale' }];
-  let svg = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Campaign war map">
-    <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="10" fill="#1c2c27"/><rect width="3" height="10" fill="#223530"/></pattern></defs>`;
-  items.forEach((it, idx) => {
-    const [x, y, w, h] = slots[idx];
-    let fill = 'url(#hatch)', stroke = '#2b3f38', ink = '#ece5d2', l1, l2, l3, label;
-    if (it.type === 'phase') {
-      const res = S.phaseResults[it.i], p = it.p;
-      l1 = p.name; l2 = (p.sizes || []).map(fmt).join('  ');
-      const worth = cfg.strategicPointsByPhase[it.i];
-      if (res.winner) { fill = colorOf(res.winner); stroke = fill; ink = '#0c1411'; l3 = `Won by ${res.winner}`; }
-      else if (res.tie) { l3 = 'Tied, the finale decides'; stroke = '#ece5d2'; }
-      else if (res.leaders.length === 1) { stroke = colorOf(res.leaders[0]); fill = stroke + '2e'; l3 = `${res.leaders[0]} lead so far`; }
-      else l3 = p.complete ? 'Finished' : 'Not yet taken';
-      label = `${p.name}. ${l3}. Worth ${worth} strategic points.`;
-      var worthTxt = `Worth ${worth} strategic point${worth === 1 ? '' : 's'}`;
-    } else {
-      l1 = 'The finale'; l2 = fmt(cfg.finaleSize || 2000) + ' points';
-      if (cfg.finaleWinner) { fill = colorOf(cfg.finaleWinner); stroke = fill; ink = '#0c1411'; l3 = `Won by ${cfg.finaleWinner}`; }
-      else { fill = '#ece5d233'; stroke = '#ece5d2'; l3 = 'Breaks any tie'; }
-      worthTxt = 'Everyone plays';
-      label = `The finale. ${l3}.`;
-    }
-    const sel = it.type === 'phase' && state.phase === it.i;
-    const cx = x + 22, ty = y + 48;
-    svg += `<g class="terr" tabindex="0" role="button" aria-label="${esc(label)}" data-i="${it.type === 'phase' ? it.i : ''}">
-      <polygon points="${shardPoints(x, y, w, h, 7 + idx * 13)}" fill="${fill}" stroke="${sel ? '#ece5d2' : stroke}" stroke-width="${sel ? 4 : 2}" stroke-linejoin="round"/>
-      <text class="t1" x="${cx}" y="${ty}" fill="${ink}">${esc(l1)}</text>
-      <text class="t2" x="${cx}" y="${ty + 34}" fill="${ink}" opacity=".85">${esc(l2)}</text>
-      <text class="t3" x="${cx}" y="${y + h - 46}" fill="${ink}" font-weight="600">${esc(l3)}</text>
-      <text class="t3" x="${cx}" y="${y + h - 24}" fill="${ink}" opacity=".7">${esc(worthTxt)}</text></g>`;
-  });
-  svg += '</svg>';
-  el.innerHTML = svg;
-  el.querySelectorAll('.terr[data-i]:not([data-i=""])').forEach((g) => {
-    const go = () => { state.phase = Number(g.dataset.i) === state.phase ? 'all' : Number(g.dataset.i); update(); };
-    g.addEventListener('click', go);
-    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
-  document.getElementById('mapKey').textContent =
-    'A phase turns the winning alliance\'s color once you mark it complete. Until then, the leader outlines it. Click a phase to filter the page to it.';
-  mapNarrow = narrow;
-}
-addEventListener('resize', () => { if (S && (innerWidth < 760) !== mapNarrow) renderMap(); });
 
 /* ---------- controls ---------- */
 function renderTabs() {
@@ -671,7 +601,7 @@ function renderEvent() {
 }
 
 function update() {
-  renderTabs(); renderChips(); updateFront(); renderMap(); renderBands(); renderFeed();
+  renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed();
   state.first = false;
 }
 
@@ -682,9 +612,8 @@ function shell() {
     <p class="front-note" id="frontNote"></p>
     <div class="strat" id="strat"></div>
 
-    <h2 class="sec">The war map</h2>
-    <div id="map"></div>
-    <p class="map-key" id="mapKey"></p>
+    <h2 class="sec">The road ahead</h2>
+    <div class="road" id="road"></div>
 
     <h2 class="sec">Honors</h2>
     <div class="honors" id="honors"></div>
@@ -717,7 +646,7 @@ function shell() {
     document.getElementById('subtitle').textContent = cfg.subtitle || '';
     document.title = cfg.title;
     S = compute();
-    shell(); buildFront(); renderStrat(); renderEvent(); renderHonors(); renderMatrix(); update();
+    shell(); buildFront(); renderStrat(); renderRoad(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
     document.getElementById('app').innerHTML =
       '<p class="err">The campaign data did not load. Refresh the page in a minute.</p>';
