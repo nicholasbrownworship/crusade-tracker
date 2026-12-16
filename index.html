@@ -668,11 +668,17 @@ function shell() {
 
 (async () => {
   try {
-    const [c, r, m, a] = await Promise.all([
+    const [c, r, m, a, camp] = await Promise.all([
       getJSON('data/config.json'), getJSON('data/roster.json', []),
       getJSON('data/matches.json', []), getJSON('data/armies.json', []),
+      getJSON('data/campaign.json', {}),
     ]);
     cfg = c; matches = m; roster = mergeArmies(r, a);
+    /* Campaign status is written by the bot (/phase, /event, /award, /finale) and wins over config.json. */
+    (camp.phases || []).forEach((p, i) => { if (cfg.phases[i]) { cfg.phases[i].start = p.start || null; cfg.phases[i].complete = !!p.complete; } });
+    if ('nextEvent' in camp) cfg.nextEvent = camp.nextEvent;
+    if ('finaleWinner' in camp) cfg.finaleWinner = camp.finaleWinner;
+    if (Array.isArray(camp.awards)) cfg.awards = camp.awards;
     document.getElementById('title').textContent = cfg.title;
     document.getElementById('subtitle').textContent = cfg.subtitle || '';
     document.title = cfg.title;
