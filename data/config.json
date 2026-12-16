@@ -7,9 +7,9 @@
     "Raiders"
   ],
   "allianceColors": {
-    "Defenders": "#5fb4ff",
-    "Invaders": "#e04fb4",
-    "Raiders": "#f08a3c"
+    "Defenders": "#5b92ee",
+    "Invaders": "#cc45b0",
+    "Raiders": "#e07a30"
   },
   "phases": [
     {
@@ -70,5 +70,11 @@
   },
   "nextEvent": null,
   "finaleWinner": null,
-  "awards": []
+  "awards": [],
+  "threatLevels": [
+    "Scouts sighted at the edge of the system",
+    "Spore clouds are drifting in",
+    "The hive fleet is at the gates",
+    "The swarm has arrived"
+  ]
 }
