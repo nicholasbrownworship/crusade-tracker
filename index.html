@@ -133,7 +133,22 @@ function compute(cfg, roster, matches) {
   return { players: [...players.values()], rows, allianceTotals, strategic, phaseResults };
 }
 
-function render(cfg, roster, matches) {
+// Players enter armies in Discord (/army); merge them into the roster by name or alias.
+function mergeArmies(roster, armies) {
+  const merged = roster.map((p) => ({ ...p }));
+  const find = (name) => merged.find((p) =>
+    [p.name, ...(p.aliases || [])].some((n) => norm(n) === norm(name)));
+  armies.forEach((a) => {
+    const target = find(a.name);
+    const fields = { armyName: a.armyName, characters: a.characters, listUrl: a.listUrl };
+    if (target) Object.assign(target, fields);
+    else merged.push({ name: a.name, ...fields });
+  });
+  return merged;
+}
+
+function render(cfg, rosterBase, matches, armyEntries) {
+  const roster = mergeArmies(rosterBase, armyEntries);
   document.getElementById('title').textContent = cfg.title;
   document.title = cfg.title;
   const s = compute(cfg, roster, matches);
@@ -221,12 +236,13 @@ function render(cfg, roster, matches) {
 
 (async () => {
   try {
-    const [cfg, roster, matches] = await Promise.all([
+    const [cfg, roster, matches, armyEntries] = await Promise.all([
       getJSON('data/config.json'),
       getJSON('data/roster.json', []),
       getJSON('data/matches.json', []),
+      getJSON('data/armies.json', []),
     ]);
-    render(cfg, roster, matches);
+    render(cfg, roster, matches, armyEntries);
   } catch (e) {
     document.getElementById('app').innerHTML =
       '<p class="err">Could not load the campaign data. Try refreshing in a minute.</p>';
