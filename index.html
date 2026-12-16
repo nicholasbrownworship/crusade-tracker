@@ -43,7 +43,7 @@
   #creep .tyr { position: absolute; }
 
   /* ---- the hive fleet: flesh and bone growing over the plates ---- */
-  .tyr { position: absolute; z-index: 2; width: var(--w); height: calc(var(--w) * .7273); pointer-events: none;
+  .tyr { position: absolute; z-index: 2; width: var(--w); height: var(--w); pointer-events: none;
     background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 3px 5px rgba(0,0,0,.6)); }
   .tyr.tl.f0 { background-image: var(--flesh0tl); }
   .tyr.tr.f0 { background-image: var(--flesh0tr); }
@@ -268,6 +268,7 @@
   .err { color: #e88b83; }
 
   @media (max-width: 760px) {
+    .threat { position: static !important; display: inline-block; transform: rotate(-2deg); margin-top: .8rem; }
     .titleplate { padding: 1.5rem 1.3rem 1.2rem; }
     .front { flex-direction: column; padding-top: 0; }
     .rod, .front > .tyr, .claw { display: none; }
@@ -278,6 +279,48 @@
     .report .note { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) { .blade, .band { transition: none; } html { scroll-behavior: auto; } }
+
+  /* ---- Imperial document: parchment sheets, ink, stamps ---- */
+  .plate, dialog { --bone: #2a2014; --muted: #5e4a30; --brass: #7a1f1a; --brass-dim: #8a7650; --line: #8a7650; color: #2a2014; }
+  .plate {
+    border: 0; border-radius: 1px;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.035 .7' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .2 0'/></filter><rect width='260' height='260' filter='url(%23p)'/></svg>"),
+      radial-gradient(140% 160% at 30% 10%, #e6d9ae, #d0be88 65%, #b39e68);
+    box-shadow: inset 0 0 46px rgba(120,76,22,.5), 0 8px 20px rgba(0,0,0,.65);
+  }
+  .plate::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(42,32,20,.65); outline: 1px solid rgba(42,32,20,.45); outline-offset: 3px; pointer-events: none; z-index: 2; }
+  dialog { border: 0; background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.035 .7' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .2 0'/></filter><rect width='260' height='260' filter='url(%23p)'/></svg>"),
+      radial-gradient(140% 160% at 30% 10%, #e6d9ae, #d0be88 65%, #b39e68);
+    box-shadow: inset 0 0 46px rgba(120,76,22,.5), 0 24px 60px rgba(0,0,0,.85); }
+  #creep { display: none; }
+  .mast h1 { text-shadow: 0 1px 0 rgba(255,255,255,.35); color: #2a1b0e; max-width: 14ch; }
+  .threat { position: absolute !important; right: 2.2rem; top: 2.6rem; transform: rotate(-5deg); display: block; padding: .5rem 1.1rem .45rem; margin: 0;
+    background: none; border: 4px double #9c1d19; color: #9c1d19; opacity: .88; z-index: 5 !important; text-align: center;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.2 1.45'/></filter><rect width='300' height='120' filter='url(%23m)'/></svg>"); mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.2 1.45'/></filter><rect width='300' height='120' filter='url(%23m)'/></svg>"); }
+  .threat b { display: block; font: 700 .8rem var(--stencil); color: #9c1d19; letter-spacing: .2em; }
+  .threat span { display: block; font: 700 1.7rem/1.05 var(--stencil); color: #9c1d19; text-transform: uppercase; letter-spacing: .06em; }
+  .event b { color: #7a1f1a; }
+  .slot { background: rgba(42,32,20,.08); }
+  .slot.won { box-shadow: 0 0 0 2px rgba(42,32,20,.5); }
+  .band .big { color: color-mix(in srgb, var(--c, #2a2014) 62%, #1a1208); }
+  .pill { background: rgba(42,32,20,.06); border-color: rgba(42,32,20,.6); color: #5a1512; }
+  table.mx td { background: rgba(42,32,20,.1); }
+  table.mx td.self { background: repeating-linear-gradient(45deg, rgba(42,32,20,.22) 0 3px, transparent 3px 7px); }
+  table.mx td.W { background: rgba(40,120,60,.25); color: #17541f; } table.mx td.L { background: rgba(160,40,30,.22); color: #7a1410; }
+  table.mx td.D { background: rgba(42,32,20,.2); color: #2a2014; } table.mx td.M { background: rgba(122,31,26,.15); }
+  .how code { background: rgba(42,32,20,.1); border-color: rgba(42,32,20,.5); color: #7a1f1a; }
+  .dlg-x { background: #2a2014; color: #e8dfc4; border-color: #2a2014; }
+  .chars span, .hist li { background: rgba(42,32,20,.07); border-color: rgba(42,32,20,.4); }
+  .res.W { color: #17541f; } .res.L { color: #7a1410; } .res.D { color: #5e4a30; }
+  .stats div b { color: #7a1f1a; }
+  .band { border-radius: 1px; }
+  .band:hover { transform: translateY(-3px) rotate(-.4deg); }
+  .band .gem { display: none; }
+  .band .ph { background: #1a140c; border-color: #2a2014; }
+  .strat-card h3, table.mx th, .report .line .w, .honor .who > *, .band .big { filter: brightness(.55) saturate(1.5); }
+  .threat { opacity: .95; }
 </style>
 </head>
 <body>
@@ -550,34 +593,23 @@ const dataUri = (svg) => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + 
 
 // Wet flesh: a lumpy mass lit like skin. Rendered once to a cached image, so the page stays fast.
 function fleshSVG(seed, corner) {
-  const fx = corner === 'tr' || corner === 'br', fy = corner === 'bl' || corner === 'br';
-  const tf = `translate(${fx ? 340 : 0},${fy ? 220 : 0}) scale(${fx ? -1 : 1},${fy ? -1 : 1})`;
-  const r = seeded(seed), j = (s) => s.replace(/-?\d+(\.\d+)?/g, (n) => (+n + (r() - .5) * 18).toFixed(1));
-  const bump = (0.016 + r() * 0.01).toFixed(3), warp = (0.02 + r() * 0.012).toFixed(3);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 440 320" width="440" height="320">
-  <defs>
-   <radialGradient id="g" cx="25%" cy="25%" r="90%"><stop offset="0" stop-color="#85304f"/><stop offset=".5" stop-color="#58193d"/><stop offset="1" stop-color="#240a1f"/></radialGradient>
-   <filter id="f" filterUnits="userSpaceOnUse" x="-160" y="-160" width="700" height="520" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="${warp}" numOctaves="3" seed="${seed % 90}" result="warp"/>
-    <feDisplacementMap in="SourceGraphic" in2="warp" scale="30" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-    <feTurbulence type="fractalNoise" baseFrequency="${bump}" numOctaves="2" seed="${(seed * 7) % 90}" result="bump"/>
-    <feDiffuseLighting in="bump" surfaceScale="3" diffuseConstant="1" lighting-color="#e8a9c0" result="diff"><feDistantLight azimuth="230" elevation="58"/></feDiffuseLighting>
-    <feComposite in="diff" in2="shape" operator="in" result="diffIn"/>
-    <feBlend in="shape" in2="diffIn" mode="multiply" result="shaded"/>
-    <feSpecularLighting in="bump" surfaceScale="3" specularConstant=".42" specularExponent="36" lighting-color="#ffd9e6" result="spec"><fePointLight x="60" y="20" z="160"/></feSpecularLighting>
-    <feComposite in="spec" in2="shape" operator="in" result="specIn"/>
-    <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
-   </filter>
-  </defs>
-  <g filter="url(#f)" fill="url(#g)"><g transform="${tf}">
-   <path d="${j('M-30,-30 L250,-30 C245,10 220,30 196,40 C170,52 190,86 150,92 C118,98 112,128 82,134 C56,140 50,176 24,196 C10,208 -6,214 -30,214 Z')}"/>
-   <path d="${j('M196,40 C230,58 262,52 292,86 C300,106 280,118 256,112 C232,106 210,86 196,40 Z')}"/>
-   <path d="${j('M82,134 C60,168 70,206 104,226 C120,236 140,226 128,204 C112,176 112,154 82,134 Z')}"/>
-   <path d="${j('M150,92 C190,100 214,122 236,160 C246,180 226,190 208,176 C186,158 168,130 150,92 Z')}"/>
-  </g></g>
-  <g transform="${tf}"><g fill="none" stroke="#14060f" stroke-width="3" stroke-linecap="round" opacity=".55">
-   <path d="${j('M40,20 C90,30 120,60 150,92')}"/><path d="${j('M10,60 C60,72 90,100 118,130')}"/><path d="${j('M80,0 C130,14 170,34 200,60')}"/><path d="${j('M20,110 C50,120 70,146 80,176')}"/>
-  </g></g></svg>`;
+  const r = seeded(seed * 31 + 5), fx = corner === 'tr' || corner === 'br', fy = corner === 'bl' || corner === 'br';
+  const tf = `translate(${fx ? 200 : 0},${fy ? 200 : 0}) scale(${fx ? -1 : 1},${fy ? -1 : 1})`;
+  const n = 3 + (seed % 2), gashes = [];
+  for (let k = 0; k < n; k++) {
+    const sx = 18 + k * 34 + r() * 8, sy = -14 + r() * 6, ex = sx + 70 + r() * 30, ey = 150 + r() * 40;
+    const mx = (sx + ex) / 2 + (r() - .5) * 14, my = (sy + ey) / 2, w = 7 + r() * 5;
+    const nx = (ey - sy), ny = -(ex - sx), L = Math.hypot(nx, ny), ox = nx / L * w, oy = ny / L * w;
+    gashes.push(`M${sx.toFixed(1)},${sy.toFixed(1)} Q${(mx + ox).toFixed(1)},${(my + oy).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(mx - ox).toFixed(1)},${(my - oy).toFixed(1)} ${sx.toFixed(1)},${sy.toFixed(1)} Z`);
+  }
+  const spatter = Array.from({ length: 9 }, () => `<circle cx="${(r() * 190).toFixed(0)}" cy="${(r() * 190).toFixed(0)}" r="${(0.8 + r() * 2.4).toFixed(1)}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#150407"/><stop offset=".6" stop-color="#4a0f17"/><stop offset="1" stop-color="#2a070c"/></linearGradient></defs>
+  <g transform="${tf}">
+   <g fill="#f2e6bd" stroke="#f2e6bd" stroke-width="5" stroke-linejoin="round" opacity=".95">${gashes.map((d) => `<path d="${d}"/>`).join('')}</g>
+   <g fill="url(#d)" stroke="#6b1620" stroke-width="1.4" stroke-linejoin="round">${gashes.map((d) => `<path d="${d}"/>`).join('')}</g>
+   <g fill="#3d0a10" opacity=".75">${spatter}</g>
+  </g></svg>`;
 }
 // Bone talons.
 function clawSVG() {
@@ -600,7 +632,7 @@ function filigreeSVG(sx, sy) {
 }
 function installArt() {
   const st = document.documentElement.style;
-  [11, 23, 37].forEach((sd, i) => ['tl', 'tr', 'bl', 'br'].forEach((c) => st.setProperty('--flesh' + i + c, dataUri(fleshSVG(sd, c)))));
+  [11, 24, 37].forEach((sd, i) => ['tl', 'tr', 'bl', 'br'].forEach((c) => st.setProperty('--flesh' + i + c, dataUri(fleshSVG(sd, c)))));
   st.setProperty('--claw0', dataUri(clawSVG()));
   st.setProperty('--fil-tl', dataUri(filigreeSVG(1, 1)));
   st.setProperty('--fil-tr', dataUri(filigreeSVG(-1, 1)));
@@ -614,9 +646,7 @@ function tyr(key, level, o = {}) {
   const cs = o.corners || ['tr', 'br'];
   const c = cs[(h >> 3) % cs.length];
   const w = Math.round((o.w || 110) * (0.75 + 0.55 * level));
-  const claw = o.claws !== false && level > 0.4 && ((h >> 7) % 3 !== 0)
-    ? `<span class="claw ${c}" style="--w:${Math.round(w * 0.8)}px"></span>` : '';
-  return `<span class="tyr ${c} f${(h >> 5) % 3}" style="--w:${w}px"></span>${claw}`;
+  return `<span class="tyr ${c} f${(h >> 5) % 3}" style="--w:${w}px"></span>`;
 }
 function shade(hex, f) { // darken a #rrggbb colour so it reads as ink on parchment
   const n = parseInt(hex.replace('#', ''), 16);
@@ -801,7 +831,7 @@ function shell() {
     document.documentElement.style.setProperty('--infest', LEVEL);
     document.getElementById('threat').textContent = threat;
     installArt();
-    document.getElementById('mastgrow').innerHTML = tyr('mast', LEVEL, { force: true, corners: ['tr'], w: 300 }) + tyr('mast2', LEVEL, { force: LEVEL > 0.5, corners: ['tl'], w: 120, claws: false });
+    document.getElementById('mastgrow').innerHTML = tyr('mast', LEVEL, { force: true, corners: ['tr'], w: 340 }) + tyr('mast2', LEVEL, { force: LEVEL > 0.5, corners: ['tl'], w: 120, claws: false });
     document.getElementById('creep').innerHTML = tyr('creepL', LEVEL, { force: true, corners: ['bl'], w: 220, claws: false }) + tyr('creepR', LEVEL, { force: true, corners: ['br'], w: 220, claws: false });
     shell(); buildFront(); renderStrat(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
