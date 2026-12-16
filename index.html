@@ -218,7 +218,6 @@
     <div class="frieze" aria-hidden="true"></div>
     <h1 id="title">Tyrannic War Crusade</h1>
     <div class="rule" aria-hidden="true"><i></i></div>
-    <p class="threatline"><b>Threat level</b><span id="threat">Quiet</span></p>
     <div class="event" id="event"></div>
     <p id="subtitle"></p>
   </header>
@@ -651,7 +650,7 @@ function shell() {
     document.getElementById('subtitle').textContent = cfg.subtitle || '';
     document.title = cfg.title;
     S = compute();
-    document.getElementById('threat').textContent = threatInfo();
+    
     document.documentElement.style.setProperty('--arch', archPolygon());
     
     shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); update();
