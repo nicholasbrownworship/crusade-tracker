@@ -172,6 +172,13 @@
   .entry .meta { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
   .entry .note { margin: .6rem 0 0; padding-left: 1rem; border-left: 3px solid var(--blood); font: italic 1.08rem/1.4 var(--body); color: #cfc5a8; max-width: 62ch; }
 
+  .rules { padding: 1.2rem 1.6rem 1.4rem; }
+  table.rt { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+  table.rt th, table.rt td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid rgba(201,162,74,.22); }
+  table.rt thead th { font: 700 1.05rem var(--gothic); color: var(--gold); }
+  table.rt tbody th { font: 700 1.2rem var(--gothic); color: var(--bone); white-space: nowrap; }
+  .rules p { margin: .7rem 0 0; max-width: 70ch; color: #cfc5a8; }
+  .rules p b { color: var(--gold-hi); font-family: var(--gothic); font-size: 1.1rem; }
   .how { margin-top: 4.5rem; text-align: center; }
   .how h2 { margin: 0 0 .6rem; font: 700 2rem var(--gothic); color: var(--gold); }
   .how p { margin: .4rem auto; max-width: 60ch; color: #cfc5a8; }
@@ -611,6 +618,23 @@ function threatInfo() {
   return lv[Math.min(idx, lv.length - 1)];
 }
 
+
+function renderRules() {
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const p = cfg.points, big = fmt(p.largeFrom);
+  const smallSizes = [...new Set(cfg.phases.flatMap((x) => x.sizes).filter((n) => n < p.largeFrom))].sort((a, b) => a - b);
+  const largeSizes = [...new Set([...cfg.phases.flatMap((x) => x.sizes), cfg.finaleSize].filter((n) => n >= p.largeFrom))].sort((a, b) => a - b);
+  const rows = cfg.phases.map((ph, i) => `<tr><th scope="row">${esc(ph.name)}</th><td>${ph.sizes.map(fmt).join(', ')}</td><td>${cfg.strategicPointsByPhase[i]}</td></tr>`).join('');
+  document.getElementById('rules').innerHTML = `
+    <div class="tablet rules">
+      <table class="rt"><thead><tr><th></th><th>Game sizes in points</th><th>Strategic points for the winner</th></tr></thead><tbody>${rows}
+      <tr><th scope="row">Finale</th><td>${fmt(cfg.finaleSize)}, played on a single Saturday</td><td>Breaks ties</td></tr></tbody></table>
+      <p><b>Campaign points.</b> In games of ${smallSizes.map(fmt).join(' and ')} points, a win is ${p.small.win}, a draw is ${p.small.draw} and a loss is ${p.small.loss}. In games of ${largeSizes.map(fmt).join(' and ')} points, a win is ${p.large.win}, a draw is ${p.large.draw} and a loss is ${p.large.loss}. Campaign points reset at the start of each phase.</p>
+      <p><b>Strategic points.</b> The alliance with the most campaign points at the end of a phase earns that phase's Strategic points. If Strategic points are tied going into the finale, the finale decides it.</p>
+      <p><b>Alliances.</b> Everyone fights for ${cfg.alliances.map(esc).join(', ')}. The organiser assigns them after sign-ups close.</p>
+    </div>`;
+}
+
 function update() { renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed(); state.first = false; }
 
 function shell() {
@@ -634,7 +658,10 @@ function shell() {
     <div id="matrix"></div>
 
     <h2 class="sec">Chronicle of the war</h2>
-    <div class="feed" id="feed"></div>`;
+    <div class="feed" id="feed"></div>
+
+    <h2 class="sec">How the war works</h2>
+    <div id="rules"></div>`;
   document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderFeed(); });
   document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); });
 }
@@ -653,7 +680,7 @@ function shell() {
     
     document.documentElement.style.setProperty('--arch', archPolygon());
     
-    shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); update();
+    shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); renderRules(); update();
   } catch (e) {
     console.error(e);
     document.getElementById('app').innerHTML =
