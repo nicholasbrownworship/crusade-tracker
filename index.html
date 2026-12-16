@@ -14,10 +14,11 @@
   @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url(fonts/barlow-latin-700-normal.woff2) format("woff2"); }
 
   :root {
+    --ossuary: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56'><defs><radialGradient id='b' cx='40%25' cy='30%25' r='80%25'><stop offset='0' stop-color='%23a79d82'/><stop offset='.55' stop-color='%23766d58'/><stop offset='1' stop-color='%232a2418'/></radialGradient></defs><rect width='64' height='56' fill='%230d0b08'/><g transform='translate(4 1) scale(.82)'><path d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z' fill='url(%23b)' stroke='%23060504' stroke-width='.8'/><ellipse cx='11' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><ellipse cx='21' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%23050403'/><path d='M12 26v4M16 26v4M20 26v4' stroke='%23050403' stroke-width='.9'/></g><g transform='translate(36 28) scale(.82)'><path d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z' fill='url(%23b)' stroke='%23060504' stroke-width='.8'/><ellipse cx='11' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><ellipse cx='21' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%23050403'/><path d='M12 26v4M16 26v4M20 26v4' stroke='%23050403' stroke-width='.9'/></g></svg>");
     --arch: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
-    --stone: #1a1713; --stone2: #24201a; --mortar: #0b0a08;
-    --gold: #c9a24a; --gold-hi: #f0d788; --gold-dim: #6f5a2a;
-    --bone: #e4dbc2; --muted: #a39a82; --blood: #8a1414;
+    --stone: #11100d; --stone2: #1a1814; --mortar: #0b0a08;
+    --gold: #a98a45; --gold-hi: #d9bd72; --gold-dim: #5a4a26;
+    --bone: #d6cdb4; --muted: #8f876f; --blood: #8a1414;
     --gothic: "Grenze Gotisch", "Palatino Linotype", Georgia, serif;
     --body: "Barlow", "Segoe UI", system-ui, sans-serif;
     --skull: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c9a24a' d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z'/><circle cx='11' cy='14' r='3.2' fill='%2315120e'/><circle cx='21' cy='14' r='3.2' fill='%2315120e'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%2315120e'/></svg>");
@@ -45,16 +46,22 @@
   .wrap > * { position: relative; z-index: 1; }
 
   /* ---- masthead: rose window, title, nothing boxed ---- */
-  .mast { text-align: center; padding: 2.2rem 0 1rem; }
-  .rose { width: clamp(170px, 34vw, 270px); margin: 0 auto -.4rem; filter: drop-shadow(0 0 28px rgba(201,162,74,.28)); }
-  .rose svg { display: block; width: 100%; height: auto; }
-  .mast h1 { margin: 0; font: 900 clamp(2.5rem, 9vw, 5.6rem)/.95 var(--gothic); color: var(--gold-hi); letter-spacing: .01em;
-    text-shadow: 0 2px 0 #3a2a08, 0 4px 0 #0b0a08, 0 0 32px rgba(201,162,74,.35); }
+  .mast { text-align: center; padding: 0 0 1rem; }
+  .mast h1 { margin-top: 3.2rem; }
+  .frieze { height: 112px; margin: 0 calc(50% - 50vw); width: 100vw; background: var(--ossuary) 0 0 / 64px 56px; position: relative;
+    box-shadow: inset 0 14px 18px rgba(0,0,0,.9), inset 0 -14px 18px rgba(0,0,0,.9), 0 0 0 1px #000; border-top: 4px solid #2a2418; border-bottom: 4px solid #2a2418; }
+  .frieze::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85), transparent 18%, transparent 82%, rgba(0,0,0,.85)); }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,.72) 100%),
+      linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .3' numOctaves='4' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.5'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>"); opacity: .55; }
+  .mast h1 { margin: 0; font: 900 clamp(2.5rem, 9vw, 5.6rem)/.95 var(--gothic); color: var(--bone); letter-spacing: .01em;
+    text-shadow: 0 2px 0 #000, 0 4px 0 #000, 0 0 38px rgba(138,20,20,.75), 0 0 6px rgba(0,0,0,.9); }
   .rule { display: flex; align-items: center; gap: 1rem; margin: 1.1rem auto 0; max-width: 520px; }
   .rule::before, .rule::after { content: ""; flex: 1; height: 5px; border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
   .rule i { width: 28px; height: 28px; background: var(--skull) center / contain no-repeat; }
   .threatline { margin: .9rem 0 0; font: 600 1.35rem/1.2 var(--gothic); color: var(--bone); letter-spacing: .02em; }
-  .threatline b { color: #d05a4a; font-weight: 700; margin-right: .5rem; }
+  .threatline b { color: #b3392c; font-weight: 700; margin-right: .5rem; }
   .event { margin-top: .5rem; color: var(--muted); }
   .event b { font: 700 1.7rem var(--gothic); color: var(--gold); margin-right: .45rem; }
   #subtitle { color: var(--muted); margin: .4rem 0 0; }
@@ -74,22 +81,24 @@
   .front { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 3vw, 2.2rem); align-items: end; }
   .lancet { margin: 0; text-align: center; }
   .win { display: block; position: relative; width: 100%; aspect-ratio: 1 / 2; padding: 0; border: 0; cursor: pointer; font: inherit; color: inherit;
-    clip-path: var(--arch); background: linear-gradient(90deg, #5b5040, #8d7d61 45%, #4a4132);
+    clip-path: var(--arch); background: linear-gradient(90deg, #3a342a, #5b5242 45%, #2f2a21);
     filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)); transition: filter .3s; }
   .glass { position: absolute; inset: 3.2% 6% 0 6%; clip-path: var(--arch); background: #0b0a09; overflow: hidden; display: block; }
   .lit { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fill, 8%); display: block;
-    background: linear-gradient(0deg, color-mix(in srgb, var(--c) 82%, #000), color-mix(in srgb, var(--c) 58%, #000));
-    box-shadow: 0 -20px 40px -6px var(--c); transition: height 1.4s cubic-bezier(.2,.8,.2,1); }
+    background: linear-gradient(0deg, color-mix(in srgb, var(--c) 52%, #000), color-mix(in srgb, var(--c) 28%, #000));
+    box-shadow: 0 -16px 34px -8px color-mix(in srgb, var(--c) 60%, transparent); transition: height 1.4s cubic-bezier(.2,.8,.2,1); }
   .lead { position: absolute; inset: 0; pointer-events: none; display: block;
     background:
       repeating-linear-gradient(60deg, transparent 0 22px, rgba(8,6,3,.85) 22px 24px),
       repeating-linear-gradient(-60deg, transparent 0 22px, rgba(8,6,3,.85) 22px 24px),
-      linear-gradient(180deg, rgba(0,0,0,.45), transparent 35%); }
+      linear-gradient(180deg, rgba(0,0,0,.55), transparent 40%),
+      radial-gradient(ellipse at 50% 100%, transparent 30%, rgba(0,0,0,.55)),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 2px, transparent 2px 9px); }
   .pts { position: absolute; left: 0; right: 0; bottom: 6%; z-index: 2; font: 900 clamp(2.4rem, 8vw, 4.6rem)/1 var(--gothic); color: #fff4d2; text-shadow: 0 2px 0 rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.7); }
   .win:hover { filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)) brightness(1.15); }
   .win[aria-pressed="true"] { filter: drop-shadow(0 0 16px var(--c)) drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
   .lancet.dim .win { filter: grayscale(.8) brightness(.55) drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
-  .sill { margin-top: -2px; padding: .7rem .5rem .8rem; background: linear-gradient(180deg, #6b5f4b, #3d3528); border: 2px solid #0b0a08; border-top: 4px solid #8d7d61;
+  .sill { margin-top: -2px; padding: .7rem .5rem .8rem; background: linear-gradient(180deg, #4a4234, #2a251c); border: 2px solid #050403; border-top: 4px solid #5b5242;
     box-shadow: 0 8px 14px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.07); }
   .sill h2 { margin: 0; font: 900 clamp(1.15rem, 3.6vw, 1.8rem)/1.05 var(--gothic); color: var(--gold-hi); text-shadow: 0 1px 0 #000; }
   .sill .sp { color: #cfc4a6; font-size: .92rem; margin-top: .1rem; }
@@ -104,12 +113,12 @@
   .pennant { position: relative; width: 178px; padding-top: 10px; }
   .pennant::before { content: ""; position: absolute; top: 0; left: -8px; right: -8px; height: 10px; border-radius: 5px; z-index: 3;
     background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, #5f4a15); box-shadow: 0 3px 5px rgba(0,0,0,.6); }
-  .cloth { position: relative; padding: 1.1rem .9rem 3.6rem; min-height: 230px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  .cloth { position: relative; padding: 1.1rem .9rem 3.6rem; min-height: 230px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 88%, 90% 96%, 80% 90%, 68% 100%, 56% 91%, 46% 98%, 34% 90%, 22% 100%, 10% 92%, 0 97%);
     background:
       linear-gradient(180deg, rgba(0,0,0,.4), transparent 20%),
       repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px),
-      linear-gradient(180deg, #6c1414, #3f0b0b);
-    box-shadow: inset 0 0 0 4px #3f0b0b, inset 0 0 0 6px var(--gold-dim), inset 0 0 28px rgba(0,0,0,.5); }
+      linear-gradient(180deg, #4d0e0e, #260606);
+    box-shadow: inset 0 0 0 4px #260606, inset 0 0 0 6px var(--gold-dim), inset 0 0 28px rgba(0,0,0,.5); }
   .pennant.manual .cloth { background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 20%), linear-gradient(180deg, #1c1c24, #0d0d12); box-shadow: inset 0 0 0 4px #0d0d12, inset 0 0 0 6px var(--gold), inset 0 0 28px rgba(0,0,0,.5); }
   .pennant .sk { display: block; width: 26px; height: 26px; margin: .3rem auto .2rem; background: var(--skull) center / contain no-repeat; }
   .pennant h3 { margin: 0; font: 700 1.2rem/1.05 var(--gothic); color: var(--gold-hi); }
@@ -206,7 +215,7 @@
 <body>
 <div class="wrap">
   <header class="mast">
-    <div class="rose" id="rose" aria-hidden="true"></div>
+    <div class="frieze" aria-hidden="true"></div>
     <h1 id="title">Tyrannic War Crusade</h1>
     <div class="rule" aria-hidden="true"><i></i></div>
     <p class="threatline"><b>Threat level</b><span id="threat">Quiet</span></p>
@@ -221,6 +230,7 @@
     <p>After every game, both players type <code>/report</code> in #after-action-report. When the two reports agree, the result lands here on its own.</p>
     <p>Type <code>/army</code> in Discord to add your army name, your New Recruit list link, your named characters and a photo of your army.</p>
   </section>
+  <div class="frieze" aria-hidden="true" style="margin-top:3rem"></div>
 </div>
 
 <dialog id="dlg" aria-label="Warband details"></dialog>
@@ -643,7 +653,7 @@ function shell() {
     S = compute();
     document.getElementById('threat').textContent = threatInfo();
     document.documentElement.style.setProperty('--arch', archPolygon());
-    document.getElementById('rose').innerHTML = roseSVG();
+    
     shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
     console.error(e);
