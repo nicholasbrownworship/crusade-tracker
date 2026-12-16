@@ -191,6 +191,20 @@
   .honor .who { font: 700 1.1rem var(--display); margin-top: .35rem; }
   .honor p { margin: .2rem 0 0; color: var(--muted); font-size: .88rem; }
 
+
+  /* star chart */
+  .map { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: #0a110f; }
+  .map .sys { cursor: pointer; }
+  .map .sys .ring { transition: stroke-width .15s ease; }
+  .map .sys:hover .ring, .map .sys:focus-visible .ring { stroke-width: 6; }
+  .map .sys:focus-visible { outline: none; }
+  .map text { pointer-events: none; }
+  .map .n1 { font: 800 26px var(--display); fill: var(--bone); text-transform: uppercase; letter-spacing: .02em; }
+  .map .n2 { font: 400 15px var(--body); fill: var(--muted); }
+  .map .n3 { font: 600 15px var(--body); }
+  .map .num { font: 900 38px var(--display); }
+  .map-key { color: var(--muted); font-size: .9rem; margin: .6rem 0 0; }
+
   .err { color: #e07a72; }
   @media (max-width: 760px) {
     :root { --slant: 18px; }
@@ -463,22 +477,90 @@ function renderMatrix() {
     <p class="mx-note">${met} of ${total} possible pairings played. Each cell shows the row player's result against the column player. Empty cells have not met yet.</p>`;
 }
 
-/* ---------- road ahead ---------- */
-function renderRoad() {
-  const cur = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : 0;
-  const fmt = (d) => d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null;
-  let html = cfg.phases.map((p, i) => {
-    const when = p.start ? `Starts ${fmt(p.start)}` : 'Dates to be set';
-    const status = p.complete ? 'Complete' : (i === cur ? 'In progress' : 'Upcoming');
-    return `<div class="leg ${i === cur && !p.complete ? 'now' : ''}"><h3>${esc(p.name)}</h3>
-      <div class="sizes">${(p.sizes || []).map((s) => `<span>${esc(s)}</span>`).join('')}</div>
-      <p>${esc(status)}. ${esc(when)}.</p></div>`;
-  }).join('');
-  html += `<div class="leg finale"><h3>The finale</h3>
-    <div class="sizes"><span>${esc(cfg.finaleSize || 2000)}</span></div>
-    <p>Everyone plays on one Saturday at the store. It breaks any tie in strategic points.</p></div>`;
-  document.getElementById('road').innerHTML = html;
+/* ---------- star chart ---------- */
+function seeded(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
+let mapNarrow = null;
+function renderMap() {
+  const narrow = innerWidth < 760;
+  const el = document.getElementById('map');
+  const fmt = (v) => new Intl.NumberFormat().format(v);
+  const W = narrow ? 400 : 1000, H = narrow ? 680 : 330;
+  const nodes = narrow
+    ? [{ x: 80, y: 80, r: 38, side: 1 }, { x: 80, y: 230, r: 38, side: 1 }, { x: 80, y: 380, r: 38, side: 1 }, { x: 80, y: 560, r: 58, side: 1 }]
+    : [{ x: 110, y: 120, r: 38 }, { x: 350, y: 195, r: 38 }, { x: 590, y: 110, r: 38 }, { x: 850, y: 175, r: 58 }];
+  const rnd = seeded(11);
+  let svg = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Campaign star chart">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <radialGradient id="neb1" cx="20%" cy="30%" r="60%"><stop offset="0" stop-color="#5fb4ff" stop-opacity=".10"/><stop offset="1" stop-color="#5fb4ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="neb2" cx="85%" cy="70%" r="55%"><stop offset="0" stop-color="#e04fb4" stop-opacity=".10"/><stop offset="1" stop-color="#e04fb4" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#neb1)"/><rect width="${W}" height="${H}" fill="url(#neb2)"/>`;
+  for (let i = 0; i < (narrow ? 70 : 120); i++) {
+    svg += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * H).toFixed(1)}" r="${(0.5 + rnd() * 1.1).toFixed(2)}" fill="#ece5d2" opacity="${(0.25 + rnd() * 0.5).toFixed(2)}"/>`;
+  }
+  // routes
+  const states = cfg.phases.map((p, i) => {
+    const r = S.phaseResults[i];
+    return { winner: r.winner, leader: !r.winner && !r.tie && r.leaders.length === 1 ? r.leaders[0] : null, tie: r.tie };
+  });
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const a = nodes[i], b = nodes[i + 1];
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const c = narrow ? `${a.x},${my}` : `${mx},${my + (i % 2 ? 60 : -60)}`;
+    const col = states[i] && states[i].winner ? colorOf(states[i].winner) : null;
+    svg += `<path d="M${a.x},${a.y} Q${c} ${b.x},${b.y}" fill="none" stroke="${col || '#3b524a'}" stroke-width="${col ? 4 : 2}" ${col ? '' : 'stroke-dasharray="3 9" stroke-linecap="round"'} opacity="${col ? .9 : 1}"/>`;
+  }
+  // systems
+  nodes.forEach((n, idx) => {
+    const isF = idx === nodes.length - 1;
+    let ink = '#ece5d2', col = null, fill = '#0f1815', status, statusCol = 'var(--muted)', dash = '', name, sizes, num, label;
+    if (!isF) {
+      const p = cfg.phases[idx], st = states[idx];
+      name = p.name; sizes = (p.sizes || []).map(fmt).join('  ');
+      num = String(cfg.strategicPointsByPhase[idx]);
+      if (st.winner) { col = colorOf(st.winner); fill = col; ink = '#0c1411'; status = `Taken by ${st.winner}`; statusCol = col; }
+      else if (st.tie) { col = '#ece5d2'; status = 'Tied, the finale decides'; }
+      else if (st.leader) { col = colorOf(st.leader); dash = 'stroke-dasharray="7 6"'; status = `${st.leader} lead so far`; statusCol = col; }
+      else status = p.complete ? 'Finished' : 'Unclaimed';
+      label = `${name}. ${status}. Worth ${num} strategic points.`;
+    } else {
+      name = 'The finale'; sizes = fmt(cfg.finaleSize || 2000) + ' points'; num = 'F';
+      if (cfg.finaleWinner) { col = colorOf(cfg.finaleWinner); fill = col; ink = '#0c1411'; status = `Taken by ${cfg.finaleWinner}`; statusCol = col; }
+      else { col = '#ece5d2'; status = 'Breaks any tie'; }
+      label = `The finale. ${status}.`;
+    }
+    const sel = !isF && state.phase === idx;
+    const ringCol = col || '#3b524a';
+    const tx = narrow ? (n.side === 1 ? n.x + n.r + 18 : n.side === -1 ? n.x - n.r - 18 : n.x) : n.x;
+    const anchor = narrow ? (n.side === 1 ? 'start' : n.side === -1 ? 'end' : 'middle') : 'middle';
+    const ty = narrow ? (n.side === 0 ? n.y + n.r + 34 : n.y - 6) : n.y + n.r + 36;
+    const hx0 = narrow ? (n.side === 1 ? n.x - n.r - 10 : n.side === -1 ? 10 : n.x - 140) : n.x - 115;
+    const hx1 = narrow ? (n.side === 1 ? W - 10 : n.side === -1 ? n.x + n.r + 10 : n.x + 140) : n.x + 115;
+    const hy0 = n.y - n.r - 12, hy1 = Math.max(n.y + n.r + 12, ty + 56);
+    svg += `<g class="sys" tabindex="0" role="button" aria-label="${esc(label)}" data-i="${isF ? '' : idx}">
+      <rect x="${hx0}" y="${hy0}" width="${hx1 - hx0}" height="${hy1 - hy0}" fill="transparent"/>
+      ${col && fill !== '#0f1815' ? `<circle cx="${n.x}" cy="${n.y}" r="${n.r + 8}" fill="${col}" opacity=".45" filter="url(#glow)"/>` : ''}
+      <circle class="ring" cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${fill}" stroke="${sel ? '#ece5d2' : ringCol}" stroke-width="${sel ? 6 : 3}" ${dash}/>
+      ${isF ? `<circle cx="${n.x}" cy="${n.y}" r="${n.r + 12}" fill="none" stroke="${ringCol}" stroke-width="1.5" opacity=".6"/>` : ''}
+      <text class="num" x="${n.x}" y="${n.y}" dy=".35em" text-anchor="middle" fill="${ink}">${esc(num)}</text>
+      <text class="n1" x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(name)}</text>
+      <text class="n2" x="${tx}" y="${ty + 22}" text-anchor="${anchor}">${esc(sizes)}</text>
+      <text class="n3" x="${tx}" y="${ty + 44}" text-anchor="${anchor}" fill="${statusCol}">${esc(status)}</text></g>`;
+  });
+  svg += '</svg>';
+  el.innerHTML = svg;
+  el.querySelectorAll('.sys').forEach((g) => {
+    if (g.dataset.i === '') return;
+    const go = () => { const i = Number(g.dataset.i); state.phase = state.phase === i ? 'all' : i; update(); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  document.getElementById('mapKey').textContent =
+    'The number inside each system is its strategic points. A system takes the winning alliance\'s color once you mark the phase complete; until then a dashed ring shows who leads. Click a system to filter the page to that phase.';
+  mapNarrow = narrow;
 }
+addEventListener('resize', () => { if (S && (innerWidth < 760) !== mapNarrow) renderMap(); });
 
 /* ---------- controls ---------- */
 function renderTabs() {
@@ -601,7 +683,7 @@ function renderEvent() {
 }
 
 function update() {
-  renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed();
+  renderTabs(); renderChips(); updateFront(); renderMap(); renderBands(); renderFeed();
   state.first = false;
 }
 
@@ -612,8 +694,9 @@ function shell() {
     <p class="front-note" id="frontNote"></p>
     <div class="strat" id="strat"></div>
 
-    <h2 class="sec">The road ahead</h2>
-    <div class="road" id="road"></div>
+    <h2 class="sec">The star chart</h2>
+    <div id="map"></div>
+    <p class="map-key" id="mapKey"></p>
 
     <h2 class="sec">Honors</h2>
     <div class="honors" id="honors"></div>
@@ -646,7 +729,7 @@ function shell() {
     document.getElementById('subtitle').textContent = cfg.subtitle || '';
     document.title = cfg.title;
     S = compute();
-    shell(); buildFront(); renderStrat(); renderRoad(); renderEvent(); renderHonors(); renderMatrix(); update();
+    shell(); buildFront(); renderStrat(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
     document.getElementById('app').innerHTML =
       '<p class="err">The campaign data did not load. Refresh the page in a minute.</p>';
