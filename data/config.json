@@ -1,0 +1,16 @@
+{
+  "title": "Tyrannic War Crusade",
+  "alliances": ["Defenders", "Invaders", "Raiders"],
+  "phases": [
+    { "name": "Phase 1", "start": null, "end": null, "complete": false },
+    { "name": "Phase 2", "start": null, "end": null, "complete": false },
+    { "name": "Phase 3", "start": null, "end": null, "complete": false }
+  ],
+  "strategicPointsByPhase": [1, 2, 3],
+  "points": {
+    "largeFrom": 1500,
+    "small": { "win": 3, "draw": 2, "loss": 1 },
+    "large": { "win": 4, "draw": 3, "loss": 1 }
+  },
+  "finaleWinner": null
+}

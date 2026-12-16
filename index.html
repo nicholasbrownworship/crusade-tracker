@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyrannic War Crusade</title>
+<style>
+  :root {
+    --bg: #0f1113; --panel: #171a1d; --line: #2a2f34; --text: #e6e3dc;
+    --muted: #9a978f; --accent: #c8a24a; --win: #6fae6f; --loss: #c0625a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 2.5rem 1.25rem 1.5rem; max-width: 1000px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: .04em; text-transform: uppercase; }
+  header p { margin: .4rem 0 0; color: var(--muted); }
+  main { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { margin-top: 2.25rem; }
+  h2 { font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .big { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl { overflow-x: auto; }
+  .win { color: var(--win); } .loss { color: var(--loss); }
+  .empty { color: var(--muted); padding: 1rem; background: var(--panel);
+    border: 1px dashed var(--line); border-radius: 6px; }
+  .tag { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border: 1px solid var(--line);
+    border-radius: 99px; color: var(--muted); }
+  a { color: var(--accent); }
+  .err { color: var(--loss); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Tyrannic War Crusade</h1>
+  <p>Valhalla's Vault, Harrison AR &middot; results update automatically from Discord</p>
+</header>
+<main id="app"><p class="muted">Loading&hellip;</p></main>
+
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+  (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => String(s ?? '').trim().toLowerCase();
+
+async function getJSON(path, fallback) {
+  try {
+    const r = await fetch(path + '?t=' + Date.now());
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch (e) {
+    if (fallback !== undefined) return fallback;
+    throw e;
+  }
+}
+
+function pointsFor(cfg, size, result) {
+  const tier = size >= cfg.points.largeFrom ? cfg.points.large : cfg.points.small;
+  return tier[result];
+}
+
+function phaseIndex(cfg, iso) {
+  const t = new Date(iso).getTime();
+  let idx = 0;
+  cfg.phases.forEach((p, i) => {
+    if (p.start && t >= new Date(p.start).getTime()) idx = i;
+  });
+  return idx;
+}
+
+function compute(cfg, roster, matches) {
+  const byName = new Map();
+  roster.forEach((p) => {
+    [p.name, ...(p.aliases || [])].forEach((n) => byName.set(norm(n), p));
+  });
+  const lookup = (name) => byName.get(norm(name)) || null;
+
+  const players = new Map();
+  const getPlayer = (name) => {
+    const r = lookup(name);
+    const key = norm(r ? r.name : name);
+    if (!players.has(key)) {
+      players.set(key, { name: r ? r.name : name, rec: r, w: 0, d: 0, l: 0, pts: 0 });
+    }
+    return players.get(key);
+  };
+  roster.forEach((p) => getPlayer(p.name));
+
+  const nPhases = cfg.phases.length;
+  const allianceTotals = {};
+  cfg.alliances.forEach((a) => (allianceTotals[a] = Array(nPhases).fill(0)));
+
+  const rows = matches.map((m) => {
+    const [a, b] = m.players;
+    const results = m.winner === null ? ['draw', 'draw']
+      : m.winner === a ? ['win', 'loss'] : ['loss', 'win'];
+    const phase = phaseIndex(cfg, m.confirmedAt);
+    [[a, results[0]], [b, results[1]]].forEach(([name, res]) => {
+      const p = getPlayer(name);
+      const pts = pointsFor(cfg, m.size, res);
+      if (res === 'win') p.w++; else if (res === 'draw') p.d++; else p.l++;
+      p.pts += pts;
+      const al = p.rec && p.rec.alliance;
+      if (al && allianceTotals[al]) allianceTotals[al][phase] += pts;
+    });
+    return { ...m, phase };
+  });
+
+  // Strategic points: only for phases marked complete, leader must be unique.
+  const strategic = {};
+  cfg.alliances.forEach((a) => (strategic[a] = 0));
+  const phaseResults = cfg.phases.map((p, i) => {
+    const scores = cfg.alliances.map((a) => [a, allianceTotals[a][i]]);
+    const top = Math.max(...scores.map((s) => s[1]));
+    const leaders = scores.filter((s) => s[1] === top && top > 0).map((s) => s[0]);
+    let winner = null;
+    if (p.complete && leaders.length === 1) {
+      winner = leaders[0];
+      strategic[winner] += cfg.strategicPointsByPhase[i] || 0;
+    }
+    return { leaders, winner, tie: p.complete && leaders.length > 1 };
+  });
+
+  return { players: [...players.values()], rows, allianceTotals, strategic, phaseResults };
+}
+
+function render(cfg, roster, matches) {
+  document.getElementById('title').textContent = cfg.title;
+  document.title = cfg.title;
+  const s = compute(cfg, roster, matches);
+  let html = '';
+
+  // Alliance standings
+  html += '<section><h2>Alliance standings</h2><div class="cards">';
+  cfg.alliances.forEach((a) => {
+    const phasesTxt = s.allianceTotals[a]
+      .map((v, i) => `${esc(cfg.phases[i].name)}: <b>${v}</b>`).join(' &middot; ');
+    html += `<div class="card"><h3>${esc(a)}</h3>
+      <div class="big">${s.strategic[a]}</div><div class="muted">strategic points</div>
+      <p class="muted" style="margin:.7rem 0 0">Campaign points<br>${phasesTxt}</p></div>`;
+  });
+  html += '</div>';
+  const notes = [];
+  s.phaseResults.forEach((r, i) => {
+    if (r.winner) notes.push(`${esc(cfg.phases[i].name)} won by ${esc(r.winner)}`);
+    else if (r.tie) notes.push(`${esc(cfg.phases[i].name)} is tied; the finale decides`);
+  });
+  if (cfg.finaleWinner) notes.push(`Finale won by ${esc(cfg.finaleWinner)}`);
+  if (notes.length) html += `<p class="muted">${notes.join(' &middot; ')}</p>`;
+  html += '</section>';
+
+  // Players
+  html += '<section><h2>Players</h2>';
+  if (!s.players.length) {
+    html += '<div class="empty">No players yet. The roster appears here once sign-ups close.</div>';
+  } else {
+    const list = [...s.players].sort((x, y) => y.pts - x.pts || y.w - x.w || x.name.localeCompare(y.name));
+    html += '<div class="tbl"><table><thead><tr><th>Player</th><th>Alliance</th><th>Faction</th>' +
+      '<th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">Points</th></tr></thead><tbody>';
+    list.forEach((p) => {
+      const r = p.rec || {};
+      html += `<tr><td>${esc(p.name)}</td><td>${esc(r.alliance || '—')}</td><td>${esc(r.faction || '—')}</td>
+        <td class="num">${p.w}</td><td class="num">${p.d}</td><td class="num">${p.l}</td>
+        <td class="num"><b>${p.pts}</b></td></tr>`;
+    });
+    html += '</tbody></table></div>';
+  }
+  html += '</section>';
+
+  // Armies
+  const armies = roster.filter((p) => p.armyName || (p.characters && p.characters.length) || p.listUrl);
+  if (armies.length) {
+    html += '<section><h2>Armies</h2><div class="cards">';
+    armies.forEach((p) => {
+      html += `<div class="card"><h3>${esc(p.armyName || p.name)}</h3>
+        <div class="muted">${esc(p.name)} &middot; ${esc(p.faction || '')}</div>`;
+      if (p.characters && p.characters.length) {
+        html += `<p style="margin:.6rem 0 0">${p.characters.map(esc).join(', ')}</p>`;
+      }
+      if (/^https?:\/\//.test(p.listUrl || '')) {
+        html += `<p style="margin:.4rem 0 0"><a href="${esc(p.listUrl)}" target="_blank" rel="noopener">Army list</a></p>`;
+      }
+      html += '</div>';
+    });
+    html += '</div></section>';
+  }
+
+  // Matches
+  html += '<section><h2>Match results</h2>';
+  if (!s.rows.length) {
+    html += '<div class="empty">No games reported yet. Reports from Discord appear here automatically.</div>';
+  } else {
+    html += '<div class="tbl"><table><thead><tr><th>#</th><th>Date</th><th>Phase</th><th>Players</th>' +
+      '<th>Result</th><th class="num">Size</th><th>Mission</th></tr></thead><tbody>';
+    [...s.rows].reverse().forEach((m) => {
+      const res = m.winner === null ? '<span class="tag">Draw</span>'
+        : `<span class="win">${esc(m.winner)}</span>`;
+      const d = new Date(m.confirmedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      html += `<tr><td>${esc(m.id)}</td><td>${esc(d)}</td><td>${esc(cfg.phases[m.phase].name)}</td>
+        <td>${esc(m.players[0])} vs ${esc(m.players[1])}</td><td>${res}</td>
+        <td class="num">${esc(m.size)}</td><td>${esc((m.missions || []).join(' / '))}</td></tr>`;
+      if (m.notes && m.notes.length) {
+        html += `<tr><td></td><td colspan="6" class="muted">${m.notes.map(esc).join(' &middot; ')}</td></tr>`;
+      }
+    });
+    html += '</tbody></table></div>';
+  }
+  html += '</section>';
+
+  document.getElementById('app').innerHTML = html;
+}
+
+(async () => {
+  try {
+    const [cfg, roster, matches] = await Promise.all([
+      getJSON('data/config.json'),
+      getJSON('data/roster.json', []),
+      getJSON('data/matches.json', []),
+    ]);
+    render(cfg, roster, matches);
+  } catch (e) {
+    document.getElementById('app').innerHTML =
+      '<p class="err">Could not load the campaign data. Try refreshing in a minute.</p>';
+  }
+})();
+</script>
+</body>
+</html>
