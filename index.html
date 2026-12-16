@@ -4,248 +4,515 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyrannic War Crusade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f1113; --panel: #171a1d; --line: #2a2f34; --text: #e6e3dc;
-    --muted: #9a978f; --accent: #c8a24a; --win: #6fae6f; --loss: #c0625a;
+    --bg: #0f1815;
+    --panel: #16231f;
+    --panel2: #1c2c27;
+    --line: #2b3f38;
+    --bone: #ece5d2;
+    --muted: #94a59c;
+    --defenders: #5fb4ff;
+    --invaders: #e04fb4;
+    --raiders: #f08a3c;
+    --none: #6b7a73;
+    --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --slant: 34px;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { padding: 2.5rem 1.25rem 1.5rem; max-width: 1000px; margin: 0 auto; }
-  h1 { margin: 0; font-size: 2rem; letter-spacing: .04em; text-transform: uppercase; }
-  header p { margin: .4rem 0 0; color: var(--muted); }
-  main { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem 4rem; }
-  section { margin-top: 2.25rem; }
-  h2 { font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
-  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
-  .card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
-  .big { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
-  .muted { color: var(--muted); font-size: .9rem; }
-  table { width: 100%; border-collapse: collapse; background: var(--panel);
-    border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
-  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  tr:last-child td { border-bottom: 0; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .tbl { overflow-x: auto; }
-  .win { color: var(--win); } .loss { color: var(--loss); }
-  .empty { color: var(--muted); padding: 1rem; background: var(--panel);
-    border: 1px dashed var(--line); border-radius: 6px; }
-  .tag { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border: 1px solid var(--line);
-    border-radius: 99px; color: var(--muted); }
-  a { color: var(--accent); }
-  .err { color: var(--loss); }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--bone);
+    font: 400 16px/1.55 var(--body);
+    background-image:
+      radial-gradient(1200px 500px at 85% -10%, rgba(224,79,180,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 0%, rgba(95,180,255,.09), transparent 60%);
+  }
+  :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* masthead */
+  .mast { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+    gap: 1rem; padding: 2.2rem 0 1.4rem; }
+  .mast h1 { margin: 0; font: 900 clamp(2.6rem, 8vw, 5rem)/.9 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+  .mast p { margin: .5rem 0 0; color: var(--muted); }
+  .event { text-align: right; }
+  .event b { display: block; font: 800 2rem/1 var(--display); }
+  .event span { color: var(--muted); font-size: .9rem; }
+
+  /* phase tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .tab { font: 600 .95rem var(--body); color: var(--muted); background: transparent;
+    border: 1px solid var(--line); border-radius: 99px; padding: .4rem 1rem; cursor: pointer; }
+  .tab:hover { color: var(--bone); border-color: var(--muted); }
+  .tab[aria-pressed="true"] { background: var(--bone); color: #101814; border-color: var(--bone); }
+
+  /* the front line */
+  .front { display: flex; min-height: 190px; margin: 0 calc(var(--slant) / 2 * -1) 0 0; }
+  .blade {
+    position: relative; flex: 1 1 0; min-width: 0; padding: 1.2rem calc(var(--slant) + .6rem) 1.2rem calc(var(--slant) + .6rem);
+    clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    margin-right: calc(var(--slant) * -1 + 6px);
+    transition: flex-grow 1.1s cubic-bezier(.2,.8,.2,1);
+    color: #0c1411; display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; border: 0; text-align: left; font: inherit;
+  }
+  .blade:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); padding-left: 1.4rem; }
+  .blade:last-child { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); margin-right: 0; padding-right: 1.4rem; }
+  .blade h2 { margin: 0; font: 800 1.5rem/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .blade .pts { font: 900 clamp(3rem, 9vw, 5.5rem)/.85 var(--display); }
+  .blade small { font: 600 .85rem var(--body); opacity: .75; }
+  .blade[aria-pressed="true"] { filter: brightness(1.12) saturate(1.1); }
+  .blade.dim { filter: saturate(.4) brightness(.7); }
+  .front-note { color: var(--muted); font-size: .92rem; margin: .8rem 0 0; min-height: 1.4em; }
+
+  /* strategic points */
+  .strat { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+  .strat-card { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: .9rem 1rem; }
+  .strat-card h3 { margin: 0 0 .5rem; font: 800 1.15rem var(--display); }
+  .slots { display: flex; gap: .5rem; }
+  .slot { flex: 1; text-align: center; border: 1px dashed var(--line); border-radius: 8px; padding: .35rem 0;
+    font: 800 1.3rem/1 var(--display); color: var(--muted); }
+  .slot small { display: block; font: 400 .72rem var(--body); margin-top: .15rem; }
+  .slot.won { border-style: solid; color: #0c1411; }
+
+  /* road ahead */
+  h2.sec { margin: 3rem 0 1rem; font: 800 1.9rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .road { display: grid; grid-template-columns: repeat(3, 1fr) 1.2fr; gap: .8rem; }
+  .leg { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+  .leg.now { border-color: var(--bone); }
+  .leg h3 { margin: 0; font: 800 1.2rem var(--display); }
+  .leg .sizes { display: flex; gap: .35rem; margin: .6rem 0 .4rem; flex-wrap: wrap; }
+  .leg .sizes span { background: var(--panel2); border-radius: 6px; padding: .15rem .5rem; font: 700 .9rem var(--display); letter-spacing: .02em; }
+  .leg p { margin: 0; color: var(--muted); font-size: .85rem; }
+  .leg.finale { background: var(--bone); color: #101814; border-color: var(--bone); }
+  .leg.finale p { color: #3a4a43; }
+  .leg.finale .sizes span { background: #d8d0b9; }
+
+  /* controls */
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.1rem; }
+  .chip { font: 600 .9rem var(--body); background: var(--panel); color: var(--bone); border: 1px solid var(--line);
+    border-radius: 99px; padding: .35rem .9rem; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
+  .chip i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--c, var(--none)); }
+  .chip[aria-pressed="true"] { border-color: var(--bone); background: var(--panel2); }
+  .controls .grow { flex: 1; min-width: 160px; }
+  input[type=search], select { width: 100%; background: var(--panel); color: var(--bone); border: 1px solid var(--line);
+    border-radius: 8px; padding: .5rem .7rem; font: inherit; }
+  select { width: auto; }
+
+  /* warbands */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+  .band { position: relative; text-align: left; font: inherit; color: inherit; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1rem 1rem 1.3rem;
+    transition: transform .18s ease, border-color .18s ease; overflow: hidden; }
+  .band::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--c, var(--none)); }
+  .band:hover { transform: translateY(-3px); border-color: var(--c, var(--muted)); }
+  .band h3 { margin: 0; font: 800 1.45rem/1.05 var(--display); }
+  .band .who { color: var(--muted); font-size: .9rem; margin-top: .15rem; }
+  .band .row { display: flex; align-items: end; justify-content: space-between; margin-top: .9rem; }
+  .band .rec { color: var(--muted); font-size: .9rem; }
+  .band .big { font: 900 2.2rem/1 var(--display); color: var(--c, var(--bone)); }
+  .band .no-army { color: var(--muted); font-style: italic; font-size: .9rem; margin-top: .5rem; }
+
+  /* battle reports */
+  .feed { display: grid; gap: .8rem; }
+  .report { display: grid; grid-template-columns: 3.2rem 1fr auto; gap: .2rem 1rem; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+  .report .n { font: 900 1.7rem var(--display); color: var(--muted); }
+  .report .line { font: 800 1.4rem/1.1 var(--display); }
+  .report .line .vs { font: 400 .9rem var(--body); color: var(--muted); margin: 0 .4rem; }
+  .report .line .w { color: var(--c); }
+  .report .meta { color: var(--muted); font-size: .88rem; text-align: right; }
+  .report .note { grid-column: 2 / 4; margin: .4rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line);
+    font-style: italic; color: #cfc8b4; }
+  .empty { border: 1px dashed var(--line); border-radius: 10px; padding: 1.4rem; color: var(--muted); }
+
+  /* how it works */
+  .how { margin: 3rem 0 4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.3rem; }
+  .how h2 { margin: 0 0 .6rem; font: 800 1.4rem var(--display); }
+  .how code { background: var(--panel2); padding: .1rem .45rem; border-radius: 5px; }
+  .how p { margin: .4rem 0; max-width: 70ch; }
+
+  /* dialog */
+  dialog { border: 1px solid var(--line); background: var(--panel); color: var(--bone); border-radius: 14px;
+    padding: 0; width: min(640px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); }
+  dialog::backdrop { background: rgba(5,10,8,.75); }
+  .dlg-head { padding: 1.3rem 1.4rem 1rem; border-top: 8px solid var(--c, var(--none)); position: relative; }
+  .dlg-head h2 { margin: 0; font: 900 2.3rem/1 var(--display); }
+  .dlg-head p { margin: .25rem 0 0; color: var(--muted); }
+  .dlg-x { position: absolute; top: .9rem; right: .9rem; background: var(--panel2); color: var(--bone);
+    border: 1px solid var(--line); border-radius: 8px; padding: .3rem .7rem; cursor: pointer; font: inherit; }
+  .dlg-body { padding: 0 1.4rem 1.4rem; overflow: auto; max-height: calc(100vh - 14rem); }
+  .stats { display: flex; gap: 1.6rem; margin: .4rem 0 1rem; }
+  .stats div b { display: block; font: 900 2rem/1 var(--display); }
+  .stats div span { color: var(--muted); font-size: .85rem; }
+  .btn { display: inline-block; background: var(--bone); color: #101814; font-weight: 600; text-decoration: none;
+    padding: .55rem 1rem; border-radius: 8px; }
+  .chars { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; }
+  .chars span { background: var(--panel2); border-radius: 6px; padding: .15rem .6rem; }
+  .hist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .5rem; }
+  .hist li { display: flex; justify-content: space-between; gap: 1rem; background: var(--panel2); border-radius: 8px; padding: .5rem .8rem; }
+  .hist .res { font: 800 1.1rem var(--display); }
+  .res.W { color: #7fd48a; } .res.L { color: #e07a72; } .res.D { color: var(--muted); }
+
+  .err { color: #e07a72; }
+  @media (max-width: 760px) {
+    :root { --slant: 18px; }
+    .front { flex-direction: column; margin-right: 0; min-height: 0; }
+    .blade, .blade:first-child, .blade:last-child { clip-path: none; margin: 0 0 6px; padding: .9rem 1.1rem; flex: none !important; min-height: 100px; border-radius: 8px; }
+    .road { grid-template-columns: 1fr 1fr; }
+    .leg.finale { grid-column: 1 / -1; }
+    .report { grid-template-columns: 2.4rem 1fr; }
+    .report .meta { grid-column: 2; text-align: left; }
+    .report .note { grid-column: 2; }
+    .event { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blade { transition: none; } .band { transition: none; } html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title">Tyrannic War Crusade</h1>
-  <p>Valhalla's Vault, Harrison AR &middot; results update automatically from Discord</p>
-</header>
-<main id="app"><p class="muted">Loading&hellip;</p></main>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <h1 id="title">Tyrannic War Crusade</h1>
+      <p id="subtitle"></p>
+    </div>
+    <div class="event" id="event"></div>
+  </header>
+
+  <main id="app"><p class="empty">Loading the war room&hellip;</p></main>
+
+  <section class="how">
+    <h2>Join the fight</h2>
+    <p>After every game, both players type <code>/report</code> in #after-action-report. When the two reports agree, the result lands here on its own.</p>
+    <p>Type <code>/army</code> in Discord to add your army name, your New Recruit list link and your named characters.</p>
+  </section>
+</div>
+
+<dialog id="dlg" aria-label="Warband details"></dialog>
 
 <script>
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
   (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => String(s ?? '').trim().toLowerCase();
+const DEFAULT_COLORS = ['#5fb4ff', '#e04fb4', '#f08a3c', '#7fd48a', '#e8d34a'];
+
+let cfg, roster, matches, S; // data + computed
+const state = { phase: 'all', alliance: null, q: '', sort: 'points', first: true };
 
 async function getJSON(path, fallback) {
   try {
     const r = await fetch(path + '?t=' + Date.now());
     if (!r.ok) throw new Error(r.status);
     return await r.json();
-  } catch (e) {
-    if (fallback !== undefined) return fallback;
-    throw e;
-  }
+  } catch (e) { if (fallback !== undefined) return fallback; throw e; }
 }
 
-function pointsFor(cfg, size, result) {
+const colorOf = (a) => (cfg.allianceColors && cfg.allianceColors[a]) ||
+  DEFAULT_COLORS[Math.max(0, cfg.alliances.indexOf(a)) % DEFAULT_COLORS.length];
+const colorVar = (a) => (a ? colorOf(a) : 'var(--none)');
+
+function pointsFor(size, result) {
   const tier = size >= cfg.points.largeFrom ? cfg.points.large : cfg.points.small;
   return tier[result];
 }
-
-function phaseIndex(cfg, iso) {
+function phaseIndex(iso) {
   const t = new Date(iso).getTime();
   let idx = 0;
-  cfg.phases.forEach((p, i) => {
-    if (p.start && t >= new Date(p.start).getTime()) idx = i;
-  });
+  cfg.phases.forEach((p, i) => { if (p.start && t >= new Date(p.start).getTime()) idx = i; });
   return idx;
 }
 
-function compute(cfg, roster, matches) {
-  const byName = new Map();
-  roster.forEach((p) => {
-    [p.name, ...(p.aliases || [])].forEach((n) => byName.set(norm(n), p));
-  });
-  const lookup = (name) => byName.get(norm(name)) || null;
-
-  const players = new Map();
-  const getPlayer = (name) => {
-    const r = lookup(name);
-    const key = norm(r ? r.name : name);
-    if (!players.has(key)) {
-      players.set(key, { name: r ? r.name : name, rec: r, w: 0, d: 0, l: 0, pts: 0 });
-    }
-    return players.get(key);
-  };
-  roster.forEach((p) => getPlayer(p.name));
-
-  const nPhases = cfg.phases.length;
-  const allianceTotals = {};
-  cfg.alliances.forEach((a) => (allianceTotals[a] = Array(nPhases).fill(0)));
-
-  const rows = matches.map((m) => {
-    const [a, b] = m.players;
-    const results = m.winner === null ? ['draw', 'draw']
-      : m.winner === a ? ['win', 'loss'] : ['loss', 'win'];
-    const phase = phaseIndex(cfg, m.confirmedAt);
-    [[a, results[0]], [b, results[1]]].forEach(([name, res]) => {
-      const p = getPlayer(name);
-      const pts = pointsFor(cfg, m.size, res);
-      if (res === 'win') p.w++; else if (res === 'draw') p.d++; else p.l++;
-      p.pts += pts;
-      const al = p.rec && p.rec.alliance;
-      if (al && allianceTotals[al]) allianceTotals[al][phase] += pts;
-    });
-    return { ...m, phase };
-  });
-
-  // Strategic points: only for phases marked complete, leader must be unique.
-  const strategic = {};
-  cfg.alliances.forEach((a) => (strategic[a] = 0));
-  const phaseResults = cfg.phases.map((p, i) => {
-    const scores = cfg.alliances.map((a) => [a, allianceTotals[a][i]]);
-    const top = Math.max(...scores.map((s) => s[1]));
-    const leaders = scores.filter((s) => s[1] === top && top > 0).map((s) => s[0]);
-    let winner = null;
-    if (p.complete && leaders.length === 1) {
-      winner = leaders[0];
-      strategic[winner] += cfg.strategicPointsByPhase[i] || 0;
-    }
-    return { leaders, winner, tie: p.complete && leaders.length > 1 };
-  });
-
-  return { players: [...players.values()], rows, allianceTotals, strategic, phaseResults };
-}
-
-// Players enter armies in Discord (/army); merge them into the roster by name or alias.
-function mergeArmies(roster, armies) {
-  const merged = roster.map((p) => ({ ...p }));
-  const find = (name) => merged.find((p) =>
-    [p.name, ...(p.aliases || [])].some((n) => norm(n) === norm(name)));
-  armies.forEach((a) => {
-    const target = find(a.name);
-    const fields = { armyName: a.armyName, characters: a.characters, listUrl: a.listUrl };
-    if (target) Object.assign(target, fields);
-    else merged.push({ name: a.name, ...fields });
+function mergeArmies(base, entries) {
+  const merged = base.map((p) => ({ ...p }));
+  const find = (name) => merged.find((p) => [p.name, ...(p.aliases || [])].some((n) => norm(n) === norm(name)));
+  entries.forEach((a) => {
+    const t = find(a.name);
+    const f = { armyName: a.armyName, characters: a.characters, listUrl: a.listUrl };
+    if (t) Object.assign(t, f); else merged.push({ name: a.name, ...f });
   });
   return merged;
 }
 
-function render(cfg, rosterBase, matches, armyEntries) {
-  const roster = mergeArmies(rosterBase, armyEntries);
-  document.getElementById('title').textContent = cfg.title;
-  document.title = cfg.title;
-  const s = compute(cfg, roster, matches);
-  let html = '';
+function compute() {
+  const byName = new Map();
+  roster.forEach((p) => [p.name, ...(p.aliases || [])].forEach((n) => byName.set(norm(n), p)));
+  const canon = (name) => { const r = byName.get(norm(name)); return norm(r ? r.name : name); };
 
-  // Alliance standings
-  html += '<section><h2>Alliance standings</h2><div class="cards">';
-  cfg.alliances.forEach((a) => {
-    const phasesTxt = s.allianceTotals[a]
-      .map((v, i) => `${esc(cfg.phases[i].name)}: <b>${v}</b>`).join(' &middot; ');
-    html += `<div class="card"><h3>${esc(a)}</h3>
-      <div class="big">${s.strategic[a]}</div><div class="muted">strategic points</div>
-      <p class="muted" style="margin:.7rem 0 0">Campaign points<br>${phasesTxt}</p></div>`;
+  const players = new Map();
+  const get = (name) => {
+    const r = byName.get(norm(name));
+    const key = norm(r ? r.name : name);
+    if (!players.has(key)) players.set(key, { key, name: r ? r.name : name, rec: r || {}, hist: [] });
+    return players.get(key);
+  };
+  roster.forEach((p) => get(p.name));
+
+  const n = cfg.phases.length;
+  const totals = {};
+  cfg.alliances.forEach((a) => (totals[a] = Array(n).fill(0)));
+
+  const rows = matches.map((m) => {
+    const [a, b] = m.players;
+    const res = m.winner === null ? ['D', 'D'] : m.winner === a ? ['W', 'L'] : ['L', 'W'];
+    const phase = phaseIndex(m.confirmedAt);
+    [[a, b, res[0]], [b, a, res[1]]].forEach(([name, opp, r]) => {
+      const p = get(name);
+      const pts = pointsFor(m.size, { W: 'win', D: 'draw', L: 'loss' }[r]);
+      p.hist.push({ opp, r, pts, phase, size: m.size, mission: (m.missions || []).join(' / '), notes: m.notes || [], id: m.id });
+      const al = p.rec.alliance;
+      if (al && totals[al]) totals[al][phase] += pts;
+    });
+    return { ...m, phase, keys: [canon(a), canon(b)] };
   });
-  html += '</div>';
+
+  const strategic = {}; cfg.alliances.forEach((a) => (strategic[a] = 0));
+  const phaseResults = cfg.phases.map((p, i) => {
+    const scores = cfg.alliances.map((a) => [a, totals[a][i]]);
+    const top = Math.max(...scores.map((s) => s[1]));
+    const leaders = scores.filter((s) => s[1] === top && top > 0).map((s) => s[0]);
+    let winner = null;
+    if (p.complete && leaders.length === 1) { winner = leaders[0]; strategic[winner] += cfg.strategicPointsByPhase[i] || 0; }
+    return { leaders, winner, tie: p.complete && leaders.length > 1 };
+  });
+  return { players: [...players.values()], rows, totals, strategic, phaseResults, canon };
+}
+
+const inPhase = (phase) => (h) => state.phase === 'all' || h.phase === state.phase;
+function playerStats(p) {
+  const h = p.hist.filter(inPhase());
+  return { w: h.filter((x) => x.r === 'W').length, d: h.filter((x) => x.r === 'D').length,
+    l: h.filter((x) => x.r === 'L').length, pts: h.reduce((s, x) => s + x.pts, 0), games: h.length };
+}
+const shownTotal = (a) => state.phase === 'all'
+  ? S.totals[a].reduce((x, y) => x + y, 0) : S.totals[a][state.phase];
+
+/* ---------- front line ---------- */
+function buildFront() {
+  const el = document.getElementById('front');
+  el.innerHTML = cfg.alliances.map((a) => `
+    <button class="blade" data-a="${esc(a)}" style="background:${colorOf(a)}" aria-pressed="false"
+      aria-label="Filter to ${esc(a)}">
+      <h2>${esc(a)}</h2>
+      <div><div class="pts" data-pts>0</div><small>Campaign points</small></div>
+    </button>`).join('');
+  el.querySelectorAll('.blade').forEach((b) =>
+    b.addEventListener('click', () => { state.alliance = state.alliance === b.dataset.a ? null : b.dataset.a; update(); }));
+}
+function updateFront() {
+  const el = document.getElementById('front');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.querySelectorAll('.blade').forEach((b) => {
+    const a = b.dataset.a, v = shownTotal(a);
+    const apply = () => { b.style.flexGrow = (v + 0.6).toString(); };
+    if (state.first && !reduce) { b.style.flexGrow = '0.0001'; requestAnimationFrame(() => requestAnimationFrame(apply)); }
+    else apply();
+    countTo(b.querySelector('[data-pts]'), v, state.first && !reduce);
+    b.setAttribute('aria-pressed', state.alliance === a);
+    b.classList.toggle('dim', !!state.alliance && state.alliance !== a);
+  });
   const notes = [];
-  s.phaseResults.forEach((r, i) => {
-    if (r.winner) notes.push(`${esc(cfg.phases[i].name)} won by ${esc(r.winner)}`);
-    else if (r.tie) notes.push(`${esc(cfg.phases[i].name)} is tied; the finale decides`);
+  S.phaseResults.forEach((r, i) => {
+    if (r.winner) notes.push(`${cfg.phases[i].name} went to ${r.winner}.`);
+    else if (r.tie) notes.push(`${cfg.phases[i].name} is tied, so the finale decides.`);
   });
-  if (cfg.finaleWinner) notes.push(`Finale won by ${esc(cfg.finaleWinner)}`);
-  if (notes.length) html += `<p class="muted">${notes.join(' &middot; ')}</p>`;
-  html += '</section>';
+  if (cfg.finaleWinner) notes.push(`${cfg.finaleWinner} won the finale.`);
+  const none = cfg.alliances.every((a) => shownTotal(a) === 0);
+  document.getElementById('frontNote').textContent =
+    notes.join(' ') || (none ? 'No points yet. The blades grow as results come in.' : 'Click a blade to focus on one alliance.');
+}
+function countTo(el, to, animate) {
+  const from = animate ? 0 : Number(el.textContent) || 0;
+  if (from === to || !animate && el.dataset.v === String(to)) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 900;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step); el.dataset.v = to;
+}
 
-  // Players
-  html += '<section><h2>Players</h2>';
-  if (!s.players.length) {
-    html += '<div class="empty">No players yet. The roster appears here once sign-ups close.</div>';
-  } else {
-    const list = [...s.players].sort((x, y) => y.pts - x.pts || y.w - x.w || x.name.localeCompare(y.name));
-    html += '<div class="tbl"><table><thead><tr><th>Player</th><th>Alliance</th><th>Faction</th>' +
-      '<th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">Points</th></tr></thead><tbody>';
-    list.forEach((p) => {
-      const r = p.rec || {};
-      html += `<tr><td>${esc(p.name)}</td><td>${esc(r.alliance || '—')}</td><td>${esc(r.faction || '—')}</td>
-        <td class="num">${p.w}</td><td class="num">${p.d}</td><td class="num">${p.l}</td>
-        <td class="num"><b>${p.pts}</b></td></tr>`;
-    });
-    html += '</tbody></table></div>';
-  }
-  html += '</section>';
+/* ---------- strategic points ---------- */
+function renderStrat() {
+  document.getElementById('strat').innerHTML = cfg.alliances.map((a) => {
+    const slots = cfg.phases.map((p, i) => {
+      const won = S.phaseResults[i].winner === a;
+      const v = cfg.strategicPointsByPhase[i];
+      return `<div class="slot ${won ? 'won' : ''}" ${won ? `style="background:${colorOf(a)};border-color:${colorOf(a)}"` : ''}>${v}<small>${esc(p.name)}</small></div>`;
+    }).join('');
+    return `<div class="strat-card"><h3 style="color:${colorOf(a)}">${esc(a)}: ${S.strategic[a]} strategic</h3><div class="slots">${slots}</div></div>`;
+  }).join('');
+}
 
-  // Armies
-  const armies = roster.filter((p) => p.armyName || (p.characters && p.characters.length) || p.listUrl);
-  if (armies.length) {
-    html += '<section><h2>Armies</h2><div class="cards">';
-    armies.forEach((p) => {
-      html += `<div class="card"><h3>${esc(p.armyName || p.name)}</h3>
-        <div class="muted">${esc(p.name)} &middot; ${esc(p.faction || '')}</div>`;
-      if (p.characters && p.characters.length) {
-        html += `<p style="margin:.6rem 0 0">${p.characters.map(esc).join(', ')}</p>`;
-      }
-      if (/^https?:\/\//.test(p.listUrl || '')) {
-        html += `<p style="margin:.4rem 0 0"><a href="${esc(p.listUrl)}" target="_blank" rel="noopener">Army list</a></p>`;
-      }
-      html += '</div>';
-    });
-    html += '</div></section>';
-  }
+/* ---------- road ahead ---------- */
+function renderRoad() {
+  const cur = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : 0;
+  const fmt = (d) => d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null;
+  let html = cfg.phases.map((p, i) => {
+    const when = p.start ? `Starts ${fmt(p.start)}` : 'Dates to be set';
+    const status = p.complete ? 'Complete' : (i === cur ? 'In progress' : 'Upcoming');
+    return `<div class="leg ${i === cur && !p.complete ? 'now' : ''}"><h3>${esc(p.name)}</h3>
+      <div class="sizes">${(p.sizes || []).map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+      <p>${esc(status)}. ${esc(when)}.</p></div>`;
+  }).join('');
+  html += `<div class="leg finale"><h3>The finale</h3>
+    <div class="sizes"><span>${esc(cfg.finaleSize || 2000)}</span></div>
+    <p>Everyone plays on one Saturday at the store. It breaks any tie in strategic points.</p></div>`;
+  document.getElementById('road').innerHTML = html;
+}
 
-  // Matches
-  html += '<section><h2>Match results</h2>';
-  if (!s.rows.length) {
-    html += '<div class="empty">No games reported yet. Reports from Discord appear here automatically.</div>';
-  } else {
-    html += '<div class="tbl"><table><thead><tr><th>#</th><th>Date</th><th>Phase</th><th>Players</th>' +
-      '<th>Result</th><th class="num">Size</th><th>Mission</th></tr></thead><tbody>';
-    [...s.rows].reverse().forEach((m) => {
-      const res = m.winner === null ? '<span class="tag">Draw</span>'
-        : `<span class="win">${esc(m.winner)}</span>`;
-      const d = new Date(m.confirmedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      html += `<tr><td>${esc(m.id)}</td><td>${esc(d)}</td><td>${esc(cfg.phases[m.phase].name)}</td>
-        <td>${esc(m.players[0])} vs ${esc(m.players[1])}</td><td>${res}</td>
-        <td class="num">${esc(m.size)}</td><td>${esc((m.missions || []).join(' / '))}</td></tr>`;
-      if (m.notes && m.notes.length) {
-        html += `<tr><td></td><td colspan="6" class="muted">${m.notes.map(esc).join(' &middot; ')}</td></tr>`;
-      }
-    });
-    html += '</tbody></table></div>';
-  }
-  html += '</section>';
+/* ---------- controls ---------- */
+function renderTabs() {
+  const items = [['all', 'All phases'], ...cfg.phases.map((p, i) => [i, p.name])];
+  document.getElementById('tabs').innerHTML = items.map(([v, label]) =>
+    `<button class="tab" data-p="${v}" aria-pressed="${String(state.phase) === String(v)}">${esc(label)}</button>`).join('');
+  document.querySelectorAll('#tabs .tab').forEach((b) => b.addEventListener('click', () => {
+    state.phase = b.dataset.p === 'all' ? 'all' : Number(b.dataset.p); update();
+  }));
+}
+function renderChips() {
+  const items = [[null, 'Everyone'], ...cfg.alliances.map((a) => [a, a])];
+  document.getElementById('chips').innerHTML = items.map(([v, label]) =>
+    `<button class="chip" data-a="${esc(v ?? '')}" style="--c:${v ? colorOf(v) : 'var(--bone)'}" aria-pressed="${state.alliance === v}"><i></i>${esc(label)}</button>`).join('');
+  document.querySelectorAll('#chips .chip').forEach((b) => b.addEventListener('click', () => {
+    state.alliance = b.dataset.a || null; update();
+  }));
+}
 
-  document.getElementById('app').innerHTML = html;
+/* ---------- warbands ---------- */
+function visiblePlayers() {
+  let list = S.players.filter((p) => !state.alliance || p.rec.alliance === state.alliance);
+  const q = norm(state.q);
+  if (q) list = list.filter((p) => [p.name, p.rec.armyName, p.rec.faction, p.rec.alliance, ...(p.rec.characters || [])].some((v) => norm(v).includes(q)));
+  const st = new Map(list.map((p) => [p.key, playerStats(p)]));
+  list.sort((a, b) => state.sort === 'name' ? a.name.localeCompare(b.name)
+    : st.get(b.key).pts - st.get(a.key).pts || st.get(b.key).w - st.get(a.key).w || a.name.localeCompare(b.name));
+  return list.map((p) => ({ p, st: st.get(p.key) }));
+}
+function renderBands() {
+  const list = visiblePlayers();
+  const el = document.getElementById('bands');
+  if (!S.players.length) { el.innerHTML = '<div class="empty">No warbands yet. Type /army in Discord to put yours on the board.</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="empty">Nobody matches that filter. Clear the search or pick Everyone.</div>'; return; }
+  el.innerHTML = list.map(({ p, st }) => `
+    <button class="band" data-k="${esc(p.key)}" style="--c:${colorVar(p.rec.alliance)}">
+      <h3>${esc(p.rec.armyName || p.name)}</h3>
+      <div class="who">${esc(p.name)}${p.rec.faction ? ' plays ' + esc(p.rec.faction) : ''}</div>
+      ${p.rec.armyName ? '' : '<div class="no-army">No army added yet</div>'}
+      <div class="row"><span class="rec">${st.w} won, ${st.d} drawn, ${st.l} lost</span><span class="big">${st.pts}</span></div>
+    </button>`).join('');
+  el.querySelectorAll('.band').forEach((b) => b.addEventListener('click', () => openPlayer(b.dataset.k)));
+}
+
+/* ---------- battle reports ---------- */
+function renderFeed() {
+  const el = document.getElementById('feed');
+  let rows = S.rows.filter((r) => state.phase === 'all' || r.phase === state.phase);
+  if (state.alliance) rows = rows.filter((r) => r.players.some((n) => {
+    const p = S.players.find((x) => x.key === S.canon(n)); return p && p.rec.alliance === state.alliance; }));
+  const q = norm(state.q);
+  if (q) rows = rows.filter((r) => r.players.some((n) => norm(n).includes(q)) || (r.missions || []).some((m) => norm(m).includes(q)));
+  if (!rows.length) { el.innerHTML = '<div class="empty">No battles to show. Both players type /report in #after-action-report after a game.</div>'; return; }
+  el.innerHTML = [...rows].reverse().map((m) => {
+    const disp = (n) => { const p = S.players.find((x) => x.key === S.canon(n)); return p ? p.name : n; };
+    const [a, b] = m.players;
+    const alOf = (n) => { const p = S.players.find((x) => x.key === S.canon(n)); return p && p.rec.alliance; };
+    const d = new Date(m.confirmedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const line = m.winner === null
+      ? `<span>${esc(disp(a))}</span><span class="vs">drew with</span><span>${esc(disp(b))}</span>`
+      : (() => { const l = m.winner === a ? b : a;
+          return `<span class="w" style="--c:${colorVar(alOf(m.winner))}">${esc(disp(m.winner))}</span><span class="vs">defeated</span><span>${esc(disp(l))}</span>`; })();
+    return `<article class="report"><div class="n">${esc(m.id)}</div><div class="line">${line}</div>
+      <div class="meta">${esc(m.size)} points, ${esc((m.missions || []).join(' / ') || 'no mission listed')}<br>${esc(cfg.phases[m.phase].name)}, ${esc(d)}</div>
+      ${(m.notes || []).map((x) => `<p class="note">${esc(x)}</p>`).join('')}</article>`;
+  }).join('');
+}
+
+/* ---------- detail dialog ---------- */
+function openPlayer(key) {
+  const p = S.players.find((x) => x.key === key); if (!p) return;
+  const all = p.hist, w = all.filter((x) => x.r === 'W').length, d = all.filter((x) => x.r === 'D').length,
+    l = all.filter((x) => x.r === 'L').length, pts = all.reduce((s, x) => s + x.pts, 0);
+  const r = p.rec, dlg = document.getElementById('dlg');
+  dlg.style.setProperty('--c', colorVar(r.alliance));
+  dlg.innerHTML = `
+    <div class="dlg-head" style="--c:${colorVar(r.alliance)}">
+      <button class="dlg-x" id="dlgClose">Close</button>
+      <h2>${esc(r.armyName || p.name)}</h2>
+      <p>${esc(p.name)}${r.faction ? ', ' + esc(r.faction) : ''}${r.alliance ? ', ' + esc(r.alliance) : ''}</p>
+    </div>
+    <div class="dlg-body">
+      <div class="stats"><div><b>${pts}</b><span>Campaign points</span></div><div><b>${w}-${d}-${l}</b><span>Won, drawn, lost</span></div></div>
+      ${/^https?:\/\//.test(r.listUrl || '') ? `<a class="btn" href="${esc(r.listUrl)}" target="_blank" rel="noopener">Open army list</a>` : '<p class="muted">No army list link yet.</p>'}
+      ${(r.characters || []).length ? `<h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Named characters</h3><div class="chars">${r.characters.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+      <h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Battle history</h3>
+      ${all.length ? `<ul class="hist">${[...all].reverse().map((h) => `<li><span><b>${esc(({W:'Beat',L:'Lost to',D:'Drew with'})[h.r])} ${esc(h.opp)}</b><br><small style="color:var(--muted)">${esc(h.size)} points, ${esc(h.mission)}</small></span><span class="res ${h.r}">+${h.pts}</span></li>`).join('')}</ul>` : '<p style="color:var(--muted)">No games played yet.</p>'}
+    </div>`;
+  dlg.querySelector('#dlgClose').addEventListener('click', () => dlg.close());
+  dlg.showModal();
+}
+document.getElementById('dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
+
+/* ---------- event countdown ---------- */
+function renderEvent() {
+  const el = document.getElementById('event'), ev = cfg.nextEvent;
+  if (!ev || !ev.date) { el.innerHTML = ''; return; }
+  const days = Math.ceil((new Date(ev.date).getTime() - Date.now()) / 86400000);
+  if (days < 0) { el.innerHTML = ''; return; }
+  el.innerHTML = `<b>${days === 0 ? 'Today' : days === 1 ? '1 day' : days + ' days'}</b><span>until ${esc(ev.label)}</span>`;
+}
+
+function update() {
+  renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed();
+  state.first = false;
+}
+
+function shell() {
+  document.getElementById('app').innerHTML = `
+    <div class="tabs" id="tabs" role="group" aria-label="Phase"></div>
+    <div class="front" id="front"></div>
+    <p class="front-note" id="frontNote"></p>
+    <div class="strat" id="strat"></div>
+
+    <h2 class="sec">The road ahead</h2>
+    <div class="road" id="road"></div>
+
+    <h2 class="sec">Warbands</h2>
+    <div class="controls">
+      <div id="chips" style="display:contents"></div>
+      <div class="grow"><input type="search" id="q" placeholder="Search players, armies, factions" aria-label="Search"></div>
+      <select id="sort" aria-label="Sort"><option value="points">Most points</option><option value="name">Name</option></select>
+    </div>
+    <div class="grid" id="bands"></div>
+
+    <h2 class="sec">Battle reports</h2>
+    <div class="feed" id="feed"></div>`;
+  document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderFeed(); });
+  document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); });
 }
 
 (async () => {
   try {
-    const [cfg, roster, matches, armyEntries] = await Promise.all([
-      getJSON('data/config.json'),
-      getJSON('data/roster.json', []),
-      getJSON('data/matches.json', []),
-      getJSON('data/armies.json', []),
+    const [c, r, m, a] = await Promise.all([
+      getJSON('data/config.json'), getJSON('data/roster.json', []),
+      getJSON('data/matches.json', []), getJSON('data/armies.json', []),
     ]);
-    render(cfg, roster, matches, armyEntries);
+    cfg = c; matches = m; roster = mergeArmies(r, a);
+    document.getElementById('title').textContent = cfg.title;
+    document.getElementById('subtitle').textContent = cfg.subtitle || '';
+    document.title = cfg.title;
+    S = compute();
+    shell(); buildFront(); renderStrat(); renderRoad(); renderEvent(); update();
   } catch (e) {
     document.getElementById('app').innerHTML =
-      '<p class="err">Could not load the campaign data. Try refreshing in a minute.</p>';
+      '<p class="err">The campaign data did not load. Refresh the page in a minute.</p>';
   }
 })();
 </script>

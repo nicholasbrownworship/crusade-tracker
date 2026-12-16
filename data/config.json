@@ -1,16 +1,21 @@
 {
   "title": "Tyrannic War Crusade",
+  "subtitle": "Valhalla's Vault, Harrison AR",
   "alliances": ["Defenders", "Invaders", "Raiders"],
+  "allianceColors": { "Defenders": "#5fb4ff", "Invaders": "#e04fb4", "Raiders": "#f08a3c" },
   "phases": [
-    { "name": "Phase 1", "start": null, "end": null, "complete": false },
-    { "name": "Phase 2", "start": null, "end": null, "complete": false },
-    { "name": "Phase 3", "start": null, "end": null, "complete": false }
+    { "name": "Phase 1", "sizes": [750, 750, 750, 1000], "start": null, "end": null, "complete": false },
+    { "name": "Phase 2", "sizes": [1000, 1000, 1500, 1500], "start": null, "end": null, "complete": false },
+    { "name": "Phase 3", "sizes": [1500, 2000, 2000, 2000], "start": null, "end": null, "complete": false }
   ],
+  "finaleSize": 2000,
   "strategicPointsByPhase": [1, 2, 3],
   "points": {
     "largeFrom": 1500,
     "small": { "win": 3, "draw": 2, "loss": 1 },
     "large": { "win": 4, "draw": 3, "loss": 1 }
   },
-  "finaleWinner": null
+  "nextEvent": null,
+  "finaleWinner": null,
+  "awards": []
 }
