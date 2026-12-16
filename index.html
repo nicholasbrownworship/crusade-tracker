@@ -5,372 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyrannic War Crusade</title>
 <style>
-  @font-face { font-family: "Cinzel Decorative"; font-weight: 700; font-display: swap; src: url(fonts/cinzel-decorative-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cinzel Decorative"; font-weight: 900; font-display: swap; src: url(fonts/cinzel-decorative-latin-900-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Stardos Stencil"; font-weight: 400; font-display: swap; src: url(fonts/stardos-stencil-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Stardos Stencil"; font-weight: 700; font-display: swap; src: url(fonts/stardos-stencil-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "IM Fell DW Pica"; font-weight: 400; font-display: swap; src: url(fonts/im-fell-dw-pica-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "IM Fell DW Pica"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Grenze Gotisch"; font-weight: 600; font-display: swap; src: url(fonts/grenze-gotisch-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Grenze Gotisch"; font-weight: 700; font-display: swap; src: url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Grenze Gotisch"; font-weight: 900; font-display: swap; src: url(fonts/grenze-gotisch-latin-900-normal.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/barlow-latin-400-italic.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url(fonts/barlow-latin-700-normal.woff2) format("woff2"); }
 
   :root {
-    --infest: .22;
-    --bg: #0d0c0b; --iron: #1b1914; --iron2: #26231c; --line: #44391f;
-    --brass: #b8964a; --brass-dim: #6e5b2b;
-    --bone: #e8dfc4; --muted: #a79f88; --ink: #2a2014; --blood: #8f1a17;
-    --defenders: #5b92ee; --invaders: #cc45b0; --raiders: #e07a30; --none: #6d6a5e;
-    --gothic: "Cinzel Decorative", "Trajan Pro", Georgia, serif;
-    --stencil: "Stardos Stencil", "Arial Narrow", Impact, sans-serif;
-    --old: "IM Fell DW Pica", "Palatino Linotype", Georgia, serif;
+    --arch: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
+    --stone: #1a1713; --stone2: #24201a; --mortar: #0b0a08;
+    --gold: #c9a24a; --gold-hi: #f0d788; --gold-dim: #6f5a2a;
+    --bone: #e4dbc2; --muted: #a39a82; --blood: #8a1414;
+    --gothic: "Grenze Gotisch", "Palatino Linotype", Georgia, serif;
     --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+    --skull: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c9a24a' d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z'/><circle cx='11' cy='14' r='3.2' fill='%2315120e'/><circle cx='21' cy='14' r='3.2' fill='%2315120e'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%2315120e'/></svg>");
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; color: var(--bone); font: 400 17px/1.55 var(--body); min-height: 100vh; overflow-x: hidden;
-    background-color: var(--bg);
+    margin: 0; color: var(--bone); font: 400 17px/1.55 var(--body); min-height: 100vh; overflow-x: hidden; background-color: var(--stone);
     background-image:
-      radial-gradient(900px 420px at 50% -6%, rgba(184,150,74,.10), transparent 70%),
-      linear-gradient(90deg, transparent 0 calc(50% - 600px), rgba(255,255,255,.015) calc(50% - 600px) calc(50% - 599px), transparent calc(50% - 599px) calc(50% + 599px), rgba(255,255,255,.015) calc(50% + 599px) calc(50% + 600px), transparent calc(50% + 600px)),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+      radial-gradient(1100px 600px at 50% 0, rgba(201,162,74,.1), transparent 70%),
+      radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.6) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .06 0'/></filter><rect width='240' height='120' filter='url(%23n)'/><g fill='none' stroke='%230b0a08' stroke-width='3'><path d='M0 1.5H240M0 61.5H240M60 1.5V61.5M180 1.5V61.5M0 61.5V121M120 61.5V121M240 61.5V121'/></g></svg>");
   }
-  :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-  #creep { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  #creep .tyr { position: absolute; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+  .wrap { position: relative; max-width: 1020px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+  @media (min-width: 1240px) {
+    .wrap::before, .wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 54px; z-index: 0;
+      background:
+        linear-gradient(180deg, #3a3226 0 22px, #0b0a08 22px 26px, transparent 26px) top / 100% 100% no-repeat,
+        repeating-linear-gradient(90deg, #0b0a08 0 3px, #2c261d 3px 10px, #3b3326 10px 14px, #2c261d 14px 20px, #0b0a08 20px 23px),
+        #1d1913;
+      box-shadow: inset 0 0 22px rgba(0,0,0,.7); border-left: 3px solid #0b0a08; border-right: 3px solid #0b0a08; }
+    .wrap::before { left: -80px; } .wrap::after { right: -80px; }
+  }
+  .wrap > * { position: relative; z-index: 1; }
 
-  /* ---- the hive fleet: flesh and bone growing over the plates ---- */
-  .tyr { position: absolute; z-index: 2; width: var(--w); height: var(--w); pointer-events: none;
-    background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 3px 5px rgba(0,0,0,.6)); }
-  .tyr.tl.f0 { background-image: var(--flesh0tl); }
-  .tyr.tr.f0 { background-image: var(--flesh0tr); }
-  .tyr.bl.f0 { background-image: var(--flesh0bl); }
-  .tyr.br.f0 { background-image: var(--flesh0br); }
-  .tyr.tl.f1 { background-image: var(--flesh1tl); }
-  .tyr.tr.f1 { background-image: var(--flesh1tr); }
-  .tyr.bl.f1 { background-image: var(--flesh1bl); }
-  .tyr.br.f1 { background-image: var(--flesh1br); }
-  .tyr.tl.f2 { background-image: var(--flesh2tl); }
-  .tyr.tr.f2 { background-image: var(--flesh2tr); }
-  .tyr.bl.f2 { background-image: var(--flesh2bl); }
-  .tyr.br.f2 { background-image: var(--flesh2br); }
-  .tyr.tl { top: calc(var(--w) * -.09); left: calc(var(--w) * -.09); }
-  .tyr.tr { top: calc(var(--w) * -.09); right: calc(var(--w) * -.09); }
-  .tyr.bl { bottom: calc(var(--w) * -.09); left: calc(var(--w) * -.09); }
-  .tyr.br { bottom: calc(var(--w) * -.09); right: calc(var(--w) * -.09); }
-  .claw { position: absolute; z-index: 4; width: var(--w); height: calc(var(--w) * .652); pointer-events: none;
-    background: var(--claw0) no-repeat 0 0 / 100% 100%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.65)); }
-  .claw.tr { top: calc(var(--w) * -.2); right: calc(var(--w) * .85); transform: scaleX(-1) rotate(-6deg); }
-  .claw.br { bottom: calc(var(--w) * -.3); right: calc(var(--w) * .85); transform: scale(-1, -1) rotate(-6deg); }
-  .claw.tl { top: calc(var(--w) * -.2); left: calc(var(--w) * .85); transform: rotate(-6deg); }
-  .claw.bl { bottom: calc(var(--w) * -.3); left: calc(var(--w) * .85); transform: scaleY(-1) rotate(-6deg); }
+  /* ---- masthead: rose window, title, nothing boxed ---- */
+  .mast { text-align: center; padding: 2.2rem 0 1rem; }
+  .rose { width: clamp(170px, 34vw, 270px); margin: 0 auto -.4rem; filter: drop-shadow(0 0 28px rgba(201,162,74,.28)); }
+  .rose svg { display: block; width: 100%; height: auto; }
+  .mast h1 { margin: 0; font: 900 clamp(2.5rem, 9vw, 5.6rem)/.95 var(--gothic); color: var(--gold-hi); letter-spacing: .01em;
+    text-shadow: 0 2px 0 #3a2a08, 0 4px 0 #0b0a08, 0 0 32px rgba(201,162,74,.35); }
+  .rule { display: flex; align-items: center; gap: 1rem; margin: 1.1rem auto 0; max-width: 520px; }
+  .rule::before, .rule::after { content: ""; flex: 1; height: 5px; border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
+  .rule i { width: 28px; height: 28px; background: var(--skull) center / contain no-repeat; }
+  .threatline { margin: .9rem 0 0; font: 600 1.35rem/1.2 var(--gothic); color: var(--bone); letter-spacing: .02em; }
+  .threatline b { color: #d05a4a; font-weight: 700; margin-right: .5rem; }
+  .event { margin-top: .5rem; color: var(--muted); }
+  .event b { font: 700 1.7rem var(--gothic); color: var(--gold); margin-right: .45rem; }
+  #subtitle { color: var(--muted); margin: .4rem 0 0; }
 
-  /* ---- iron plates with brass filigree ---- */
-  .plate {
-    position: relative;
+  h2.sec { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 4rem 0 1.6rem;
+    font: 700 clamp(1.7rem, 5vw, 2.3rem)/1 var(--gothic); color: var(--gold); text-shadow: 0 2px 0 #000; }
+  h2.sec::before, h2.sec::after { content: ""; flex: 1; max-width: 220px; height: 5px; border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
+
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.2rem 0 2rem; }
+  .tab, .chip { font: 700 1.1rem var(--gothic); color: var(--muted); background: #100e0b; border: 1px solid var(--gold-dim); padding: .25rem 1.1rem; cursor: pointer;
+    box-shadow: inset 0 0 0 3px #100e0b, inset 0 0 0 4px var(--gold-dim); }
+  .tab:hover, .chip:hover { color: var(--gold-hi); }
+  .tab[aria-pressed="true"], .chip[aria-pressed="true"] { color: #1a1204; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 4px #5a4413; }
+  .chip i { display: inline-block; width: .6rem; height: .6rem; margin-right: .45rem; transform: rotate(45deg); background: var(--c, var(--muted)); }
+
+  /* ---- three lancet windows ---- */
+  .front { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 3vw, 2.2rem); align-items: end; }
+  .lancet { margin: 0; text-align: center; }
+  .win { display: block; position: relative; width: 100%; aspect-ratio: 1 / 2; padding: 0; border: 0; cursor: pointer; font: inherit; color: inherit;
+    clip-path: var(--arch); background: linear-gradient(90deg, #5b5040, #8d7d61 45%, #4a4132);
+    filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)); transition: filter .3s; }
+  .glass { position: absolute; inset: 3.2% 6% 0 6%; clip-path: var(--arch); background: #0b0a09; overflow: hidden; display: block; }
+  .lit { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fill, 8%); display: block;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--c) 82%, #000), color-mix(in srgb, var(--c) 58%, #000));
+    box-shadow: 0 -20px 40px -6px var(--c); transition: height 1.4s cubic-bezier(.2,.8,.2,1); }
+  .lead { position: absolute; inset: 0; pointer-events: none; display: block;
     background:
-      var(--fil-tl) top 3px left 3px / 40px no-repeat, var(--fil-tr) top 3px right 3px / 40px no-repeat,
-      var(--fil-bl) bottom 3px left 3px / 40px no-repeat, var(--fil-br) bottom 3px right 3px / 40px no-repeat,
-      linear-gradient(180deg, #25231d, #15130f);
-    border: 2px solid var(--line);
-    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--brass-dim), 0 8px 22px rgba(0,0,0,.6);
-  }
-  .plate > *:not(.tyr):not(.claw) { position: relative; z-index: 3; }
+      repeating-linear-gradient(60deg, transparent 0 22px, rgba(8,6,3,.85) 22px 24px),
+      repeating-linear-gradient(-60deg, transparent 0 22px, rgba(8,6,3,.85) 22px 24px),
+      linear-gradient(180deg, rgba(0,0,0,.45), transparent 35%); }
+  .pts { position: absolute; left: 0; right: 0; bottom: 6%; z-index: 2; font: 900 clamp(2.4rem, 8vw, 4.6rem)/1 var(--gothic); color: #fff4d2; text-shadow: 0 2px 0 rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.7); }
+  .win:hover { filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)) brightness(1.15); }
+  .win[aria-pressed="true"] { filter: drop-shadow(0 0 16px var(--c)) drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
+  .lancet.dim .win { filter: grayscale(.8) brightness(.55) drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
+  .sill { margin-top: -2px; padding: .7rem .5rem .8rem; background: linear-gradient(180deg, #6b5f4b, #3d3528); border: 2px solid #0b0a08; border-top: 4px solid #8d7d61;
+    box-shadow: 0 8px 14px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.07); }
+  .sill h2 { margin: 0; font: 900 clamp(1.15rem, 3.6vw, 1.8rem)/1.05 var(--gothic); color: var(--gold-hi); text-shadow: 0 1px 0 #000; }
+  .sill .sp { color: #cfc4a6; font-size: .92rem; margin-top: .1rem; }
+  .pips { display: flex; justify-content: center; gap: .4rem; margin-top: .5rem; }
+  .pip { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid #1b160e; background: #17130d;
+    font: 700 .85rem var(--gothic); color: #8a7f66; }
+  .pip.won { background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #6a5018); color: #2a1c04; border-color: #3a2a08; box-shadow: 0 0 10px rgba(240,215,136,.45); }
+  .front-note { text-align: center; color: var(--muted); font: italic 1.05rem var(--body); margin: 1.4rem 0 0; min-height: 1.4em; }
 
-  /* ---- masthead ---- */
-  .mast { padding: 2.2rem 0 .4rem; }
-  .titleplate { padding: 2rem 2.4rem 1.6rem; }
-  .mast h1 { margin: 0; font: 900 clamp(2rem, 6.4vw, 4rem)/1.08 var(--gothic); letter-spacing: .03em; text-transform: uppercase;
-    color: var(--bone); text-shadow: 0 2px 0 #000, 0 0 22px rgba(184,150,74,.3); max-width: 15ch; }
-  .threat { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .8rem; padding: .35rem .9rem;
-    background: repeating-linear-gradient(135deg, rgba(184,150,74,.18) 0 8px, transparent 8px 16px), #0d0c0b;
-    border: 1px solid var(--brass-dim); border-left: 5px solid var(--blood); }
-  .threat b { font: 700 .85rem var(--stencil); letter-spacing: .08em; color: #d46a5f; text-transform: uppercase; }
-  .threat span { font: 400 1.02rem var(--old); color: var(--bone); }
-  .event { margin-top: .9rem; }
-  .event b { font: 700 1.7rem/1 var(--gothic); color: var(--brass); }
-  .event span { color: var(--muted); margin-left: .5rem; }
-  .hazard { height: 9px; margin: 1.3rem 0 1.5rem; border: 1px solid #000;
-    background: repeating-linear-gradient(135deg, var(--brass) 0 12px, #15130e 12px 24px); opacity: .8; }
+  /* ---- commendations: hanging pennants ---- */
+  .honors { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8rem 1.4rem; padding-top: .8rem; }
+  .pennant { position: relative; width: 178px; padding-top: 10px; }
+  .pennant::before { content: ""; position: absolute; top: 0; left: -8px; right: -8px; height: 10px; border-radius: 5px; z-index: 3;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, #5f4a15); box-shadow: 0 3px 5px rgba(0,0,0,.6); }
+  .cloth { position: relative; padding: 1.1rem .9rem 3.6rem; min-height: 230px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.4), transparent 20%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, #6c1414, #3f0b0b);
+    box-shadow: inset 0 0 0 4px #3f0b0b, inset 0 0 0 6px var(--gold-dim), inset 0 0 28px rgba(0,0,0,.5); }
+  .pennant.manual .cloth { background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 20%), linear-gradient(180deg, #1c1c24, #0d0d12); box-shadow: inset 0 0 0 4px #0d0d12, inset 0 0 0 6px var(--gold), inset 0 0 28px rgba(0,0,0,.5); }
+  .pennant .sk { display: block; width: 26px; height: 26px; margin: .3rem auto .2rem; background: var(--skull) center / contain no-repeat; }
+  .pennant h3 { margin: 0; font: 700 1.2rem/1.05 var(--gothic); color: var(--gold-hi); }
+  .pennant .who { margin-top: .4rem; font: 700 1.05rem/1.2 var(--body); }
+  .pennant p { margin: .3rem 0 0; font: italic .88rem/1.25 var(--body); color: #cbbd9c; }
 
-  h2.sec { display: flex; align-items: center; gap: .9rem; margin: 3.4rem 0 1.3rem;
-    font: 700 clamp(1.2rem, 3.4vw, 1.7rem)/1.1 var(--gothic); letter-spacing: .05em; text-transform: uppercase; color: var(--bone); }
-  h2.sec::before { content: ""; width: 12px; height: 12px; background: var(--brass); transform: rotate(45deg); flex: none;
-    box-shadow: 0 0 0 3px #15130e, 0 0 0 4px var(--brass-dim); }
-  h2.sec::after { content: ""; flex: 1; height: 3px; border-top: 1px solid var(--brass-dim); border-bottom: 1px solid var(--brass-dim); }
-
-  /* ---- tabs and chips ---- */
-  .tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.4rem; }
-  .tab, .chip { font: 700 .92rem var(--stencil); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-    background: linear-gradient(180deg, #26231c, #16140f); border: 1px solid var(--brass-dim); border-radius: 2px;
-    padding: .42rem 1.1rem; cursor: pointer; box-shadow: inset 0 0 0 2px #0d0c0b; }
-  .tab:hover, .chip:hover { color: var(--bone); border-color: var(--brass); }
-  .tab[aria-pressed="true"], .chip[aria-pressed="true"] { background: linear-gradient(180deg, #d1ac58, #a07f35); color: #15120a; border-color: #e1bf6e; }
-  .chip { display: inline-flex; gap: .5rem; align-items: center; }
-  .chip i { width: .7rem; height: .7rem; transform: rotate(45deg); background: var(--c, var(--none)); box-shadow: 0 0 0 1px #000; }
-
-  /* ---- the front line: banners hanging from a brass rod ---- */
-  .front { position: relative; display: flex; gap: 8px; padding-top: 26px; margin-bottom: 0; }
-  .rod { position: absolute; top: 4px; left: -14px; right: -14px; height: 16px; z-index: 5; border-radius: 8px;
-    background: linear-gradient(180deg, #e2c373, #a07d2a 45%, #5c4510); box-shadow: 0 4px 8px rgba(0,0,0,.6); }
-  .rod::before, .rod::after { content: ""; position: absolute; top: -6px; width: 26px; height: 28px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f0d48a, #a07d2a 60%, #5c4510); box-shadow: 0 3px 6px rgba(0,0,0,.6); }
-  .rod::before { left: -8px; } .rod::after { right: -8px; }
-  .blade {
-    position: relative; flex: 1 1 0; min-width: 0; min-height: 250px; padding: 1.6rem 1.3rem 4.6rem;
-    transition: flex-grow 1.1s cubic-bezier(.2,.8,.2,1);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
-    color: #120c05; display: flex; flex-direction: column; justify-content: space-between;
-    cursor: pointer; border: 0; text-align: left; font: inherit;
-    background-image:
-      linear-gradient(180deg, rgba(0,0,0,.35) 0, transparent 14px),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px),
-      linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.5));
-    background-blend-mode: normal; box-shadow: inset 0 0 40px rgba(0,0,0,.45);
-  }
-  .blade { filter: saturate(.72) brightness(.82); }
-  .blade h2 { margin: 0; font: 900 1.25rem/1.1 var(--gothic); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .blade .pts { font: 900 clamp(3rem, 9vw, 5.4rem)/.9 var(--gothic); }
-  .blade small { font: 700 .95rem var(--old); opacity: .85; }
-  .blade[aria-pressed="true"] { filter: brightness(1.14) saturate(1.1); }
-  .blade.dim { filter: saturate(.3) brightness(.6); }
-  .front > .tyr { z-index: 6; }
-  .front-note { color: var(--muted); font: italic 1.02rem var(--old); margin: .9rem 0 0; min-height: 1.4em; }
-
-  /* ---- strategic points ---- */
-  .strat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
-  .strat-card { padding: 1rem 1.1rem 1rem; }
-  .strat-card h3 { margin: 0 0 .7rem; font: 700 .98rem var(--stencil); letter-spacing: .06em; text-transform: uppercase; padding-left: 1.2rem; }
-  .slots { display: flex; gap: .5rem; padding: 0 .9rem; }
-  .slot { flex: 1; text-align: center; border: 2px solid var(--brass-dim); border-radius: 50% / 40%; padding: .3rem 0;
-    font: 900 1.25rem/1 var(--gothic); color: var(--muted); background: #0d0c0b; }
-  .slot small { display: block; font: 400 .72rem var(--body); margin-top: .1rem; }
-  .slot.won { color: #120c05; border-color: #f0d48a; box-shadow: 0 0 14px -2px currentColor; }
-
-  /* ---- controls ---- */
-  .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.4rem; }
-  .controls .grow { flex: 1; min-width: 170px; }
-  input[type=search], select { width: 100%; background: #0d0c0b; color: var(--bone); border: 1px solid var(--brass-dim);
-    border-radius: 2px; padding: .5rem .7rem; font: inherit; }
+  /* ---- muster roll: a stone tablet, not cards ---- */
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; align-items: center; margin-bottom: 1.4rem; }
+  .controls .grow { flex: 1 1 200px; max-width: 320px; }
+  input[type=search], select { width: 100%; background: #0e0c09; color: var(--bone); border: 1px solid var(--gold-dim); padding: .5rem .7rem; font: inherit; }
   select { width: auto; }
+  .tablet { border: 3px solid #0b0a08; background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .85  0 0 0 0 .7  0 0 0 .1 0'/></filter><rect width='300' height='300' filter='url(%23s)'/></svg>"),
+      linear-gradient(180deg, #2c271e, #1d1913);
+    box-shadow: inset 0 0 0 4px #17130d, inset 0 0 0 5px var(--gold-dim), 0 10px 24px rgba(0,0,0,.65); padding: 1rem 1.4rem; }
+  .row { display: grid; grid-template-columns: 3.2rem 4px auto 1fr auto auto; gap: .9rem; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+    background: none; border: 0; border-bottom: 1px solid rgba(201,162,74,.22); padding: .85rem .2rem; }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: linear-gradient(90deg, rgba(201,162,74,.12), transparent); }
+  .rank { font: 700 1.6rem var(--gothic); color: var(--gold-dim); text-align: right; }
+  .sigil { align-self: stretch; background: var(--c, var(--muted)); box-shadow: 0 0 10px -1px var(--c, transparent); }
+  .thumb { width: 74px; height: 54px; object-fit: cover; border: 2px solid #0b0a08; outline: 1px solid var(--gold-dim); }
+  .nm b { display: block; font: 700 1.5rem/1.1 var(--gothic); color: var(--bone); text-shadow: 0 1px 0 #000; }
+  .nm small { color: var(--muted); font-size: .96rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
+  .pill { font: 700 .95rem/1 var(--gothic); color: var(--gold); border: 1px solid var(--gold-dim); padding: .15rem .5rem; }
+  .row .rec { color: var(--muted); font-size: .92rem; white-space: nowrap; }
+  .row .big { font: 900 2.2rem/1 var(--gothic); color: var(--c, var(--gold-hi)); min-width: 2.4ch; text-align: right; text-shadow: 0 2px 0 #000; }
+  .no-army { color: var(--muted); font-style: italic; }
+  .empty { padding: 1.6rem; text-align: center; color: var(--muted); font: italic 1.05rem var(--body); }
 
-  /* ---- warbands ---- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-  .band { text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 1.5rem 1.2rem 1.3rem; min-height: 190px;
-    transition: transform .18s ease; }
-  .band:hover { transform: translateY(-3px); }
-  .band:hover { border-color: var(--brass); }
-  .band .gem { position: absolute !important; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px; transform: rotate(45deg);
-    background: var(--c, var(--none)); border: 2px solid var(--brass); box-shadow: 0 0 10px -1px var(--c, transparent); z-index: 4 !important; }
-  .band h3 { margin: 0; font: 700 1.2rem/1.15 var(--gothic); letter-spacing: .02em; padding: 0 .4rem; }
-  .band .who { color: var(--muted); font: italic 1rem var(--old); margin: .25rem .4rem 0; }
-  .band .row { display: flex; align-items: end; justify-content: space-between; margin: 1rem .4rem 0; }
-  .band .rec { color: var(--muted); font-size: .92rem; }
-  .band .big { font: 900 2.2rem/1 var(--gothic); color: var(--c, var(--bone)); }
-  .band .no-army { color: var(--muted); font-style: italic; font-size: .92rem; margin: .5rem .4rem 0; }
-  .band .ph { margin: -.4rem .3rem .8rem; height: 150px; background: #0d0c0b; border: 2px solid var(--brass-dim); box-shadow: 0 0 0 1px #000; }
-  .band .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pills { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem .4rem 0; }
-  .pill { font: 700 .72rem var(--stencil); letter-spacing: .06em; background: #0d0c0b; border: 1px solid var(--brass-dim);
-    color: var(--brass); border-radius: 2px; padding: .1rem .55rem; text-transform: uppercase; }
+  /* ---- ledger of engagements ---- */
+  .mx-wrap { overflow-x: auto; }
+  table.mx { border-collapse: separate; border-spacing: 3px; margin: .4rem auto; }
+  table.mx th { font: 700 1rem var(--gothic); padding: 0 .4rem; white-space: nowrap; text-align: right; }
+  table.mx thead th { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 5.8rem; vertical-align: bottom; }
+  table.mx td { width: 2.7rem; min-width: 2.7rem; height: 2.2rem; text-align: center; background: rgba(0,0,0,.4); border: 1px solid rgba(201,162,74,.15); font: 700 .92rem var(--body); }
+  table.mx td.self { background: repeating-linear-gradient(45deg, #17130d 0 3px, transparent 3px 7px); }
+  table.mx td.W { background: rgba(80,160,100,.22); color: #8fdca0; } table.mx td.L { background: rgba(190,60,50,.25); color: #f0958b; }
+  table.mx td.D { background: rgba(163,157,138,.18); } table.mx td.M { background: rgba(201,162,74,.2); }
+  .mx-note { text-align: center; color: var(--muted); font-style: italic; margin: 1rem 0 0; }
 
-  /* ---- parchment ---- */
-  .slip { filter: drop-shadow(0 5px 6px rgba(0,0,0,.6)); }
-  .parch {
-    position: relative; color: var(--ink); font-family: var(--old);
-    background:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='220' height='220' filter='url(%23p)'/></svg>"),
-      radial-gradient(130% 150% at 28% 18%, #e4d7ab, #cdbb86 68%, #b09c68);
-    box-shadow: inset 0 0 38px rgba(110,70,20,.5);
-    clip-path: polygon(0 4%, 2% 0, 6% 3%, 11% 0, 17% 2.5%, 24% 0, 32% 3%, 40% 0, 49% 2.5%, 57% 0, 66% 3%, 74% 0, 83% 2.5%, 91% 0, 96% 3%, 100% 0,
-      100% 95%, 97% 100%, 91% 96.5%, 84% 100%, 76% 96%, 67% 100%, 58% 96.5%, 49% 100%, 40% 96%, 31% 100%, 22% 96.5%, 13% 100%, 6% 96%, 0 100%);
-  }
-  .seal { position: relative; display: block; width: 46px; height: 46px; border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
-    background: radial-gradient(circle at 35% 30%, #c4382f, #7a1412 60%, #480908);
-    box-shadow: 0 2px 4px rgba(0,0,0,.55), inset 0 0 0 4px rgba(0,0,0,.14), inset 0 0 9px rgba(255,170,150,.28); }
-  .seal::after { content: ""; position: absolute; inset: 24%; border: 2px solid rgba(255,190,170,.4); transform: rotate(45deg); border-radius: 2px; }
+  /* ---- chronicle ---- */
+  .feed { display: grid; }
+  .entry { display: grid; grid-template-columns: 5.2rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(201,162,74,.2); }
+  .entry:first-child { border-top: 1px solid rgba(201,162,74,.2); }
+  .entry .no { font: 900 1.9rem/1 var(--gothic); color: var(--gold); text-align: right; padding-top: .15rem; text-shadow: 0 2px 0 #000; }
+  .entry .line { font: 700 1.7rem/1.1 var(--gothic); color: var(--bone); }
+  .entry .line .vs { font: italic 400 1.05rem var(--body); color: var(--muted); margin: 0 .5rem; }
+  .entry .line .w { color: var(--c, var(--gold-hi)); }
+  .entry .meta { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
+  .entry .note { margin: .6rem 0 0; padding-left: 1rem; border-left: 3px solid var(--blood); font: italic 1.08rem/1.4 var(--body); color: #cfc5a8; max-width: 62ch; }
 
-  /* honors: purity seals */
-  .honors { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.3rem; }
-  .honor { padding: 1.3rem 1rem 1.3rem 5.2rem; min-height: 120px; }
-  .honor .seal { position: absolute; left: 1rem; top: 1rem; z-index: 2; }
-  .honor .ribbon { position: absolute; left: 1.45rem; top: 3.1rem; width: 14px; height: 44px; background: #8f1a17; z-index: 1;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
-  .honor.manual .seal { background: radial-gradient(circle at 35% 30%, #e2c373, #a07d2a 60%, #5c4510); }
-  .honor.manual .seal::after { border-color: rgba(255,245,200,.5); }
-  .honor h3 { margin: 0; font: 700 .98rem/1.2 var(--gothic); letter-spacing: .04em; text-transform: uppercase; color: #3b2a12; }
-  .honor .who { font: 400 1.25rem/1.2 var(--old); font-weight: 700; margin-top: .3rem; }
-  .honor p { margin: .25rem 0 0; font: italic 1rem/1.3 var(--old); color: #5a4630; }
-
-  /* ---- ledger ---- */
-  .mx-wrap { overflow-x: auto; padding: .6rem; }
-  table.mx { border-collapse: separate; border-spacing: 3px; margin: .8rem 1rem; }
-  table.mx th { font: 700 .95rem var(--body); padding: 0 .35rem; white-space: nowrap; text-align: right; }
-  table.mx thead th { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 5.4rem; vertical-align: bottom; }
-  table.mx td { width: 2.6rem; min-width: 2.6rem; height: 2.1rem; text-align: center; border-radius: 2px;
-    background: rgba(0,0,0,.4); font: 700 .92rem var(--body); }
-  table.mx td.self { background: repeating-linear-gradient(45deg, #2a2618 0 3px, transparent 3px 7px); }
-  table.mx td.W { background: rgba(110,190,120,.2); color: #86d792; }
-  table.mx td.L { background: rgba(224,110,100,.2); color: #e88b83; }
-  table.mx td.D { background: rgba(163,157,138,.2); color: var(--bone); }
-  table.mx td.M { background: rgba(184,150,74,.2); }
-  .mx-note { color: var(--muted); font: italic 1rem var(--old); margin: .8rem 0 0; }
-
-  /* ---- dispatches ---- */
-  .feed { display: grid; gap: 1.1rem; }
-  .report { display: grid; grid-template-columns: 4.4rem 1fr auto; gap: .1rem 1rem; align-items: center; padding: 1rem 1.4rem 1rem 1rem; }
-  .report .n { position: relative; width: 56px; height: 56px; display: grid; place-items: center; }
-  .report .n .seal { position: absolute; inset: 0; width: 56px; height: 56px; }
-  .report .n b { position: relative; z-index: 1; font: 900 1.25rem var(--gothic); color: #3a0a08; text-shadow: 0 1px 0 rgba(255,170,150,.4); }
-  .report .line { font: 400 1.5rem/1.15 var(--old); }
-  .report .line .vs { font: italic 1.02rem var(--old); color: #5a4630; margin: 0 .45rem; }
-  .report .line .w { font-weight: 700; color: var(--c); border-bottom: 2px solid currentColor; }
-  .report .meta { color: #5a4630; font: italic .98rem/1.3 var(--old); text-align: right; }
-  .report .note { grid-column: 2 / 4; margin: .5rem 0 0; padding-left: .9rem; border-left: 3px solid #8f1a17; font: italic 1.08rem/1.35 var(--old); color: #3d2e1a; }
-  .empty { border: 1px dashed var(--brass-dim); padding: 1.4rem; color: var(--muted); background: rgba(0,0,0,.3); font: italic 1.05rem var(--old); }
-
-  .how { margin: 3.6rem 0 5rem; padding: 1.6rem 2rem; }
-  .how h2 { margin: 0 0 .6rem; font: 700 1.2rem var(--gothic); letter-spacing: .05em; text-transform: uppercase; }
-  .how code { background: #0d0c0b; border: 1px solid var(--brass-dim); padding: .05rem .45rem; border-radius: 2px; color: var(--brass); }
-  .how p { margin: .4rem 0; max-width: 66ch; }
+  .how { margin-top: 4.5rem; text-align: center; }
+  .how h2 { margin: 0 0 .6rem; font: 700 2rem var(--gothic); color: var(--gold); }
+  .how p { margin: .4rem auto; max-width: 60ch; color: #cfc5a8; }
+  .how code { color: var(--gold-hi); border: 1px solid var(--gold-dim); padding: .05rem .45rem; background: #0e0c09; }
 
   /* ---- dialog ---- */
-  dialog { border: 2px solid var(--line); color: var(--bone); padding: 0; width: min(670px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: visible;
-    background:
-      var(--fil-tl) top 3px left 3px / 40px no-repeat, var(--fil-tr) top 3px right 3px / 40px no-repeat,
-      var(--fil-bl) bottom 3px left 3px / 40px no-repeat, var(--fil-br) bottom 3px right 3px / 40px no-repeat,
-      linear-gradient(180deg, #25231d, #14120e);
-    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--brass-dim), 0 24px 60px rgba(0,0,0,.8); }
-  dialog::backdrop { background: rgba(5,4,6,.85); }
-  .dlg-head { padding: 1.9rem 2rem 1rem; position: relative; border-top: 10px solid var(--c, var(--none)); }
-  .dlg-head > *:not(.tyr):not(.claw):not(.dlg-x) { position: relative; z-index: 3; }
-  .dlg-head h2 { margin: 0; font: 900 clamp(1.4rem, 5vw, 2rem)/1.1 var(--gothic); letter-spacing: .03em; max-width: 78%; }
-  .dlg-head p { margin: .3rem 0 0; color: var(--muted); font: italic 1.05rem var(--old); }
-  .dlg-x { position: absolute; top: 1.2rem; right: 1.2rem; z-index: 6; background: #0d0c0b; color: var(--bone);
-    border: 1px solid var(--brass-dim); padding: .3rem .8rem; cursor: pointer; font: 700 .85rem var(--stencil); letter-spacing: .06em; text-transform: uppercase; }
+  dialog { border: 3px solid #0b0a08; color: var(--bone); padding: 0; width: min(660px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem);
+    background: linear-gradient(180deg, #2c271e, #17130d); box-shadow: inset 0 0 0 4px #17130d, inset 0 0 0 5px var(--gold-dim), 0 24px 60px rgba(0,0,0,.85); }
+  dialog::backdrop { background: rgba(4,3,2,.86); }
+  .dlg-head { padding: 1.7rem 2rem 1rem; position: relative; border-top: 8px solid var(--c, var(--muted)); }
+  .dlg-head h2 { margin: 0; font: 900 clamp(1.7rem, 6vw, 2.5rem)/1 var(--gothic); color: var(--gold-hi); max-width: 80%; }
+  .dlg-head p { margin: .3rem 0 0; color: var(--muted); }
+  .dlg-x { position: absolute; top: 1.2rem; right: 1.2rem; background: #0e0c09; color: var(--bone); border: 1px solid var(--gold-dim); padding: .25rem .9rem; cursor: pointer; font: 700 1.05rem var(--gothic); }
   .dlg-body { padding: 0 2rem 1.8rem; overflow: auto; max-height: calc(100vh - 14rem); }
-  .dlg-photo { width: 100%; max-height: 340px; object-fit: cover; display: block; border: 2px solid var(--brass-dim); margin: .2rem 0 1rem; }
-  .stats { display: flex; gap: 1.8rem; margin: .4rem 0 1rem; }
-  .stats div b { display: block; font: 900 1.9rem/1 var(--gothic); color: var(--brass); }
+  .dlg-body h3 { margin: 1.2rem 0 0; font: 700 1.4rem var(--gothic); color: var(--gold); }
+  .dlg-photo { width: 100%; max-height: 340px; object-fit: cover; display: block; border: 2px solid #0b0a08; outline: 1px solid var(--gold-dim); margin: .2rem 0 1rem; }
+  .stats { display: flex; gap: 2rem; margin: .4rem 0 1rem; }
+  .stats div b { display: block; font: 900 2.1rem/1 var(--gothic); color: var(--gold-hi); }
   .stats div span { color: var(--muted); font-size: .88rem; }
-  .btn { display: inline-block; background: linear-gradient(180deg, #d1ac58, #a07f35); color: #15120a; font: 700 .9rem var(--stencil); letter-spacing: .06em;
-    text-transform: uppercase; text-decoration: none; padding: .6rem 1.2rem; border: 1px solid #e1bf6e; }
+  .btn { display: inline-block; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1204; font: 700 1.15rem var(--gothic); text-decoration: none; padding: .35rem 1.3rem; border: 1px solid #5a4413; }
   .chars { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; }
-  .chars span { background: rgba(0,0,0,.4); border: 1px solid var(--line); padding: .15rem .6rem; font-family: var(--old); }
-  .hist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .5rem; }
-  .hist li { display: flex; justify-content: space-between; gap: 1rem; background: rgba(0,0,0,.35); border: 1px solid var(--line); padding: .5rem .8rem; }
-  .hist .res { font: 900 1.1rem var(--gothic); }
-  .res.W { color: #86d792; } .res.L { color: #e88b83; } .res.D { color: var(--muted); }
-  .err { color: #e88b83; }
+  .chars span { border: 1px solid var(--gold-dim); padding: .1rem .6rem; background: rgba(0,0,0,.3); }
+  .hist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .4rem; }
+  .hist li { display: flex; justify-content: space-between; gap: 1rem; background: rgba(0,0,0,.3); border: 1px solid rgba(201,162,74,.2); padding: .5rem .8rem; }
+  .hist .res { font: 900 1.3rem var(--gothic); }
+  .res.W { color: #8fdca0; } .res.L { color: #f0955f; } .res.D { color: var(--muted); }
+  .err { color: #f0958b; }
 
   @media (max-width: 760px) {
-    .threat { position: static !important; display: inline-block; transform: rotate(-2deg); margin-top: .8rem; }
-    .titleplate { padding: 1.5rem 1.3rem 1.2rem; }
-    .front { flex-direction: column; padding-top: 0; }
-    .rod, .front > .tyr, .claw { display: none; }
-    .titleplate .tyr { --w: 80px !important; }
-    .blade { flex: none !important; min-height: 130px; padding: 1.1rem 1.2rem 3.2rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
-    .report { grid-template-columns: 3.6rem 1fr; }
-    .report .meta { grid-column: 2; text-align: left; }
-    .report .note { grid-column: 2; }
+    .row { grid-template-columns: 2.2rem 4px 1fr auto; row-gap: .2rem; }
+    .row .thumb, .row .rec { display: none; }
+    .tablet { padding: .5rem .8rem; }
+    .entry { grid-template-columns: 3.4rem 1fr; gap: .6rem; }
+    .entry .line { font-size: 1.35rem; }
+    .pip { width: 1.5rem; height: 1.5rem; font-size: .7rem; }
+    .sill .sp { font-size: .78rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .blade, .band { transition: none; } html { scroll-behavior: auto; } }
-
-  /* ---- Munitorum steel ---- */
-  :root { --gothic: var(--stencil); --old: var(--body); --bg: #101112; --line: #55595b; --brass-dim: #6e6a52; --brass: #d6a516; }
-  body { background-color: #101112; background-image:
-      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 100% 48px,
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); }
-  #creep, #mastgrow, .tyr, .claw { display: none !important; }
-  .steel, .plate, .parch {
-    --bolt: radial-gradient(circle, #b4b6b2 0 1.5px, #5b5e5f 2px 4px, #121314 4.5px 5.5px, transparent 6px);
-    position: relative; clip-path: none; color: #dcd6c2; font-family: var(--body);
-    background:
-      var(--bolt) top 7px left 7px / 14px 14px no-repeat, var(--bolt) top 7px right 7px / 14px 14px no-repeat,
-      var(--bolt) bottom 7px left 7px / 14px 14px no-repeat, var(--bolt) bottom 7px right 7px / 14px 14px no-repeat,
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .8  0 0 0 0 .82  0 0 0 0 .82  0 0 0 .13 0'/></filter><rect width='300' height='300' filter='url(%23b)'/></svg>"),
-      linear-gradient(180deg, #3b3f41, #292c2e 45%, #1c1e20);
-    border: 2px solid #08090a; border-radius: 2px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 0 0 1px #0d0e0f, inset 0 -24px 34px rgba(0,0,0,.35), 0 6px 16px rgba(0,0,0,.65);
-  }
-  .plate::before { content: none; }
-  .titleplate::before, .how::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 2;
-    background: repeating-linear-gradient(135deg, #d6a516 0 14px, #17130a 14px 28px); border-bottom: 2px solid #08090a; }
-  .titleplate { padding-top: 2.6rem; }
-  .mast h1 { font: 700 clamp(2.1rem, 6.6vw, 4.2rem)/1.02 var(--stencil); letter-spacing: .05em; color: #e8e2cc; text-shadow: 0 2px 0 #000; max-width: 13ch; }
-  .threat { display: inline-flex; background: #0d0e0f; border: 2px solid #08090a; border-left: 8px solid #a1231d; margin-top: 1.1rem; padding: .35rem .9rem; transform: none;
-    -webkit-mask: none; mask: none; opacity: 1; position: relative !important; right: auto; top: auto; }
-  .threat b { color: #e06a5e; font: 700 .85rem var(--stencil); letter-spacing: .12em; display: inline; }
-  .threat span { color: #e8e2cc; font: 400 1.05rem var(--body); display: inline; text-transform: none; }
-  .event b { color: #d6a516; }
-  .hazard { opacity: 1; border-color: #08090a; }
-  h2.sec { font-family: var(--stencil); letter-spacing: .09em; }
-  /* tabs, chips, buttons: stamped steel keys */
-  .tab, .chip { background: linear-gradient(180deg, #43474a, #26292b); border: 2px solid #08090a; color: #c9c4b0; box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
-  .tab[aria-pressed="true"], .chip[aria-pressed="true"] { background: linear-gradient(180deg, #e0b02a, #a97f0e); color: #14110a; }
-  /* banners: flat heavy cloth, no glow */
-  .blade { filter: saturate(.62) brightness(.78); }
-  .blade h2 { font-family: var(--stencil); letter-spacing: .08em; }
-  .blade .pts { font-family: var(--stencil); }
-  .blade[aria-pressed="true"] { filter: brightness(1.12); }
-  .blade.dim { filter: saturate(.3) brightness(.6); }
-  /* strategic, warbands */
-  .slot { background: #0d0e0f; border: 2px solid #55595b; border-radius: 2px; }
-  .slot.won { box-shadow: 0 0 0 2px #08090a; }
-  .band .gem { display: block; border-radius: 0; transform: none; width: 18px; height: 6px; margin-left: -9px; top: -3px; border: 1px solid #08090a; }
-  .band .big { color: var(--c, #e8e2cc); filter: none; }
-  .band:hover { transform: translateY(-3px); }
-  .pill { background: #0d0e0f; border: 1px solid #6e6a52; color: #d6a516; }
-  .band .ph { border-color: #08090a; }
-  /* honors: bronze commendation plaques */
-  .slip { filter: none; }
-  .honor { padding: 1.2rem 1rem 1.2rem 5.2rem; }
-  .honor .seal { position: absolute; left: 1rem; top: 1rem; width: 50px; height: 50px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f0cf72, #b4862c 55%, #5c4310); box-shadow: 0 2px 4px #000, inset 0 0 0 3px rgba(0,0,0,.25), inset 0 0 0 5px rgba(255,235,170,.25); }
-  .honor.manual .seal { background: radial-gradient(circle at 35% 30%, #e8e2cc, #9a9a90 55%, #4a4c4d); }
-  .honor .seal::after { border-color: rgba(30,20,0,.55); }
-  .honor .ribbon { background: #a1231d; }
-  .honor h3 { color: #d6a516; font-family: var(--stencil); letter-spacing: .06em; }
-  .honor .who { font: 700 1.3rem/1.2 var(--body); color: #e8e2cc; }
-  .honor p { color: #9a9a90; font: italic 1rem/1.3 var(--body); }
-  /* reports: dispatch strips with a brass serial tag */
-  .report { padding: 1rem 1.4rem 1rem 1rem; }
-  .report .n { width: 62px; height: 40px; }
-  .report .n .seal { width: 62px; height: 40px; border-radius: 3px; background: linear-gradient(180deg, #d9b24a, #94701a); box-shadow: 0 2px 3px #000, inset 0 0 0 2px rgba(0,0,0,.3); }
-  .report .n .seal::after { display: none; }
-  .report .n b { color: #1a1305; text-shadow: none; font-family: var(--stencil); font-size: 1.25rem; }
-  .report .line { font: 600 1.45rem/1.15 var(--body); color: #e8e2cc; }
-  .report .line .vs { color: #9a9a90; font: italic 1rem var(--body); }
-  .report .line .w { color: var(--c); border-bottom: 2px solid currentColor; }
-  .report .meta { color: #9a9a90; font: 400 .95rem/1.3 var(--body); }
-  .report .note { border-left: 4px solid #a1231d; color: #c9c4b0; font: italic 1.05rem/1.35 var(--body); }
-  .how code { color: #d6a516; }
-  dialog { background: linear-gradient(180deg, #3b3f41, #1c1e20); border: 2px solid #08090a; color: #dcd6c2; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 24px 60px rgba(0,0,0,.85); }
-  .dlg-x { background: #0d0e0f; color: #e8e2cc; border: 2px solid #55595b; }
-  .dlg-head h2 { font-family: var(--stencil); letter-spacing: .05em; }
+  @media (prefers-reduced-motion: reduce) { .lit { transition: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<div id="creep" aria-hidden="true"></div>
 <div class="wrap">
   <header class="mast">
-    <div class="titleplate plate">
-      <div id="mastgrow" style="display:contents"></div>
-      <h1 id="title">Tyrannic War Crusade</h1>
-      <div class="threat"><b>Threat level</b><span id="threat">Quiet</span></div>
-      <div class="event" id="event"></div>
-      <p id="subtitle" style="color:var(--muted);margin:.6rem 0 0"></p>
-    </div>
+    <div class="rose" id="rose" aria-hidden="true"></div>
+    <h1 id="title">Tyrannic War Crusade</h1>
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <p class="threatline"><b>Threat level</b><span id="threat">Quiet</span></p>
+    <div class="event" id="event"></div>
+    <p id="subtitle"></p>
   </header>
-  <div class="hazard" aria-hidden="true"></div>
 
   <main id="app"><p class="empty">Loading the war room&hellip;</p></main>
 
-  <section class="how plate">
+  <section class="how">
     <h2>Join the fight</h2>
     <p>After every game, both players type <code>/report</code> in #after-action-report. When the two reports agree, the result lands here on its own.</p>
     <p>Type <code>/army</code> in Discord to add your army name, your New Recruit list link, your named characters and a photo of your army.</p>
@@ -480,29 +326,60 @@ function playerStats(p) {
 const shownTotal = (a) => state.phase === 'all'
   ? S.totals[a].reduce((x, y) => x + y, 0) : S.totals[a][state.phase];
 
-/* ---------- front line ---------- */
+
+const roman = (n) => { n = Number(n) || 0; let r = ''; for (const [v, c] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while (n >= v) { r += c; n -= v; } return r || '0'; };
+
+/* pointed (ogive) arch for the lancet windows, as a clip-path for a box twice as tall as wide */
+function archPolygon() {
+  const pts = [];
+  for (let i = 0; i <= 14; i++) { const t = i / 14 * Math.PI / 3; pts.push([1 - Math.cos(t), (0.866 - Math.sin(t)) / 2]); }
+  const all = [...pts, ...pts.slice().reverse().map(([x, y]) => [1 - x, y]), [1, 1], [0, 1]];
+  return 'polygon(' + all.map(([x, y]) => (x * 100).toFixed(2) + '% ' + (y * 100).toFixed(2) + '%').join(',') + ')';
+}
+
+/* rose window */
+function roseSVG() {
+  const P = (r, a) => [150 + r * Math.sin(a), 150 - r * Math.cos(a)].map((v) => v.toFixed(1)).join(',');
+  const N = 12, cols = ['#8a1414', '#1d3f86', '#a87a18'], out = [];
+  for (let i = 0; i < N; i++) {
+    const a0 = i * 2 * Math.PI / N, a1 = (i + 1) * 2 * Math.PI / N, c = cols[i % 3];
+    out.push(`<path d="M${P(34, a0)} L${P(98, a0)} A98 98 0 0 1 ${P(98, a1)} L${P(34, a1)} A34 34 0 0 0 ${P(34, a0)}Z" fill="${c}" fill-opacity=".82"/>`);
+    out.push(`<path d="M${P(100, a0)} L${P(132, a0)} A132 132 0 0 1 ${P(132, a1)} L${P(100, a1)} A100 100 0 0 0 ${P(100, a0)}Z" fill="${cols[(i + 1) % 3]}" fill-opacity=".7"/>`);
+  }
+  return `<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#0b0a08" stroke="#6f5a2a" stroke-width="3"/>${out.join('')}
+   <g fill="none" stroke="#0b0a08" stroke-width="3">${[34, 98, 100, 132].map((r) => `<circle cx="150" cy="150" r="${r}"/>`).join('')}
+   ${Array.from({ length: N }, (_, i) => `<path d="M${P(34, i * 2 * Math.PI / N)} L${P(132, i * 2 * Math.PI / N)}"/>`).join('')}</g>
+   <g fill="none" stroke="#c9a24a" stroke-width="1.6"><circle cx="150" cy="150" r="146"/><circle cx="150" cy="150" r="132"/><circle cx="150" cy="150" r="34"/></g>
+   <circle cx="150" cy="150" r="30" fill="#15120e"/>${Array.from({ length: N }, (_, i) => { const a = (i + .5) * 2 * Math.PI / N, [x, y] = P(116, a).split(","); return `<circle cx="${x}" cy="${y}" r="9" fill="#0b0a08" stroke="#c9a24a" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3.5" fill="#f0d788"/>`; }).join("")}
+   <g transform="translate(130 128) scale(1.25)"><path fill="#c9a24a" d="M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z"/><circle cx="11" cy="14" r="3.2" fill="#15120e"/><circle cx="21" cy="14" r="3.2" fill="#15120e"/><path d="M16 17.5l-2.2 4.5h4.4z" fill="#15120e"/></g></svg>`;
+}
+
+/* ---------- the three windows ---------- */
 function buildFront() {
   const el = document.getElementById('front');
-  el.innerHTML = cfg.alliances.map((a) => `
-    <button class="blade" data-a="${esc(a)}" style="background:${colorOf(a)}" aria-pressed="false"
-      aria-label="Filter to ${esc(a)}">
-      <h2>${esc(a)}</h2>
-      <div><div class="pts" data-pts>0</div><small>Campaign points</small></div>
-    </button>`).join('') + '<span class="rod" aria-hidden="true"></span>' + tyr('rodR', LEVEL, { force: true, corners: ['tr'], w: 150 }) + tyr('rodL', LEVEL, { force: LEVEL > 0.55, corners: ['tl'], w: 110 });
-  el.querySelectorAll('.blade').forEach((b) =>
-    b.addEventListener('click', () => { state.alliance = state.alliance === b.dataset.a ? null : b.dataset.a; update(); }));
+  el.innerHTML = cfg.alliances.map((a) => {
+    const pips = cfg.phases.map((p, i) => `<span class="pip ${S.phaseResults[i].winner === a ? 'won' : ''}" title="${esc(p.name)}: ${cfg.strategicPointsByPhase[i]} strategic point${cfg.strategicPointsByPhase[i] === 1 ? '' : 's'}">${roman(i + 1)}</span>`).join('');
+    return `<figure class="lancet" data-a="${esc(a)}" style="--c:${colorOf(a)}">
+      <button class="win" aria-pressed="false" aria-label="Filter to ${esc(a)}">
+        <span class="glass"><span class="lit"></span><span class="lead"></span><span class="pts" data-pts>0</span></span>
+      </button>
+      <figcaption class="sill"><h2>${esc(a)}</h2><div class="sp">${S.strategic[a]} strategic point${S.strategic[a] === 1 ? '' : 's'}</div><div class="pips">${pips}</div></figcaption>
+    </figure>`; }).join('');
+  el.querySelectorAll('.win').forEach((b) => b.addEventListener('click', () => {
+    const a = b.closest('.lancet').dataset.a; state.alliance = state.alliance === a ? null : a; update(); }));
 }
 function updateFront() {
   const el = document.getElementById('front');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.querySelectorAll('.blade').forEach((b) => {
-    const a = b.dataset.a, v = shownTotal(a);
-    const apply = () => { b.style.flexGrow = (v + 0.6).toString(); };
-    if (state.first && !reduce) { b.style.flexGrow = '0.0001'; requestAnimationFrame(() => requestAnimationFrame(apply)); }
-    else apply();
-    countTo(b.querySelector('[data-pts]'), v, state.first && !reduce);
-    b.setAttribute('aria-pressed', state.alliance === a);
-    b.classList.toggle('dim', !!state.alliance && state.alliance !== a);
+  const vals = cfg.alliances.map((a) => shownTotal(a)), max = Math.max(...vals, 1);
+  el.querySelectorAll('.lancet').forEach((f) => {
+    const a = f.dataset.a, v = shownTotal(a), lit = f.querySelector('.lit');
+    const target = (v ? 14 + 80 * v / max : 6) + '%';
+    if (state.first && !reduce) { lit.style.height = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { lit.style.height = target; })); }
+    else lit.style.height = target;
+    countTo(f.querySelector('[data-pts]'), v, state.first && !reduce);
+    f.querySelector('.win').setAttribute('aria-pressed', state.alliance === a);
+    f.classList.toggle('dim', !!state.alliance && state.alliance !== a);
   });
   const notes = [];
   S.phaseResults.forEach((r, i) => {
@@ -510,9 +387,9 @@ function updateFront() {
     else if (r.tie) notes.push(`${cfg.phases[i].name} is tied, so the finale decides.`);
   });
   if (cfg.finaleWinner) notes.push(`${cfg.finaleWinner} won the finale.`);
-  const none = cfg.alliances.every((a) => shownTotal(a) === 0);
+  const none = vals.every((v) => v === 0);
   document.getElementById('frontNote').textContent =
-    notes.join(' ') || (none ? 'No points yet. The blades grow as results come in.' : 'Click a blade to focus on one alliance.');
+    notes.join(' ') || (none ? 'No points yet. Each window fills with light as its alliance scores.' : 'Click a window to focus on one alliance.');
 }
 function countTo(el, to, animate) {
   const from = animate ? 0 : Number(el.textContent) || 0;
@@ -525,19 +402,6 @@ function countTo(el, to, animate) {
   };
   requestAnimationFrame(step); el.dataset.v = to;
 }
-
-/* ---------- strategic points ---------- */
-function renderStrat() {
-  document.getElementById('strat').innerHTML = cfg.alliances.map((a) => {
-    const slots = cfg.phases.map((p, i) => {
-      const won = S.phaseResults[i].winner === a;
-      const v = cfg.strategicPointsByPhase[i];
-      return `<div class="slot ${won ? 'won' : ''}" ${won ? `style="background:${colorOf(a)};border-color:${colorOf(a)}"` : ''}>${v}<small>${esc(p.name)}</small></div>`;
-    }).join('');
-    return `<div class="strat-card plate">${tyr('strat' + a, LEVEL, { w: 90 })}<h3 style="color:${colorOf(a)}">${esc(a)}: ${S.strategic[a]} strategic</h3><div class="slots">${slots}</div></div>`;
-  }).join('');
-}
-
 
 /* ---------- honors ---------- */
 function computeHonors(plist, canon) {
@@ -579,117 +443,16 @@ function computeHonors(plist, canon) {
   return out;
 }
 
-function renderHonors() {
-  const el = document.getElementById('honors');
-  if (!S.honors.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">Honors appear once games are reported: Warlord, Unbeaten, Hot streak and more. Painting awards are added by hand.</div>'; return; }
-  el.innerHTML = S.honors.map((h) => `<div class="slip"><div class="honor parch ${h.manual ? 'manual' : ''}">
-    <span class="seal" aria-hidden="true"></span><span class="ribbon" aria-hidden="true"></span>
-    <h3>${esc(h.title)}</h3>
-    <div class="who">${h.who.map((p) => `<span style="color:${p.rec && p.rec.alliance ? shade(colorOf(p.rec.alliance), .62) : 'inherit'}">${esc(p.name)}</span>`).join(', ')}</div>
-    <p>${esc(h.why)}</p></div></div>`).join('');
-}
 const honorsFor = (key) => (S.honors || []).filter((h) => h.who.some((p) => p.key === key));
 
-/* ---------- who has fought whom ---------- */
-function renderMatrix() {
-  const el = document.getElementById('matrix');
-  const ps = [...S.players].sort((a, b) => (a.rec.alliance || '~').localeCompare(b.rec.alliance || '~') || a.name.localeCompare(b.name));
-  if (ps.length < 2) { el.innerHTML = '<div class="empty">The grid fills in once two or more players have joined.</div>'; return; }
-  const cell = new Map();
-  ps.forEach((p) => p.hist.forEach((h) => {
-    const k = p.key + '|' + S.canon(h.opp);
-    const c = cell.get(k) || { W: 0, D: 0, L: 0 }; c[h.r]++; cell.set(k, c);
-  }));
-  const head = ps.map((p) => `<th scope="col" style="color:${colorVar(p.rec.alliance)}">${esc(p.name)}</th>`).join('');
-  let met = 0;
-  const rows = ps.map((a) => `<tr><th scope="row" style="color:${colorVar(a.rec.alliance)}">${esc(a.name)}</th>${ps.map((b) => {
-    if (a.key === b.key) return '<td class="self"></td>';
-    const c = cell.get(a.key + '|' + b.key);
-    if (!c) return '<td title="Not met yet"></td>';
-    if (a.key < b.key) met++;
-    const txt = [c.W && (c.W > 1 ? c.W : '') + 'W', c.L && (c.L > 1 ? c.L : '') + 'L', c.D && (c.D > 1 ? c.D : '') + 'D'].filter(Boolean).join(' ');
-    const cls = c.W && !c.L ? 'W' : c.L && !c.W ? 'L' : c.D && !c.W && !c.L ? 'D' : 'M';
-    return `<td class="${cls}" title="${esc(a.name)} vs ${esc(b.name)}">${esc(txt)}</td>`;
-  }).join('')}</tr>`).join('');
-  const total = ps.length * (ps.length - 1) / 2;
-  el.innerHTML = `<div class="mx-wrap plate">${tyr('matrix', LEVEL, { force: true, corners: ['tr'], w: 120 })}<table class="mx"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="mx-note">${met} of ${total} possible pairings played. Each cell shows the row player's result against the column player. Empty cells have not met yet.</p>`;
+function renderHonors() {
+  const el = document.getElementById('honors');
+  if (!S.honors.length) { el.innerHTML = '<div class="empty">Commendations appear once games are reported: Warlord, Unbeaten, Hot streak and more. Painting awards are added by hand.</div>'; return; }
+  el.innerHTML = S.honors.map((h) => `<div class="pennant ${h.manual ? 'manual' : ''}"><div class="cloth">
+    <span class="sk" aria-hidden="true"></span><h3>${esc(h.title)}</h3>
+    <div class="who">${h.who.map((p) => `<span>${esc(p.name)}</span>`).join(', ')}</div>
+    <p>${esc(h.why)}</p></div></div>`).join('');
 }
-
-
-/* ---------- the hive fleet ---------- */
-function seeded(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
-function hashStr(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-const dataUri = (svg) => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-
-// Wet flesh: a lumpy mass lit like skin. Rendered once to a cached image, so the page stays fast.
-function fleshSVG(seed, corner) {
-  const r = seeded(seed * 31 + 5), fx = corner === 'tr' || corner === 'br', fy = corner === 'bl' || corner === 'br';
-  const tf = `translate(${fx ? 200 : 0},${fy ? 200 : 0}) scale(${fx ? -1 : 1},${fy ? -1 : 1})`;
-  const n = 3 + (seed % 2), gashes = [];
-  for (let k = 0; k < n; k++) {
-    const sx = 18 + k * 34 + r() * 8, sy = -14 + r() * 6, ex = sx + 70 + r() * 30, ey = 150 + r() * 40;
-    const mx = (sx + ex) / 2 + (r() - .5) * 14, my = (sy + ey) / 2, w = 7 + r() * 5;
-    const nx = (ey - sy), ny = -(ex - sx), L = Math.hypot(nx, ny), ox = nx / L * w, oy = ny / L * w;
-    gashes.push(`M${sx.toFixed(1)},${sy.toFixed(1)} Q${(mx + ox).toFixed(1)},${(my + oy).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(mx - ox).toFixed(1)},${(my - oy).toFixed(1)} ${sx.toFixed(1)},${sy.toFixed(1)} Z`);
-  }
-  const spatter = Array.from({ length: 9 }, () => `<circle cx="${(r() * 190).toFixed(0)}" cy="${(r() * 190).toFixed(0)}" r="${(0.8 + r() * 2.4).toFixed(1)}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#150407"/><stop offset=".6" stop-color="#4a0f17"/><stop offset="1" stop-color="#2a070c"/></linearGradient></defs>
-  <g transform="${tf}">
-   <g fill="#f2e6bd" stroke="#f2e6bd" stroke-width="5" stroke-linejoin="round" opacity=".95">${gashes.map((d) => `<path d="${d}"/>`).join('')}</g>
-   <g fill="url(#d)" stroke="#6b1620" stroke-width="1.4" stroke-linejoin="round">${gashes.map((d) => `<path d="${d}"/>`).join('')}</g>
-   <g fill="#3d0a10" opacity=".75">${spatter}</g>
-  </g></svg>`;
-}
-// Bone talons.
-function clawSVG() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 230 150" width="230" height="150">
-  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ead0"/><stop offset=".55" stop-color="#cdbf99"/><stop offset="1" stop-color="#5f5539"/></linearGradient></defs>
-  <g stroke="#17120a" stroke-width="2.5" stroke-linejoin="round" fill="url(#b)">
-   <path d="M0,70 C20,24 76,8 140,34 C104,34 62,50 38,90 C28,104 8,104 0,70 Z"/>
-   <path d="M22,96 C40,52 94,40 168,74 C126,68 84,82 60,116 C50,128 30,126 22,96 Z"/>
-   <path d="M44,48 C66,10 118,-4 184,6 C146,16 110,30 84,58 C74,70 52,72 44,48 Z"/>
-  </g>
-  <g fill="none" stroke="#fff6dc" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
-   <path d="M18,64 C40,32 82,18 124,32"/><path d="M36,94 C56,64 96,54 140,70"/><path d="M60,44 C84,18 122,10 160,12"/></g></svg>`;
-}
-function filigreeSVG(sx, sy) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" width="90" height="90"><g transform="translate(${sx < 0 ? 90 : 0},${sy < 0 ? 90 : 0}) scale(${sx},${sy})" fill="none" stroke="#b08d3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M4,86 L4,22 C4,10 12,4 24,4 L86,4"/><path d="M14,76 L14,28 C14,22 18,14 28,14 L76,14" stroke-width="1.6" stroke="#7a6530"/>
-   <path d="M24,24 C34,24 40,30 38,40 C36,48 28,50 24,44 C20,38 26,32 32,36" stroke-width="2.2"/>
-   <path d="M4,50 C14,46 14,58 6,60" stroke-width="2"/><path d="M50,4 C46,14 58,14 60,6" stroke-width="2"/>
-   <circle cx="24" cy="24" r="3.2" fill="#d4ae52" stroke="none"/></g></svg>`;
-}
-function installArt() {
-  const st = document.documentElement.style;
-  [11, 24, 37].forEach((sd, i) => ['tl', 'tr', 'bl', 'br'].forEach((c) => st.setProperty('--flesh' + i + c, dataUri(fleshSVG(sd, c)))));
-  st.setProperty('--claw0', dataUri(clawSVG()));
-  st.setProperty('--fil-tl', dataUri(filigreeSVG(1, 1)));
-  st.setProperty('--fil-tr', dataUri(filigreeSVG(-1, 1)));
-  st.setProperty('--fil-bl', dataUri(filigreeSVG(1, -1)));
-  st.setProperty('--fil-br', dataUri(filigreeSVG(-1, -1)));
-}
-// Place a growth on a panel. The higher the level, the more panels are touched and the bigger it gets.
-function tyr(key, level, o = {}) {
-  const h = hashStr(key);
-  if (!o.force && (h % 1000) / 1000 > 0.1 + 0.8 * level) return '';
-  const cs = o.corners || ['tr', 'br'];
-  const c = cs[(h >> 3) % cs.length];
-  const w = Math.round((o.w || 110) * (0.75 + 0.55 * level));
-  return '';
-}
-function shade(hex) { return hex; }
-let LEVEL = 0.2;
-function threatInfo() {
-  const lv = cfg.threatLevels || ['Quiet', 'Rising', 'Critical', 'Overrun'];
-  const phase = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : -1;
-  let idx = phase < 0 ? 0 : phase;
-  if (cfg.finaleWinner) idx = 3;
-  LEVEL = [0.22, 0.5, 0.8, 1][Math.min(idx, 3)];
-  return lv[Math.min(idx, lv.length - 1)];
-}
-
 /* ---------- controls ---------- */
 function renderTabs() {
   const items = [['all', 'All phases'], ...cfg.phases.map((p, i) => [i, p.name])];
@@ -708,7 +471,6 @@ function renderChips() {
   }));
 }
 
-/* ---------- warbands ---------- */
 function visiblePlayers() {
   let list = S.players.filter((p) => !state.alliance || p.rec.alliance === state.alliance);
   const q = norm(state.q);
@@ -718,49 +480,6 @@ function visiblePlayers() {
     : st.get(b.key).pts - st.get(a.key).pts || st.get(b.key).w - st.get(a.key).w || a.name.localeCompare(b.name));
   return list.map((p) => ({ p, st: st.get(p.key) }));
 }
-function renderBands() {
-  const list = visiblePlayers();
-  const el = document.getElementById('bands');
-  if (!S.players.length) { el.innerHTML = '<div class="empty">No warbands yet. Type /army in Discord to put yours on the board.</div>'; return; }
-  if (!list.length) { el.innerHTML = '<div class="empty">Nobody matches that filter. Clear the search or pick Everyone.</div>'; return; }
-  el.innerHTML = list.map(({ p, st }) => `
-    <button class="band plate" data-k="${esc(p.key)}" style="--c:${colorVar(p.rec.alliance)}">
-      <span class="gem" aria-hidden="true"></span>${tyr('band' + p.key, LEVEL, { w: 105 })}
-      ${p.rec.photo ? `<div class="ph"><img src="${esc(p.rec.photo)}" alt="${esc(p.rec.armyName || p.name)} army" loading="lazy" decoding="async"></div>` : ''}
-      <h3>${esc(p.rec.armyName || p.name)}</h3>
-      <div class="who">${esc(p.name)}${p.rec.faction ? ' plays ' + esc(p.rec.faction) : ''}</div>
-      ${p.rec.armyName ? '' : '<div class="no-army">No army added yet</div>'}
-      ${honorsFor(p.key).length ? `<div class="pills">${honorsFor(p.key).slice(0, 3).map((h) => `<span class="pill">${esc(h.title)}</span>`).join('')}</div>` : ''}
-      <div class="row"><span class="rec">${st.w} won, ${st.d} drawn, ${st.l} lost</span><span class="big">${st.pts}</span></div>
-    </button>`).join('');
-  el.querySelectorAll('.band').forEach((b) => b.addEventListener('click', () => openPlayer(b.dataset.k)));
-}
-
-/* ---------- battle reports ---------- */
-function renderFeed() {
-  const el = document.getElementById('feed');
-  let rows = S.rows.filter((r) => state.phase === 'all' || r.phase === state.phase);
-  if (state.alliance) rows = rows.filter((r) => r.players.some((n) => {
-    const p = S.players.find((x) => x.key === S.canon(n)); return p && p.rec.alliance === state.alliance; }));
-  const q = norm(state.q);
-  if (q) rows = rows.filter((r) => r.players.some((n) => norm(n).includes(q)) || (r.missions || []).some((m) => norm(m).includes(q)));
-  if (!rows.length) { el.innerHTML = '<div class="empty">No battles to show. Both players type /report in #after-action-report after a game.</div>'; return; }
-  el.innerHTML = [...rows].reverse().map((m) => {
-    const disp = (n) => { const p = S.players.find((x) => x.key === S.canon(n)); return p ? p.name : n; };
-    const [a, b] = m.players;
-    const alOf = (n) => { const p = S.players.find((x) => x.key === S.canon(n)); return p && p.rec.alliance; };
-    const d = new Date(m.confirmedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    const line = m.winner === null
-      ? `<span>${esc(disp(a))}</span><span class="vs">drew with</span><span>${esc(disp(b))}</span>`
-      : (() => { const l = m.winner === a ? b : a;
-          return `<span class="w" style="--c:${alOf(m.winner) ? shade(colorOf(alOf(m.winner)), .62) : 'inherit'}">${esc(disp(m.winner))}</span><span class="vs">defeated</span><span>${esc(disp(l))}</span>`; })();
-    return `<div class="slip"><article class="report parch"><div class="n"><span class="seal" aria-hidden="true"></span><b>${esc(m.id)}</b></div><div class="line">${line}</div>
-      <div class="meta">${esc(m.size)} points, ${esc((m.missions || []).join(' / ') || 'no mission listed')}<br>${esc(cfg.phases[m.phase].name)}, ${esc(d)}</div>
-      ${(m.notes || []).map((x) => `<p class="note">${esc(x)}</p>`).join('')}</article></div>`;
-  }).join('');
-}
-
-/* ---------- detail dialog ---------- */
 function h2hHtml(p) {
   const m = new Map();
   p.hist.forEach((h) => { const k = S.canon(h.opp); const c = m.get(k) || { name: h.opp, W: 0, D: 0, L: 0 }; c[h.r]++; m.set(k, c); });
@@ -772,35 +491,8 @@ function h2hHtml(p) {
     if (c.L > c.W) return `Trails ${o} ${c.W}-${c.L}${c.D ? ` (${c.D} drawn)` : ''}`;
     return `Level with ${o} at ${c.W}-${c.L}${c.D ? ` (${c.D} drawn)` : ''}`;
   };
-  return `<h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Rivalries</h3><ul class="hist">${list.map((c) => `<li><span>${esc(line(c))}</span></li>`).join('')}</ul>`;
+  return `<h3 >Rivalries</h3><ul class="hist">${list.map((c) => `<li><span>${esc(line(c))}</span></li>`).join('')}</ul>`;
 }
-
-function openPlayer(key) {
-  const p = S.players.find((x) => x.key === key); if (!p) return;
-  const all = p.hist, w = all.filter((x) => x.r === 'W').length, d = all.filter((x) => x.r === 'D').length,
-    l = all.filter((x) => x.r === 'L').length, pts = all.reduce((s, x) => s + x.pts, 0);
-  const r = p.rec, dlg = document.getElementById('dlg');
-  dlg.style.setProperty('--c', colorVar(r.alliance));
-  dlg.innerHTML = `
-    <div class="dlg-head" style="--c:${colorVar(r.alliance)}">${tyr('dlg' + p.key, LEVEL, { force: true, corners: ['tr'], w: 150 })}
-      <button class="dlg-x" id="dlgClose">Close</button>
-      <h2>${esc(r.armyName || p.name)}</h2>
-      <p>${esc(p.name)}${r.faction ? ', ' + esc(r.faction) : ''}${r.alliance ? ', ' + esc(r.alliance) : ''}</p>
-    </div>
-    <div class="dlg-body">
-      <div class="stats"><div><b>${pts}</b><span>Campaign points</span></div><div><b>${w}-${d}-${l}</b><span>Won, drawn, lost</span></div></div>
-      ${r.photo ? `<img class="dlg-photo" src="${esc(r.photo)}" alt="${esc(r.armyName || p.name)} army">` : ''}
-      ${honorsFor(p.key).length ? `<div class="pills" style="margin:0 0 1rem">${honorsFor(p.key).map((h) => `<span class="pill" title="${esc(h.why)}">${esc(h.title)}</span>`).join('')}</div>` : ''}
-      ${/^https?:\/\//.test(r.listUrl || '') ? `<a class="btn" href="${esc(r.listUrl)}" target="_blank" rel="noopener">Open army list</a>` : '<p class="muted">No army list link yet.</p>'}
-      ${(r.characters || []).length ? `<h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Named characters</h3><div class="chars">${r.characters.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
-      ${h2hHtml(p)}
-      <h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Battle history</h3>
-      ${all.length ? `<ul class="hist">${[...all].reverse().map((h) => `<li><span><b>${esc(({W:'Beat',L:'Lost to',D:'Drew with'})[h.r])} ${esc(h.opp)}</b><br><small style="color:var(--muted)">${esc(h.size)} points, ${esc(h.mission)}</small></span><span class="res ${h.r}">+${h.pts}</span></li>`).join('')}</ul>` : '<p style="color:var(--muted)">No games played yet.</p>'}
-    </div>`;
-  dlg.querySelector('#dlgClose').addEventListener('click', () => dlg.close());
-  dlg.showModal();
-}
-document.getElementById('dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
 
 /* ---------- event countdown ---------- */
 function renderEvent() {
@@ -811,33 +503,128 @@ function renderEvent() {
   el.innerHTML = `<b>${days === 0 ? 'Today' : days === 1 ? '1 day' : days + ' days'}</b><span>until ${esc(ev.label)}</span>`;
 }
 
-function update() {
-  renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed();
-  state.first = false;
+
+function renderBands() {
+  const list = visiblePlayers();
+  const el = document.getElementById('bands');
+  if (!S.players.length) { el.innerHTML = '<div class="empty">No warbands yet. Type /army in Discord to put yours on the roll.</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="empty">Nobody matches that filter. Clear the search or pick Everyone.</div>'; return; }
+  el.innerHTML = list.map(({ p, st }, i) => `
+    <button class="row" data-k="${esc(p.key)}" style="--c:${colorVar(p.rec.alliance)}">
+      <span class="rank">${roman(i + 1)}</span><span class="sigil"></span>
+      ${p.rec.photo ? `<img class="thumb" src="${esc(p.rec.photo)}" alt="" loading="lazy" decoding="async">` : '<span></span>'}
+      <span class="nm"><b>${esc(p.rec.armyName || p.name)}</b><small>${esc(p.name)}${p.rec.faction ? ', ' + esc(p.rec.faction) : ''}${p.rec.armyName ? '' : ', no army added yet'}</small>
+        ${honorsFor(p.key).length ? `<span class="pills">${honorsFor(p.key).slice(0, 3).map((h) => `<span class="pill">${esc(h.title)}</span>`).join('')}</span>` : ''}</span>
+      <span class="rec">${st.w} won, ${st.d} drawn, ${st.l} lost</span><span class="big">${st.pts}</span>
+    </button>`).join('');
+  el.querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => openPlayer(b.dataset.k)));
 }
+
+function renderMatrix() {
+  const el = document.getElementById('matrix');
+  const ps = [...S.players].sort((a, b) => (a.rec.alliance || '~').localeCompare(b.rec.alliance || '~') || a.name.localeCompare(b.name));
+  if (ps.length < 2) { el.innerHTML = '<div class="empty">The ledger fills in once two or more players have joined.</div>'; return; }
+  const cell = new Map();
+  ps.forEach((p) => p.hist.forEach((h) => {
+    const k = p.key + '|' + S.canon(h.opp);
+    const c = cell.get(k) || { W: 0, D: 0, L: 0 }; c[h.r]++; cell.set(k, c);
+  }));
+  const head = ps.map((p) => `<th scope="col" style="color:${colorVar(p.rec.alliance)}">${esc(p.name)}</th>`).join('');
+  let met = 0;
+  const rows = ps.map((a) => `<tr><th scope="row" style="color:${colorVar(a.rec.alliance)}">${esc(a.name)}</th>${ps.map((b) => {
+    if (a.key === b.key) return '<td class="self"></td>';
+    const c = cell.get(a.key + '|' + b.key);
+    if (!c) return '<td title="Not met yet"></td>';
+    if (a.key < b.key) met++;
+    const txt = [c.W && (c.W > 1 ? c.W : '') + 'W', c.L && (c.L > 1 ? c.L : '') + 'L', c.D && (c.D > 1 ? c.D : '') + 'D'].filter(Boolean).join(' ');
+    const cls = c.W && !c.L ? 'W' : c.L && !c.W ? 'L' : c.D && !c.W && !c.L ? 'D' : 'M';
+    return `<td class="${cls}" title="${esc(a.name)} vs ${esc(b.name)}">${esc(txt)}</td>`;
+  }).join('')}</tr>`).join('');
+  const total = ps.length * (ps.length - 1) / 2;
+  el.innerHTML = `<div class="mx-wrap tablet"><table class="mx"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="mx-note">${met} of ${total} possible pairings fought. Each cell shows the row player's result against the column player.</p>`;
+}
+
+function renderFeed() {
+  const el = document.getElementById('feed');
+  let rows = S.rows.filter((r) => state.phase === 'all' || r.phase === state.phase);
+  if (state.alliance) rows = rows.filter((r) => r.players.some((n) => {
+    const p = S.players.find((x) => x.key === S.canon(n)); return p && p.rec.alliance === state.alliance; }));
+  const q = norm(state.q);
+  if (q) rows = rows.filter((r) => r.players.some((n) => norm(n).includes(q)) || (r.missions || []).some((m) => norm(m).includes(q)));
+  if (!rows.length) { el.innerHTML = '<div class="empty">No battles recorded. Both players type /report in #after-action-report after a game.</div>'; return; }
+  el.innerHTML = [...rows].reverse().map((m) => {
+    const disp = (n) => { const p = S.players.find((x) => x.key === S.canon(n)); return p ? p.name : n; };
+    const [a, b] = m.players;
+    const alOf = (n) => { const p = S.players.find((x) => x.key === S.canon(n)); return p && p.rec.alliance; };
+    const d = new Date(m.confirmedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const line = m.winner === null
+      ? `<span>${esc(disp(a))}</span><span class="vs">fought to a draw with</span><span>${esc(disp(b))}</span>`
+      : (() => { const l = m.winner === a ? b : a;
+          return `<span class="w" style="--c:${alOf(m.winner) ? colorOf(alOf(m.winner)) : 'var(--gold-hi)'}">${esc(disp(m.winner))}</span><span class="vs">defeated</span><span>${esc(disp(l))}</span>`; })();
+    return `<article class="entry"><div class="no">${roman(m.id)}</div><div><div class="line">${line}</div>
+      <div class="meta">${esc(m.size)} points, ${esc((m.missions || []).join(' / ') || 'no mission listed')}, ${esc(cfg.phases[m.phase].name)}, ${esc(d)}</div>
+      ${(m.notes || []).map((x) => `<p class="note">${esc(x)}</p>`).join('')}</div></article>`;
+  }).join('');
+}
+
+function openPlayer(key) {
+  const p = S.players.find((x) => x.key === key); if (!p) return;
+  const all = p.hist, w = all.filter((x) => x.r === 'W').length, d = all.filter((x) => x.r === 'D').length,
+    l = all.filter((x) => x.r === 'L').length, pts = all.reduce((s, x) => s + x.pts, 0);
+  const r = p.rec, dlg = document.getElementById('dlg');
+  dlg.innerHTML = `
+    <div class="dlg-head" style="--c:${colorVar(r.alliance)}">
+      <button class="dlg-x" id="dlgClose">Close</button>
+      <h2>${esc(r.armyName || p.name)}</h2>
+      <p>${esc(p.name)}${r.faction ? ', ' + esc(r.faction) : ''}${r.alliance ? ', ' + esc(r.alliance) : ''}</p>
+    </div>
+    <div class="dlg-body">
+      <div class="stats"><div><b>${pts}</b><span>Campaign points</span></div><div><b>${w}-${d}-${l}</b><span>Won, drawn, lost</span></div></div>
+      ${r.photo ? `<img class="dlg-photo" src="${esc(r.photo)}" alt="${esc(r.armyName || p.name)} army">` : ''}
+      ${honorsFor(p.key).length ? `<div class="pills" style="margin:0 0 1rem">${honorsFor(p.key).map((h) => `<span class="pill" title="${esc(h.why)}">${esc(h.title)}</span>`).join('')}</div>` : ''}
+      ${/^https?:\/\//.test(r.listUrl || '') ? `<a class="btn" href="${esc(r.listUrl)}" target="_blank" rel="noopener">Open army list</a>` : '<p style="color:var(--muted)">No army list link yet.</p>'}
+      ${(r.characters || []).length ? `<h3>Named characters</h3><div class="chars">${r.characters.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+      ${h2hHtml(p).replace('<h3 >', '<h3>')}
+      <h3>Battle history</h3>
+      ${all.length ? `<ul class="hist">${[...all].reverse().map((h) => `<li><span><b>${esc(({W:'Beat',L:'Lost to',D:'Drew with'})[h.r])} ${esc(h.opp)}</b><br><small style="color:var(--muted)">${esc(h.size)} points, ${esc(h.mission)}</small></span><span class="res ${h.r}">+${h.pts}</span></li>`).join('')}</ul>` : '<p style="color:var(--muted)">No games played yet.</p>'}
+    </div>`;
+  dlg.querySelector('#dlgClose').addEventListener('click', () => dlg.close());
+  dlg.showModal();
+}
+document.getElementById('dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
+
+function threatInfo() {
+  const lv = cfg.threatLevels || ['Quiet', 'Rising', 'Critical', 'Overrun'];
+  const phase = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : -1;
+  let idx = phase < 0 ? 0 : phase;
+  if (cfg.finaleWinner) idx = 3;
+  return lv[Math.min(idx, lv.length - 1)];
+}
+
+function update() { renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed(); state.first = false; }
 
 function shell() {
   document.getElementById('app').innerHTML = `
     <div class="tabs" id="tabs" role="group" aria-label="Phase"></div>
     <div class="front" id="front"></div>
     <p class="front-note" id="frontNote"></p>
-    <div class="strat" id="strat"></div>
 
-    <h2 class="sec">Honors</h2>
+    <h2 class="sec">Commendations</h2>
     <div class="honors" id="honors"></div>
 
-    <h2 class="sec">Warbands</h2>
+    <h2 class="sec">Muster roll</h2>
     <div class="controls">
       <div id="chips" style="display:contents"></div>
       <div class="grow"><input type="search" id="q" placeholder="Search players, armies, factions" aria-label="Search"></div>
       <select id="sort" aria-label="Sort"><option value="points">Most points</option><option value="name">Name</option></select>
     </div>
-    <div class="grid" id="bands"></div>
+    <div class="tablet" id="bands"></div>
 
-    <h2 class="sec">Who has fought whom</h2>
+    <h2 class="sec">Ledger of engagements</h2>
     <div id="matrix"></div>
 
-    <h2 class="sec">Battle reports</h2>
+    <h2 class="sec">Chronicle of the war</h2>
     <div class="feed" id="feed"></div>`;
   document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderFeed(); });
   document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); });
@@ -854,14 +641,12 @@ function shell() {
     document.getElementById('subtitle').textContent = cfg.subtitle || '';
     document.title = cfg.title;
     S = compute();
-    const threat = threatInfo();
-    document.documentElement.style.setProperty('--infest', LEVEL);
-    document.getElementById('threat').textContent = threat;
-    installArt();
-    document.getElementById('mastgrow').innerHTML = tyr('mast', LEVEL, { force: true, corners: ['tr'], w: 340 }) + tyr('mast2', LEVEL, { force: LEVEL > 0.5, corners: ['tl'], w: 120, claws: false });
-    document.getElementById('creep').innerHTML = tyr('creepL', LEVEL, { force: true, corners: ['bl'], w: 220, claws: false }) + tyr('creepR', LEVEL, { force: true, corners: ['br'], w: 220, claws: false });
-    shell(); buildFront(); renderStrat(); renderEvent(); renderHonors(); renderMatrix(); update();
+    document.getElementById('threat').textContent = threatInfo();
+    document.documentElement.style.setProperty('--arch', archPolygon());
+    document.getElementById('rose').innerHTML = roseSVG();
+    shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
+    console.error(e);
     document.getElementById('app').innerHTML =
       '<p class="err">The campaign data did not load. Refresh the page in a minute.</p>';
   }
