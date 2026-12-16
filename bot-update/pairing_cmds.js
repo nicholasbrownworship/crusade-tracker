@@ -22,7 +22,7 @@ const pair = new SlashCommandBuilder()
 
 const pairings = new SlashCommandBuilder()
   .setName('pairings')
-  .setDescription('Organiser only: see how many games each player has and which opponents in other alliances they have not played yet')
+  .setDescription('Organiser only: each player's games and the opponents they have not played yet')
   .setDefaultMemberPermissions(ORG);
 
 async function handlePair(i) {
