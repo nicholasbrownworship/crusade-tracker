@@ -159,6 +159,49 @@
   .hist .res { font: 800 1.1rem var(--display); }
   .res.W { color: #7fd48a; } .res.L { color: #e07a72; } .res.D { color: var(--muted); }
 
+
+  /* photos */
+  .band .ph { margin: -1rem -1rem .8rem -1.3rem; height: 150px; background: var(--panel2); }
+  .band .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dlg-photo { width: 100%; max-height: 340px; object-fit: cover; display: block; border-radius: 10px; margin: .2rem 0 1rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
+  .pill { font: 700 .8rem var(--display); letter-spacing: .03em; background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 99px; padding: .05rem .6rem; text-transform: uppercase; }
+
+  /* war map */
+  .map { width: 100%; height: auto; display: block; }
+  .map .terr { cursor: pointer; }
+  .map .terr polygon { transition: fill .6s ease, stroke .2s ease; }
+  .map .terr:hover polygon, .map .terr:focus-visible polygon { stroke: var(--bone); stroke-width: 3; }
+  .map text { font-family: var(--display); pointer-events: none; }
+  .map .t1 { font-weight: 900; font-size: 34px; letter-spacing: .01em; }
+  .map .t2 { font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+  .map .t3 { font-family: var(--body); font-size: 15px; }
+  .map-key { color: var(--muted); font-size: .9rem; margin: .5rem 0 0; }
+
+  /* matrix */
+  .mx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table.mx { border-collapse: separate; border-spacing: 3px; margin: .6rem; }
+  table.mx th { font: 700 .95rem var(--display); font-weight: 700; padding: 0 .3rem; white-space: nowrap; text-align: right; }
+  table.mx thead th:first-child { writing-mode: horizontal-tb; transform: none; }
+  table.mx thead th { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 5.2rem; vertical-align: bottom; }
+  table.mx td { width: 2.5rem; min-width: 2.5rem; height: 2.1rem; text-align: center; border-radius: 6px;
+    background: var(--panel2); font: 800 .95rem var(--display); }
+  table.mx td.self { background: repeating-linear-gradient(45deg, var(--line) 0 3px, transparent 3px 7px); }
+  table.mx td.W { background: rgba(127,212,138,.22); color: #7fd48a; }
+  table.mx td.L { background: rgba(224,122,114,.22); color: #e07a72; }
+  table.mx td.D { background: rgba(148,165,156,.22); color: var(--bone); }
+  table.mx td.M { background: rgba(236,229,210,.2); }
+  .mx-note { color: var(--muted); font-size: .9rem; margin: .6rem 0 0; }
+
+  /* honors */
+  .honors { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+  .honor { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+  .honor.manual { border-color: var(--bone); }
+  .honor h3 { margin: 0; font: 800 1.35rem/1.05 var(--display); text-transform: uppercase; }
+  .honor .who { font: 700 1.1rem var(--display); margin-top: .35rem; }
+  .honor p { margin: .2rem 0 0; color: var(--muted); font-size: .88rem; }
+
   .err { color: #e07a72; }
   @media (max-width: 760px) {
     :root { --slant: 18px; }
@@ -191,7 +234,7 @@
   <section class="how">
     <h2>Join the fight</h2>
     <p>After every game, both players type <code>/report</code> in #after-action-report. When the two reports agree, the result lands here on its own.</p>
-    <p>Type <code>/army</code> in Discord to add your army name, your New Recruit list link and your named characters.</p>
+    <p>Type <code>/army</code> in Discord to add your army name, your New Recruit list link, your named characters and a photo of your army.</p>
   </section>
 </div>
 
@@ -234,7 +277,8 @@ function mergeArmies(base, entries) {
   const find = (name) => merged.find((p) => [p.name, ...(p.aliases || [])].some((n) => norm(n) === norm(name)));
   entries.forEach((a) => {
     const t = find(a.name);
-    const f = { armyName: a.armyName, characters: a.characters, listUrl: a.listUrl };
+    const f = { armyName: a.armyName, characters: a.characters, listUrl: a.listUrl,
+      photo: /^images\/[\w.-]+(\?v=\d+)?$/.test(a.photo || '') ? a.photo : '' };
     if (t) Object.assign(t, f); else merged.push({ name: a.name, ...f });
   });
   return merged;
@@ -281,7 +325,9 @@ function compute() {
     if (p.complete && leaders.length === 1) { winner = leaders[0]; strategic[winner] += cfg.strategicPointsByPhase[i] || 0; }
     return { leaders, winner, tie: p.complete && leaders.length > 1 };
   });
-  return { players: [...players.values()], rows, totals, strategic, phaseResults, canon };
+  const plist = [...players.values()];
+  const honors = computeHonors(plist, canon);
+  return { players: plist, rows, totals, strategic, phaseResults, canon, honors };
 }
 
 const inPhase = (phase) => (h) => state.phase === 'all' || h.phase === state.phase;
@@ -351,22 +397,158 @@ function renderStrat() {
   }).join('');
 }
 
-/* ---------- road ahead ---------- */
-function renderRoad() {
-  const cur = S.rows.length ? Math.max(...S.rows.map((r) => r.phase)) : 0;
-  const fmt = (d) => d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null;
-  let html = cfg.phases.map((p, i) => {
-    const when = p.start ? `Starts ${fmt(p.start)}` : 'Dates to be set';
-    const status = p.complete ? 'Complete' : (i === cur ? 'In progress' : 'Upcoming');
-    return `<div class="leg ${i === cur && !p.complete ? 'now' : ''}"><h3>${esc(p.name)}</h3>
-      <div class="sizes">${(p.sizes || []).map((s) => `<span>${esc(s)}</span>`).join('')}</div>
-      <p>${esc(status)}. ${esc(when)}.</p></div>`;
-  }).join('');
-  html += `<div class="leg finale"><h3>The finale</h3>
-    <div class="sizes"><span>${esc(cfg.finaleSize || 2000)}</span></div>
-    <p>Everyone plays on one Saturday at the store. It breaks any tie in strategic points.</p></div>`;
-  document.getElementById('road').innerHTML = html;
+
+/* ---------- honors ---------- */
+function computeHonors(plist, canon) {
+  const out = [];
+  const nm = (p) => p.name;
+  const stat = (p) => ({
+    w: p.hist.filter((x) => x.r === 'W').length, d: p.hist.filter((x) => x.r === 'D').length,
+    l: p.hist.filter((x) => x.r === 'L').length, pts: p.hist.reduce((s, x) => s + x.pts, 0), games: p.hist.length,
+  });
+  const played = plist.filter((p) => p.hist.length);
+  const st = new Map(played.map((p) => [p.key, stat(p)]));
+  const top = (arr, f) => { const m = Math.max(...arr.map(f)); return { m, who: arr.filter((p) => f(p) === m) }; };
+
+  (cfg.awards || []).forEach((a) => {
+    const p = plist.find((x) => x.key === canon(a.player));
+    out.push({ title: a.title, who: [p || { name: a.player, rec: {}, key: norm(a.player) }], why: a.note || 'Awarded by the organiser.', manual: true });
+  });
+  if (!played.length) return out;
+
+  const pts = top(played, (p) => st.get(p.key).pts);
+  if (pts.m > 0) out.push({ title: 'Warlord', who: pts.who, why: `Most Campaign points (${pts.m}).` });
+
+  const unb = played.filter((p) => st.get(p.key).games >= 2 && st.get(p.key).l === 0);
+  if (unb.length) out.push({ title: 'Unbeaten', who: unb, why: 'Two or more games and no defeats.' });
+
+  const streak = (p) => { let n = 0; for (let i = p.hist.length - 1; i >= 0 && p.hist[i].r === 'W'; i--) n++; return n; };
+  const hot = played.filter((p) => streak(p) >= 3);
+  if (hot.length) out.push({ title: 'Hot streak', who: hot, why: 'Won the last three games or more in a row.' });
+
+  const busy = top(played, (p) => st.get(p.key).games);
+  if (busy.m >= 3) out.push({ title: 'Most battles', who: busy.who, why: `Played the most games (${busy.m}).` });
+
+  const draws = top(played, (p) => st.get(p.key).d);
+  if (draws.m >= 2) out.push({ title: 'Peacemaker', who: draws.who, why: `Most drawn games (${draws.m}).` });
+
+  const travelled = played.filter((p) => new Set(p.hist.map((h) => canon(h.opp))).size >= 4);
+  if (travelled.length) out.push({ title: 'Well travelled', who: travelled, why: 'Has faced four or more different opponents.' });
+
+  cfg.alliances.forEach((a) => {
+    const mem = played.filter((p) => p.rec.alliance === a && st.get(p.key).pts > 0);
+    if (!mem.length) return;
+    const t = top(mem, (p) => st.get(p.key).pts);
+    out.push({ title: `${a} standard-bearer`, who: t.who, why: `Top scorer for ${a} (${t.m}).`, alliance: a });
+  });
+  return out;
 }
+
+function renderHonors() {
+  const el = document.getElementById('honors');
+  if (!S.honors.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">Honors appear once games are reported: Warlord, Unbeaten, Hot streak and more. Painting awards are added by hand.</div>'; return; }
+  el.innerHTML = S.honors.map((h) => `<div class="honor ${h.manual ? 'manual' : ''}">
+    <h3>${esc(h.title)}</h3>
+    <div class="who">${h.who.map((p) => `<span style="color:${colorVar(p.rec && p.rec.alliance)}">${esc(p.name)}</span>`).join(', ')}</div>
+    <p>${esc(h.why)}</p></div>`).join('');
+}
+const honorsFor = (key) => (S.honors || []).filter((h) => h.who.some((p) => p.key === key));
+
+/* ---------- who has fought whom ---------- */
+function renderMatrix() {
+  const el = document.getElementById('matrix');
+  const ps = [...S.players].sort((a, b) => (a.rec.alliance || '~').localeCompare(b.rec.alliance || '~') || a.name.localeCompare(b.name));
+  if (ps.length < 2) { el.innerHTML = '<div class="empty">The grid fills in once two or more players have joined.</div>'; return; }
+  const cell = new Map();
+  ps.forEach((p) => p.hist.forEach((h) => {
+    const k = p.key + '|' + S.canon(h.opp);
+    const c = cell.get(k) || { W: 0, D: 0, L: 0 }; c[h.r]++; cell.set(k, c);
+  }));
+  const head = ps.map((p) => `<th scope="col" style="color:${colorVar(p.rec.alliance)}">${esc(p.name)}</th>`).join('');
+  let met = 0;
+  const rows = ps.map((a) => `<tr><th scope="row" style="color:${colorVar(a.rec.alliance)}">${esc(a.name)}</th>${ps.map((b) => {
+    if (a.key === b.key) return '<td class="self"></td>';
+    const c = cell.get(a.key + '|' + b.key);
+    if (!c) return '<td title="Not met yet"></td>';
+    if (a.key < b.key) met++;
+    const txt = [c.W && (c.W > 1 ? c.W : '') + 'W', c.L && (c.L > 1 ? c.L : '') + 'L', c.D && (c.D > 1 ? c.D : '') + 'D'].filter(Boolean).join(' ');
+    const cls = c.W && !c.L ? 'W' : c.L && !c.W ? 'L' : c.D && !c.W && !c.L ? 'D' : 'M';
+    return `<td class="${cls}" title="${esc(a.name)} vs ${esc(b.name)}">${esc(txt)}</td>`;
+  }).join('')}</tr>`).join('');
+  const total = ps.length * (ps.length - 1) / 2;
+  el.innerHTML = `<div class="mx-wrap"><table class="mx"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="mx-note">${met} of ${total} possible pairings played. Each cell shows the row player's result against the column player. Empty cells have not met yet.</p>`;
+}
+
+/* ---------- war map ---------- */
+function seeded(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
+function shardPoints(x, y, w, h, seed, j = 12, step = 38) {
+  const r = seeded(seed), pts = [];
+  const edge = (x0, y0, x1, y1, nx, ny) => {
+    const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = i / n, o = i === 0 ? 0 : (r() - .5) * 2 * j;
+      pts.push([x0 + (x1 - x0) * t + nx * o, y0 + (y1 - y0) * t + ny * o]);
+    }
+  };
+  edge(x, y, x + w, y, 0, 1); edge(x + w, y, x + w, y + h, 1, 0);
+  edge(x + w, y + h, x, y + h, 0, 1); edge(x, y + h, x, y, 1, 0);
+  return pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+}
+let mapNarrow = null;
+function renderMap() {
+  const narrow = innerWidth < 760;
+  const el = document.getElementById('map');
+  const fmt = (v) => String(v);
+  const W = narrow ? 400 : 1000, H = narrow ? 780 : 330;
+  const slots = narrow
+    ? [[10, 10, 380, 165], [10, 190, 380, 165], [10, 370, 380, 165], [10, 550, 380, 220]]
+    : [[10, 50, 245, 230], [270, 30, 245, 260], [530, 45, 245, 240], [790, 10, 200, 310]];
+  const items = [...cfg.phases.map((p, i) => ({ type: 'phase', i, p })), { type: 'finale' }];
+  let svg = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Campaign war map">
+    <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#1c2c27"/><rect width="3" height="10" fill="#223530"/></pattern></defs>`;
+  items.forEach((it, idx) => {
+    const [x, y, w, h] = slots[idx];
+    let fill = 'url(#hatch)', stroke = '#2b3f38', ink = '#ece5d2', l1, l2, l3, label;
+    if (it.type === 'phase') {
+      const res = S.phaseResults[it.i], p = it.p;
+      l1 = p.name; l2 = (p.sizes || []).map(fmt).join('  ');
+      const worth = cfg.strategicPointsByPhase[it.i];
+      if (res.winner) { fill = colorOf(res.winner); stroke = fill; ink = '#0c1411'; l3 = `Won by ${res.winner}`; }
+      else if (res.tie) { l3 = 'Tied, the finale decides'; stroke = '#ece5d2'; }
+      else if (res.leaders.length === 1) { stroke = colorOf(res.leaders[0]); fill = stroke + '2e'; l3 = `${res.leaders[0]} lead so far`; }
+      else l3 = p.complete ? 'Finished' : 'Not yet taken';
+      label = `${p.name}. ${l3}. Worth ${worth} strategic points.`;
+      var worthTxt = `Worth ${worth} strategic point${worth === 1 ? '' : 's'}`;
+    } else {
+      l1 = 'The finale'; l2 = fmt(cfg.finaleSize || 2000) + ' points';
+      if (cfg.finaleWinner) { fill = colorOf(cfg.finaleWinner); stroke = fill; ink = '#0c1411'; l3 = `Won by ${cfg.finaleWinner}`; }
+      else { fill = '#ece5d233'; stroke = '#ece5d2'; l3 = 'Breaks any tie'; }
+      worthTxt = 'Everyone plays';
+      label = `The finale. ${l3}.`;
+    }
+    const sel = it.type === 'phase' && state.phase === it.i;
+    const cx = x + 22, ty = y + 48;
+    svg += `<g class="terr" tabindex="0" role="button" aria-label="${esc(label)}" data-i="${it.type === 'phase' ? it.i : ''}">
+      <polygon points="${shardPoints(x, y, w, h, 7 + idx * 13)}" fill="${fill}" stroke="${sel ? '#ece5d2' : stroke}" stroke-width="${sel ? 4 : 2}" stroke-linejoin="round"/>
+      <text class="t1" x="${cx}" y="${ty}" fill="${ink}">${esc(l1)}</text>
+      <text class="t2" x="${cx}" y="${ty + 34}" fill="${ink}" opacity=".85">${esc(l2)}</text>
+      <text class="t3" x="${cx}" y="${y + h - 46}" fill="${ink}" font-weight="600">${esc(l3)}</text>
+      <text class="t3" x="${cx}" y="${y + h - 24}" fill="${ink}" opacity=".7">${esc(worthTxt)}</text></g>`;
+  });
+  svg += '</svg>';
+  el.innerHTML = svg;
+  el.querySelectorAll('.terr[data-i]:not([data-i=""])').forEach((g) => {
+    const go = () => { state.phase = Number(g.dataset.i) === state.phase ? 'all' : Number(g.dataset.i); update(); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  document.getElementById('mapKey').textContent =
+    'A phase turns the winning alliance\'s color once you mark it complete. Until then, the leader outlines it. Click a phase to filter the page to it.';
+  mapNarrow = narrow;
+}
+addEventListener('resize', () => { if (S && (innerWidth < 760) !== mapNarrow) renderMap(); });
 
 /* ---------- controls ---------- */
 function renderTabs() {
@@ -403,9 +585,11 @@ function renderBands() {
   if (!list.length) { el.innerHTML = '<div class="empty">Nobody matches that filter. Clear the search or pick Everyone.</div>'; return; }
   el.innerHTML = list.map(({ p, st }) => `
     <button class="band" data-k="${esc(p.key)}" style="--c:${colorVar(p.rec.alliance)}">
+      ${p.rec.photo ? `<div class="ph"><img src="${esc(p.rec.photo)}" alt="${esc(p.rec.armyName || p.name)} army" loading="lazy" decoding="async"></div>` : ''}
       <h3>${esc(p.rec.armyName || p.name)}</h3>
       <div class="who">${esc(p.name)}${p.rec.faction ? ' plays ' + esc(p.rec.faction) : ''}</div>
       ${p.rec.armyName ? '' : '<div class="no-army">No army added yet</div>'}
+      ${honorsFor(p.key).length ? `<div class="pills">${honorsFor(p.key).slice(0, 3).map((h) => `<span class="pill">${esc(h.title)}</span>`).join('')}</div>` : ''}
       <div class="row"><span class="rec">${st.w} won, ${st.d} drawn, ${st.l} lost</span><span class="big">${st.pts}</span></div>
     </button>`).join('');
   el.querySelectorAll('.band').forEach((b) => b.addEventListener('click', () => openPlayer(b.dataset.k)));
@@ -436,6 +620,20 @@ function renderFeed() {
 }
 
 /* ---------- detail dialog ---------- */
+function h2hHtml(p) {
+  const m = new Map();
+  p.hist.forEach((h) => { const k = S.canon(h.opp); const c = m.get(k) || { name: h.opp, W: 0, D: 0, L: 0 }; c[h.r]++; m.set(k, c); });
+  const list = [...m.values()].filter((c) => c.W + c.D + c.L >= 2);
+  if (!list.length) return '';
+  const line = (c) => {
+    const o = (S.players.find((x) => x.key === S.canon(c.name)) || {}).name || c.name;
+    if (c.W > c.L) return `Leads ${o} ${c.W}-${c.L}${c.D ? ` (${c.D} drawn)` : ''}`;
+    if (c.L > c.W) return `Trails ${o} ${c.W}-${c.L}${c.D ? ` (${c.D} drawn)` : ''}`;
+    return `Level with ${o} at ${c.W}-${c.L}${c.D ? ` (${c.D} drawn)` : ''}`;
+  };
+  return `<h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Rivalries</h3><ul class="hist">${list.map((c) => `<li><span>${esc(line(c))}</span></li>`).join('')}</ul>`;
+}
+
 function openPlayer(key) {
   const p = S.players.find((x) => x.key === key); if (!p) return;
   const all = p.hist, w = all.filter((x) => x.r === 'W').length, d = all.filter((x) => x.r === 'D').length,
@@ -450,8 +648,11 @@ function openPlayer(key) {
     </div>
     <div class="dlg-body">
       <div class="stats"><div><b>${pts}</b><span>Campaign points</span></div><div><b>${w}-${d}-${l}</b><span>Won, drawn, lost</span></div></div>
+      ${r.photo ? `<img class="dlg-photo" src="${esc(r.photo)}" alt="${esc(r.armyName || p.name)} army">` : ''}
+      ${honorsFor(p.key).length ? `<div class="pills" style="margin:0 0 1rem">${honorsFor(p.key).map((h) => `<span class="pill" title="${esc(h.why)}">${esc(h.title)}</span>`).join('')}</div>` : ''}
       ${/^https?:\/\//.test(r.listUrl || '') ? `<a class="btn" href="${esc(r.listUrl)}" target="_blank" rel="noopener">Open army list</a>` : '<p class="muted">No army list link yet.</p>'}
       ${(r.characters || []).length ? `<h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Named characters</h3><div class="chars">${r.characters.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+      ${h2hHtml(p)}
       <h3 style="margin:1.1rem 0 0;font:800 1.2rem var(--display)">Battle history</h3>
       ${all.length ? `<ul class="hist">${[...all].reverse().map((h) => `<li><span><b>${esc(({W:'Beat',L:'Lost to',D:'Drew with'})[h.r])} ${esc(h.opp)}</b><br><small style="color:var(--muted)">${esc(h.size)} points, ${esc(h.mission)}</small></span><span class="res ${h.r}">+${h.pts}</span></li>`).join('')}</ul>` : '<p style="color:var(--muted)">No games played yet.</p>'}
     </div>`;
@@ -470,7 +671,7 @@ function renderEvent() {
 }
 
 function update() {
-  renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed();
+  renderTabs(); renderChips(); updateFront(); renderMap(); renderBands(); renderFeed();
   state.first = false;
 }
 
@@ -481,8 +682,12 @@ function shell() {
     <p class="front-note" id="frontNote"></p>
     <div class="strat" id="strat"></div>
 
-    <h2 class="sec">The road ahead</h2>
-    <div class="road" id="road"></div>
+    <h2 class="sec">The war map</h2>
+    <div id="map"></div>
+    <p class="map-key" id="mapKey"></p>
+
+    <h2 class="sec">Honors</h2>
+    <div class="honors" id="honors"></div>
 
     <h2 class="sec">Warbands</h2>
     <div class="controls">
@@ -491,6 +696,9 @@ function shell() {
       <select id="sort" aria-label="Sort"><option value="points">Most points</option><option value="name">Name</option></select>
     </div>
     <div class="grid" id="bands"></div>
+
+    <h2 class="sec">Who has fought whom</h2>
+    <div id="matrix"></div>
 
     <h2 class="sec">Battle reports</h2>
     <div class="feed" id="feed"></div>`;
@@ -509,7 +717,7 @@ function shell() {
     document.getElementById('subtitle').textContent = cfg.subtitle || '';
     document.title = cfg.title;
     S = compute();
-    shell(); buildFront(); renderStrat(); renderRoad(); renderEvent(); update();
+    shell(); buildFront(); renderStrat(); renderEvent(); renderHonors(); renderMatrix(); update();
   } catch (e) {
     document.getElementById('app').innerHTML =
       '<p class="err">The campaign data did not load. Refresh the page in a minute.</p>';
