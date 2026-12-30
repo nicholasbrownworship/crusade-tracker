@@ -42,6 +42,11 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{col
 .rules{padding:19px}.rt{width:100%;border-collapse:collapse;margin-bottom:16px}.rt th,.rt td{padding:10px 9px;border-bottom:1px solid var(--lineSoft);text-align:left;font-size:12px}.rt thead th{color:#c4a66a;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.rt tbody th{color:#e1d9c6;font:700 17px var(--display)}.rules p{margin:9px 0 0;color:#a7b09f;font-size:12px}.rules p b{color:#e1c88b;font:700 16px var(--display)}
 .join{margin-top:45px;padding:24px clamp(20px,4vw,38px);display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #4a4532;background:linear-gradient(110deg,#1d2824,#151e1e)}.join h2{margin:0;color:#e4dcc9;font:700 27px/1 var(--display);text-transform:uppercase}.join p{margin:6px 0 0;color:#a0aa9d;font-size:12px}.join code{padding:2px 6px;border:1px solid #56492e;background:#111815;color:#dfc68a;font-size:11px}.join-mark{color:#b5975b;font:700 34px var(--display);letter-spacing:.14em;white-space:nowrap}.footer{display:flex;justify-content:space-between;gap:18px;margin-top:24px;color:#69756b;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 dialog{width:min(680px,calc(100vw - 28px));max-height:calc(100vh - 36px);padding:0;border:1px solid #6c6041;background:linear-gradient(155deg,#202b28,#111817);color:var(--bone);box-shadow:0 24px 80px rgba(0,0,0,.8)}dialog::backdrop{background:rgba(3,6,6,.82);backdrop-filter:blur(4px)}.dlg-head{position:relative;padding:23px 25px 15px;border-top:5px solid var(--c,var(--gold))}.dlg-head h2{max-width:80%;margin:0;color:#e5d7b2;font:700 33px/1 var(--display)}.dlg-head p{margin:6px 0 0;color:#9ca697;font-size:12px}.dlg-x{position:absolute;top:17px;right:18px;padding:6px 11px;border:1px solid var(--line);background:#111918;color:#d9d0bb;cursor:pointer;font-size:11px;text-transform:uppercase}.dlg-body{max-height:calc(100vh - 140px);padding:0 25px 24px;overflow:auto}.dlg-body h3{margin:18px 0 8px;color:#d4bd85;font:700 21px var(--display)}.dlg-photo{display:block;width:100%;max-height:330px;margin:8px 0 14px;object-fit:cover;border:1px solid var(--line)}.stats{display:flex;gap:12px;margin:12px 0}.stats>div{flex:1;padding:14px;border:1px solid var(--line);background:#121a19}.stats b{display:block;color:#e4d4ae;font:700 28px var(--display)}.stats span{display:block;color:#96a092;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.btn{display:inline-block;padding:8px 12px;border:1px solid #776342;background:#4b422d;color:#e9d7ad;font-size:11px}.chars{display:flex;flex-wrap:wrap;gap:6px}.chars span{padding:5px 9px;border:1px solid var(--line);color:#bdc2b5;font-size:11px}.hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--lineSoft);color:#d5d1c3;font-size:12px}.res{color:#d9c18b;font-weight:700}.res.W{color:#9dcc9d}.res.L{color:#d98f82}.err{padding:22px;border:1px solid #874d44;background:#241716;color:#e2aaa0;text-align:center}
+
+.roster{border-bottom:1px solid var(--lineSoft)}.roster:last-child{border-bottom:0}.roster>summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline;padding:14px 5px 14px 14px;border-left:4px solid var(--c);cursor:pointer;list-style:none}.roster>summary::-webkit-details-marker,.unit>summary::-webkit-details-marker{display:none}.roster>summary b{color:#e7e0d0;font:700 21px/1.1 var(--display)}.roster>summary small{display:block;margin-top:3px;color:#99a395;font-size:11px}.roster-total{color:var(--goldBright);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.units{margin:0 0 12px 18px}.unit{border-top:1px solid var(--lineSoft)}.unit>summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto 14px;gap:12px;align-items:center;padding:10px 4px;cursor:pointer;list-style:none}.unit>summary:hover{background:rgba(196,166,106,.055)}.unit>summary:after{content:"+";color:var(--gold);font-weight:700;text-align:center}.unit[open]>summary:after{content:"–"}.unit-name{color:#e1d9c6;font:700 17px/1.15 var(--display);overflow-wrap:anywhere}.unit-name small{display:block;margin-top:2px;color:#929d90;font:400 11px var(--body)}.unit-rank{color:#a7b09f;font-size:11px;text-align:right}.unit-pts{color:var(--goldBright);font:700 19px var(--display);min-width:52px;text-align:right}
+.unit-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0 4px 12px;background:var(--lineSoft);border:1px solid var(--lineSoft)}.unit-card div{padding:8px 10px;background:#121a19;color:#d5d1c3;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.unit-card div.wide{grid-column:1/-1}.unit-card span{display:block;margin-bottom:2px;color:#879285;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:720px){.units{margin-left:8px}.unit>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:8px}.unit-rank{display:none}}
 @media(max-width:980px){.main-nav{gap:13px}.main-nav a{font-size:10px}.brand{min-width:190px}.hero{grid-template-columns:1fr 40%}.hero-map{min-height:320px}.order-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.side-panel h3{grid-column:1/-1}.side-panel p{grid-column:1/-1}.side-stat{padding:8px 0}}
 @media(max-width:720px){.topbar{height:auto;min-height:66px;padding:12px 17px;gap:12px}.brand{min-width:0}.brand-mark{width:35px;height:35px}.main-nav{display:none}.top-state{font-size:9px;padding:7px 9px}.shell{padding:18px 15px 42px}.hero{grid-template-columns:1fr}.hero-copy{padding:34px 25px 28px}.hero h1{font-size:clamp(54px,13vw,80px)}.hero-map{min-height:240px;border-left:0;border-top:1px solid rgba(196,166,106,.16)}.map-art{inset:3% 9%;width:82%;height:88%}.map-readout{bottom:14px;left:15px;right:15px}.metrics{grid-template-columns:repeat(2,1fr);margin-bottom:32px}.metric{min-height:83px;padding:13px 15px}.metric strong{font-size:26px}.section{margin-top:37px}.section-head{align-items:flex-start}.section-tag{display:none}.phase-toolbar{align-items:flex-start;flex-direction:column}.front{grid-template-columns:1fr}.win{min-height:185px}.phase-board{grid-template-columns:1fr}.phase-card{padding:16px}.phase-card h3{margin-top:11px}.controls .grow{max-width:none;margin-left:0}.controls{width:100%}.controls select{flex:0 0 auto}.order-panel{padding:4px 11px}.row{grid-template-columns:20px 3px minmax(0,1fr) 42px;gap:8px;padding:12px 1px}.row > :nth-child(3){display:none}.row .rec{display:none}.row .big{font-size:22px}.nm b{font-size:17px}.nm small{font-size:10px}.side-panel{grid-template-columns:1fr 1fr;padding:14px}.side-panel h3,.side-panel p{grid-column:1/-1}.entry{grid-template-columns:40px minmax(0,1fr);gap:9px;padding:14px 2px}.entry .no{font-size:20px}.entry .line{font-size:18px}.join{align-items:flex-start;flex-direction:column}.join-mark{font-size:25px}.footer{flex-direction:column}.dlg-body{padding:0 17px 18px}.dlg-head{padding:20px 18px 13px}.dlg-head h2{font-size:28px}.dlg-x{top:12px;right:12px}}
 @media(max-width:390px){.top-state{letter-spacing:.06em}.brand-copy strong{font-size:11px}.brand-copy span{font-size:8px}.metric{padding:12px}.section-head h2{font-size:25px}.row{grid-template-columns:18px 3px minmax(0,1fr) 38px}.nm b{font-size:15px}}
@@ -53,7 +58,7 @@ dialog{width:min(680px,calc(100vw - 28px));max-height:calc(100vh - 36px);padding
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 27 8.5v8.2c0 6.2-4.5 10.3-11 12.5C9.5 27 5 22.9 5 16.7V8.5L16 2.8Z" stroke="currentColor" stroke-width="1.4"/><path d="m16 7 2.4 6.1 6.1 2.4-6.1 2.4-2.4 6.1-2.4-6.1-6.1-2.4 6.1-2.4L16 7Z" fill="currentColor"/><circle cx="16" cy="15.5" r="2.1" fill="#17201d"/></svg></span>
     <span class="brand-copy"><strong>TYRANNIC WAR</strong><span>CRUSADE COMMAND</span></span>
   </a>
-  <nav class="main-nav" aria-label="Main navigation"><a href="#campaign">Campaign</a><a href="#phase-control">Phases</a><a href="#order-of-battle">Warbands</a><a href="#battle-records">Battle record</a></nav>
+  <nav class="main-nav" aria-label="Main navigation"><a href="#campaign">Campaign</a><a href="#phase-control">Phases</a><a href="#order-of-battle">Warbands</a><a href="#unit-roster-section">Rosters</a><a href="#battle-records">Battle record</a></nav>
   <div class="top-state" id="command-status"><i class="state-light"></i><span>Establishing link</span></div>
 </header>
 <div class="shell" id="top">
@@ -95,7 +100,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 const DEFAULT_COLORS = ['#5fb4ff', '#e04fb4', '#f08a3c', '#7fd48a', '#e8d34a'];
 
-let cfg, roster, matches, S; // data + computed
+let cfg, roster, matches, units = [], S; // data + computed
 const state = { phase: 'all', alliance: null, q: '', sort: 'points', first: true };
 
 async function getJSON(path, fallback) {
@@ -174,6 +179,7 @@ function compute() {
     if (p.complete && leaders.length === 1) { winner = leaders[0]; strategic[winner] += cfg.strategicPointsByPhase[i] || 0; }
     return { leaders, winner, tie: p.complete && leaders.length > 1 };
   });
+  units.forEach((u) => { if (u && u.player && Array.isArray(u.units)) { const p = get(u.player); p.army = u; p.rec = { ...p.rec, armyName: p.rec.armyName || u.armyName, faction: p.rec.faction || u.faction }; } });
   const plist = [...players.values()];
   const honors = computeHonors(plist, canon);
   return { players: plist, rows, totals, strategic, phaseResults, canon, honors };
@@ -389,6 +395,38 @@ function renderBands() {
   el.querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => openPlayer(b.dataset.k)));
 }
 
+/* ---------- unit rosters (published by the bot once the organiser approves them) ---------- */
+function unitHtml(u) {
+  const box = (label, value, wide) => `<div${wide ? ' class="wide"' : ''}><span>${label}</span>${esc(value === '' || value == null ? '—' : value)}</div>`;
+  return `<details class="unit"><summary>
+      <span class="unit-name">${esc(u.name)}<small>${esc(u.datasheet)}</small></span>
+      <span class="unit-rank">${esc(u.rank)} · ${esc(u.xp)} XP</span><span class="unit-pts">${esc(u.points)}</span></summary>
+    <div class="unit-card">
+      ${box('Rank', `${u.rank} (${u.xp} XP)`)}${box('Crusade points', u.crusadePoints)}
+      ${box('Battles / survived', `${u.battles ?? 0} / ${u.survived ?? 0}`)}${box('Units destroyed', u.kills)}
+      ${box('Models', u.models, true)}${box('Wargear', u.wargear, true)}
+      ${box('Enhancements', u.enhancements)}${box('Upgrades and relics', u.upgrades)}
+      ${box('Keywords and pre-battle rules', u.keywords, true)}
+      ${box('Battle honours', u.honours, true)}${box('Battle scars', u.scars, true)}
+    </div></details>`;
+}
+const unitPoints = (list) => list.reduce((n, u) => n + (Number(u.points) || 0), 0);
+function rosterTotal(army) {
+  return `${army.units.length} unit${army.units.length === 1 ? '' : 's'} · ${unitPoints(army.units)} pts · ${esc(army.requisition)} RP`;
+}
+function renderRosters() {
+  const el = document.getElementById('unit-rosters');
+  const list = visiblePlayers().filter(({ p }) => p.army && p.army.units.length);
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">${S.players.some((p) => p.army && p.army.units.length) ? 'No rosters match that filter.' : 'No units yet. Add them with /army in Discord; they appear here once the organiser approves them.'}</div>`;
+    return;
+  }
+  el.innerHTML = list.map(({ p }) => `<details class="roster" open style="--c:${colorVar(p.rec.alliance)}">
+      <summary><span><b>${esc(p.rec.armyName || p.army.armyName || p.name)}</b><small>${esc(p.name)}${p.rec.faction || p.army.faction ? ', ' + esc(p.rec.faction || p.army.faction) : ''}</small></span>
+        <span class="roster-total">${rosterTotal(p.army)}</span></summary>
+      <div class="units">${p.army.units.map(unitHtml).join('')}</div></details>`).join('');
+}
+
 function renderMatrix() {
   const el = document.getElementById('matrix');
   const ps = [...S.players].sort((a, b) => (a.rec.alliance || '~').localeCompare(b.rec.alliance || '~') || a.name.localeCompare(b.name));
@@ -454,6 +492,7 @@ function openPlayer(key) {
       ${honorsFor(p.key).length ? `<div class="pills" style="margin:0 0 1rem">${honorsFor(p.key).map((h) => `<span class="pill" title="${esc(h.why)}">${esc(h.title)}</span>`).join('')}</div>` : ''}
       ${/^https?:\/\//.test(r.listUrl || '') ? `<a class="btn" href="${esc(r.listUrl)}" target="_blank" rel="noopener">Open army list</a>` : '<p style="color:var(--muted)">No army list link yet.</p>'}
       ${(r.characters || []).length ? `<h3>Named characters</h3><div class="chars">${r.characters.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+      ${p.army && p.army.units.length ? `<h3>Unit roster</h3><p style="color:var(--muted);font-size:12px">${rosterTotal(p.army)}</p>${p.army.units.map(unitHtml).join('')}` : ''}
       ${h2hHtml(p).replace('<h3 >', '<h3>')}
       <h3>Battle history</h3>
       ${all.length ? `<ul class="hist">${[...all].reverse().map((h) => `<li><span><b>${esc(({W:'Beat',L:'Lost to',D:'Drew with'})[h.r])} ${esc(h.opp)}</b><br><small style="color:var(--muted)">${esc(h.size)} points, ${esc(h.mission)}</small></span><span class="res ${h.r}">+${h.pts}</span></li>`).join('')}</ul>` : '<p style="color:var(--muted)">No games played yet.</p>'}
@@ -530,7 +569,7 @@ function renderPhaseBoard() {
   }).join('');
 }
 
-function update() { renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed(); renderPhaseBoard(); state.first = false; }
+function update() { renderTabs(); renderChips(); updateFront(); renderBands(); renderRosters(); renderFeed(); renderPhaseBoard(); state.first = false; }
 
 function shell() {
   document.getElementById('app').innerHTML = `
@@ -545,20 +584,21 @@ function shell() {
       <div class="controls"><div id="chips" style="display:contents"></div><div class="grow"><input type="search" id="q" placeholder="Search commanders, warbands or factions" aria-label="Search warbands"></div><select id="sort" aria-label="Sort warbands"><option value="points">Most campaign points</option><option value="name">Commander name</option></select></div>
       <div class="order-layout" style="margin-top:14px"><div class="order-panel" id="bands"></div><aside class="side-panel"><h3>Command summary</h3><p>Alliance strength is calculated from registered warbands and confirmed battle reports. Select a warband to inspect its record.</p><div class="side-stat"><strong id="side-roster">0</strong><span>Registered warbands</span></div><div class="side-stat"><strong id="side-alliances">0</strong><span>Campaign alliances</span></div><div class="side-stat"><strong id="side-battles">0</strong><span>Confirmed engagements</span></div></aside></div>
     </section>
-    <section class="section" id="battle-records"><div class="section-head"><div class="section-title-wrap"><span class="section-index">04 /</span><div><h2>Engagement record</h2><p>Confirmed battle reports in campaign order.</p></div></div><span class="section-tag">After-action archive</span></div><div class="feed" id="feed"></div></section>
-    <section class="section" id="rivalries"><div class="section-head"><div class="section-title-wrap"><span class="section-index">05 /</span><div><h2>Rivalry ledger</h2><p>Head-to-head records between registered commanders.</p></div></div><span class="section-tag">Matchup intelligence</span></div><div id="matrix"></div></section>
-    <section class="section" id="commendations"><div class="section-head"><div class="section-title-wrap"><span class="section-index">06 /</span><div><h2>Campaign honours</h2><p>Commendations earned in the field and awards issued by command.</p></div></div><span class="section-tag">Honours and citations</span></div><div class="honors" id="honors"></div></section>
-    <section class="section" id="doctrine"><div class="section-head"><div class="section-title-wrap"><span class="section-index">07 /</span><div><h2>Campaign doctrine</h2><p>Scoring, phase structure and strategic victory conditions.</p></div></div><span class="section-tag">Rules of engagement</span></div><div id="rules"></div></section>`;
-  document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderFeed(); });
-  document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); });
+    <section class="section" id="unit-roster-section"><div class="section-head"><div class="section-title-wrap"><span class="section-index">04 /</span><div><h2>Unit rosters</h2><p>Every approved unit. Select one to see its full record.</p></div></div><span class="section-tag">Crusade force records</span></div><div class="order-panel" id="unit-rosters"></div></section>
+    <section class="section" id="battle-records"><div class="section-head"><div class="section-title-wrap"><span class="section-index">05 /</span><div><h2>Engagement record</h2><p>Confirmed battle reports in campaign order.</p></div></div><span class="section-tag">After-action archive</span></div><div class="feed" id="feed"></div></section>
+    <section class="section" id="rivalries"><div class="section-head"><div class="section-title-wrap"><span class="section-index">06 /</span><div><h2>Rivalry ledger</h2><p>Head-to-head records between registered commanders.</p></div></div><span class="section-tag">Matchup intelligence</span></div><div id="matrix"></div></section>
+    <section class="section" id="commendations"><div class="section-head"><div class="section-title-wrap"><span class="section-index">07 /</span><div><h2>Campaign honours</h2><p>Commendations earned in the field and awards issued by command.</p></div></div><span class="section-tag">Honours and citations</span></div><div class="honors" id="honors"></div></section>
+    <section class="section" id="doctrine"><div class="section-head"><div class="section-title-wrap"><span class="section-index">08 /</span><div><h2>Campaign doctrine</h2><p>Scoring, phase structure and strategic victory conditions.</p></div></div><span class="section-tag">Rules of engagement</span></div><div id="rules"></div></section>`;
+  document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderRosters(); renderFeed(); });
+  document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); renderRosters(); });
 }(async () => {
   try {
-    const [c, r, m, a, camp] = await Promise.all([
+    const [c, r, m, a, camp, u] = await Promise.all([
       getJSON('data/config.json'), getJSON('data/roster.json', []),
       getJSON('data/matches.json', []), getJSON('data/armies.json', []),
-      getJSON('data/campaign.json', {}),
+      getJSON('data/campaign.json', {}), getJSON('data/units.json', []),
     ]);
-    cfg = c; matches = m; roster = mergeArmies(r, a);
+    cfg = c; matches = m; units = Array.isArray(u) ? u : []; roster = mergeArmies(r, a);
     /* Campaign status is written by the bot (/phase, /event, /award, /finale) and wins over config.json. */
     (camp.phases || []).forEach((p, i) => { if (cfg.phases[i]) { cfg.phases[i].start = p.start || null; cfg.phases[i].complete = !!p.complete; } });
     if ('nextEvent' in camp) cfg.nextEvent = camp.nextEvent;
