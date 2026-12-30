@@ -4,243 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyrannic War Crusade</title>
-<style>
-  @font-face { font-family: "Grenze Gotisch"; font-weight: 600; font-display: swap; src: url(fonts/grenze-gotisch-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Grenze Gotisch"; font-weight: 700; font-display: swap; src: url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Grenze Gotisch"; font-weight: 900; font-display: swap; src: url(fonts/grenze-gotisch-latin-900-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Barlow"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/barlow-latin-400-italic.woff2) format("woff2"); }
-  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url(fonts/barlow-latin-700-normal.woff2) format("woff2"); }
-
-  :root {
-    --ossuary: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56'><defs><radialGradient id='b' cx='40%25' cy='30%25' r='80%25'><stop offset='0' stop-color='%23a79d82'/><stop offset='.55' stop-color='%23766d58'/><stop offset='1' stop-color='%232a2418'/></radialGradient></defs><rect width='64' height='56' fill='%230d0b08'/><g transform='translate(4 1) scale(.82)'><path d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z' fill='url(%23b)' stroke='%23060504' stroke-width='.8'/><ellipse cx='11' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><ellipse cx='21' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%23050403'/><path d='M12 26v4M16 26v4M20 26v4' stroke='%23050403' stroke-width='.9'/></g><g transform='translate(36 28) scale(.82)'><path d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z' fill='url(%23b)' stroke='%23060504' stroke-width='.8'/><ellipse cx='11' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><ellipse cx='21' cy='14' rx='3.4' ry='3.8' fill='%23050403'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%23050403'/><path d='M12 26v4M16 26v4M20 26v4' stroke='%23050403' stroke-width='.9'/></g></svg>");
-    --arch: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
-    --stone: #11100d; --stone2: #1a1814; --mortar: #0b0a08;
-    --gold: #a98a45; --gold-hi: #d9bd72; --gold-dim: #5a4a26;
-    --bone: #d6cdb4; --muted: #8f876f; --blood: #8a1414;
-    --gothic: "Grenze Gotisch", "Palatino Linotype", Georgia, serif;
-    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
-    --skull: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c9a24a' d='M16 2C9 2 5 7 5 13c0 4 2 6 3 8v4c0 1 1 2 2 2h2v3h2v-3h2v3h2v-3h2c1 0 2-1 2-2v-4c1-2 3-4 3-8 0-6-4-11-11-11z'/><circle cx='11' cy='14' r='3.2' fill='%2315120e'/><circle cx='21' cy='14' r='3.2' fill='%2315120e'/><path d='M16 17.5l-2.2 4.5h4.4z' fill='%2315120e'/></svg>");
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; color: var(--bone); font: 400 17px/1.55 var(--body); min-height: 100vh; overflow-x: hidden; background-color: var(--stone);
-    background-image:
-      radial-gradient(1100px 600px at 50% 0, rgba(201,162,74,.1), transparent 70%),
-      radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.6) 100%),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .06 0'/></filter><rect width='240' height='120' filter='url(%23n)'/><g fill='none' stroke='%230b0a08' stroke-width='3'><path d='M0 1.5H240M0 61.5H240M60 1.5V61.5M180 1.5V61.5M0 61.5V121M120 61.5V121M240 61.5V121'/></g></svg>");
-  }
-  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
-  .wrap { position: relative; max-width: 1020px; margin: 0 auto; padding: 0 1.25rem 3rem; }
-  @media (min-width: 1240px) {
-    .wrap::before, .wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 54px; z-index: 0;
-      background:
-        linear-gradient(180deg, #3a3226 0 22px, #0b0a08 22px 26px, transparent 26px) top / 100% 100% no-repeat,
-        repeating-linear-gradient(90deg, #0b0a08 0 3px, #2c261d 3px 10px, #3b3326 10px 14px, #2c261d 14px 20px, #0b0a08 20px 23px),
-        #1d1913;
-      box-shadow: inset 0 0 22px rgba(0,0,0,.7); border-left: 3px solid #0b0a08; border-right: 3px solid #0b0a08; }
-    .wrap::before { left: -80px; } .wrap::after { right: -80px; }
-  }
-  .wrap > * { position: relative; z-index: 1; }
-
-  /* ---- masthead: rose window, title, nothing boxed ---- */
-  .mast { text-align: center; padding: 0 0 1rem; }
-  .mast h1 { margin-top: 3.2rem; }
-  .frieze { height: 112px; margin: 0 calc(50% - 50vw); width: 100vw; background: var(--ossuary) 0 0 / 64px 56px; position: relative;
-    box-shadow: inset 0 14px 18px rgba(0,0,0,.9), inset 0 -14px 18px rgba(0,0,0,.9), 0 0 0 1px #000; border-top: 4px solid #2a2418; border-bottom: 4px solid #2a2418; }
-  .frieze::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85), transparent 18%, transparent 82%, rgba(0,0,0,.85)); }
-  body::after { content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0,0,0,.72) 100%),
-      linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .3' numOctaves='4' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.5'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>"); opacity: .55; }
-  .mast h1 { margin: 0; font: 900 clamp(2.5rem, 9vw, 5.6rem)/.95 var(--gothic); color: var(--bone); letter-spacing: .01em;
-    text-shadow: 0 2px 0 #000, 0 4px 0 #000, 0 0 38px rgba(138,20,20,.75), 0 0 6px rgba(0,0,0,.9); }
-  .rule { display: flex; align-items: center; gap: 1rem; margin: 1.1rem auto 0; max-width: 520px; }
-  .rule::before, .rule::after { content: ""; flex: 1; height: 5px; border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
-  .rule i { width: 28px; height: 28px; background: var(--skull) center / contain no-repeat; }
-  .threatline { margin: .9rem 0 0; font: 600 1.35rem/1.2 var(--gothic); color: var(--bone); letter-spacing: .02em; }
-  .threatline b { color: #b3392c; font-weight: 700; margin-right: .5rem; }
-  .event { margin-top: .5rem; color: var(--muted); }
-  .event b { font: 700 1.7rem var(--gothic); color: var(--gold); margin-right: .45rem; }
-  #subtitle { color: var(--muted); margin: .4rem 0 0; }
-
-  h2.sec { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 4rem 0 1.6rem;
-    font: 700 clamp(1.7rem, 5vw, 2.3rem)/1 var(--gothic); color: var(--gold); text-shadow: 0 2px 0 #000; }
-  h2.sec::before, h2.sec::after { content: ""; flex: 1; max-width: 220px; height: 5px; border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
-
-  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.2rem 0 2rem; }
-  .tab, .chip { font: 700 1.1rem var(--gothic); color: var(--muted); background: #100e0b; border: 1px solid var(--gold-dim); padding: .25rem 1.1rem; cursor: pointer;
-    box-shadow: inset 0 0 0 3px #100e0b, inset 0 0 0 4px var(--gold-dim); }
-  .tab:hover, .chip:hover { color: var(--gold-hi); }
-  .tab[aria-pressed="true"], .chip[aria-pressed="true"] { color: #1a1204; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 4px #5a4413; }
-  .chip i { display: inline-block; width: .6rem; height: .6rem; margin-right: .45rem; transform: rotate(45deg); background: var(--c, var(--muted)); }
-
-  /* ---- three lancet windows ---- */
-  .front { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 3vw, 2.2rem); align-items: end; }
-  .lancet { margin: 0; text-align: center; }
-  .win { display: block; position: relative; width: 100%; aspect-ratio: 1 / 2; padding: 0; border: 0; cursor: pointer; font: inherit; color: inherit;
-    clip-path: var(--arch); background: linear-gradient(90deg, #3a342a, #5b5242 45%, #2f2a21);
-    filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)); transition: filter .3s; }
-  .glass { position: absolute; inset: 3.2% 6% 0 6%; clip-path: var(--arch); background: #0b0a09; overflow: hidden; display: block; }
-  .lit { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fill, 8%); display: block;
-    background: linear-gradient(0deg, color-mix(in srgb, var(--c) 52%, #000), color-mix(in srgb, var(--c) 28%, #000));
-    box-shadow: 0 -16px 34px -8px color-mix(in srgb, var(--c) 60%, transparent); transition: height 1.4s cubic-bezier(.2,.8,.2,1); }
-  .lead { position: absolute; inset: 0; pointer-events: none; display: block;
-    background:
-      repeating-linear-gradient(60deg, transparent 0 22px, rgba(8,6,3,.85) 22px 24px),
-      repeating-linear-gradient(-60deg, transparent 0 22px, rgba(8,6,3,.85) 22px 24px),
-      linear-gradient(180deg, rgba(0,0,0,.55), transparent 40%),
-      radial-gradient(ellipse at 50% 100%, transparent 30%, rgba(0,0,0,.55)),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 2px, transparent 2px 9px); }
-  .pts { position: absolute; left: 0; right: 0; bottom: 6%; z-index: 2; font: 900 clamp(2.4rem, 8vw, 4.6rem)/1 var(--gothic); color: #fff4d2; text-shadow: 0 2px 0 rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.7); }
-  .win:hover { filter: drop-shadow(0 12px 14px rgba(0,0,0,.7)) brightness(1.15); }
-  .win[aria-pressed="true"] { filter: drop-shadow(0 0 16px var(--c)) drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
-  .lancet.dim .win { filter: grayscale(.8) brightness(.55) drop-shadow(0 12px 14px rgba(0,0,0,.7)); }
-  .sill { margin-top: -2px; padding: .7rem .5rem .8rem; background: linear-gradient(180deg, #4a4234, #2a251c); border: 2px solid #050403; border-top: 4px solid #5b5242;
-    box-shadow: 0 8px 14px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.07); }
-  .sill h2 { margin: 0; font: 900 clamp(1.15rem, 3.6vw, 1.8rem)/1.05 var(--gothic); color: var(--gold-hi); text-shadow: 0 1px 0 #000; }
-  .sill .sp { color: #cfc4a6; font-size: .92rem; margin-top: .1rem; }
-  .pips { display: flex; justify-content: center; gap: .4rem; margin-top: .5rem; }
-  .pip { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid #1b160e; background: #17130d;
-    font: 700 .85rem var(--gothic); color: #8a7f66; }
-  .pip.won { background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #6a5018); color: #2a1c04; border-color: #3a2a08; box-shadow: 0 0 10px rgba(240,215,136,.45); }
-  .front-note { text-align: center; color: var(--muted); font: italic 1.05rem var(--body); margin: 1.4rem 0 0; min-height: 1.4em; }
-
-  /* ---- commendations: hanging pennants ---- */
-  .honors { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8rem 1.4rem; padding-top: .8rem; }
-  .pennant { position: relative; width: 178px; padding-top: 10px; }
-  .pennant::before { content: ""; position: absolute; top: 0; left: -8px; right: -8px; height: 10px; border-radius: 5px; z-index: 3;
-    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, #5f4a15); box-shadow: 0 3px 5px rgba(0,0,0,.6); }
-  .cloth { position: relative; padding: 1.1rem .9rem 3.6rem; min-height: 230px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 88%, 90% 96%, 80% 90%, 68% 100%, 56% 91%, 46% 98%, 34% 90%, 22% 100%, 10% 92%, 0 97%);
-    background:
-      linear-gradient(180deg, rgba(0,0,0,.4), transparent 20%),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px),
-      linear-gradient(180deg, #4d0e0e, #260606);
-    box-shadow: inset 0 0 0 4px #260606, inset 0 0 0 6px var(--gold-dim), inset 0 0 28px rgba(0,0,0,.5); }
-  .pennant.manual .cloth { background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 20%), linear-gradient(180deg, #1c1c24, #0d0d12); box-shadow: inset 0 0 0 4px #0d0d12, inset 0 0 0 6px var(--gold), inset 0 0 28px rgba(0,0,0,.5); }
-  .pennant .sk { display: block; width: 26px; height: 26px; margin: .3rem auto .2rem; background: var(--skull) center / contain no-repeat; }
-  .pennant h3 { margin: 0; font: 700 1.2rem/1.05 var(--gothic); color: var(--gold-hi); }
-  .pennant .who { margin-top: .4rem; font: 700 1.05rem/1.2 var(--body); }
-  .pennant p { margin: .3rem 0 0; font: italic .88rem/1.25 var(--body); color: #cbbd9c; }
-
-  /* ---- muster roll: a stone tablet, not cards ---- */
-  .controls { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; align-items: center; margin-bottom: 1.4rem; }
-  .controls .grow { flex: 1 1 200px; max-width: 320px; }
-  input[type=search], select { width: 100%; background: #0e0c09; color: var(--bone); border: 1px solid var(--gold-dim); padding: .5rem .7rem; font: inherit; }
-  select { width: auto; }
-  .tablet { border: 3px solid #0b0a08; background:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .85  0 0 0 0 .7  0 0 0 .1 0'/></filter><rect width='300' height='300' filter='url(%23s)'/></svg>"),
-      linear-gradient(180deg, #2c271e, #1d1913);
-    box-shadow: inset 0 0 0 4px #17130d, inset 0 0 0 5px var(--gold-dim), 0 10px 24px rgba(0,0,0,.65); padding: 1rem 1.4rem; }
-  .row { display: grid; grid-template-columns: 3.2rem 4px auto 1fr auto auto; gap: .9rem; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
-    background: none; border: 0; border-bottom: 1px solid rgba(201,162,74,.22); padding: .85rem .2rem; }
-  .row:last-child { border-bottom: 0; }
-  .row:hover { background: linear-gradient(90deg, rgba(201,162,74,.12), transparent); }
-  .rank { font: 700 1.6rem var(--gothic); color: var(--gold-dim); text-align: right; }
-  .sigil { align-self: stretch; background: var(--c, var(--muted)); box-shadow: 0 0 10px -1px var(--c, transparent); }
-  .thumb { width: 74px; height: 54px; object-fit: cover; border: 2px solid #0b0a08; outline: 1px solid var(--gold-dim); }
-  .nm b { display: block; font: 700 1.5rem/1.1 var(--gothic); color: var(--bone); text-shadow: 0 1px 0 #000; }
-  .nm small { color: var(--muted); font-size: .96rem; }
-  .pills { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-  .pill { font: 700 .95rem/1 var(--gothic); color: var(--gold); border: 1px solid var(--gold-dim); padding: .15rem .5rem; }
-  .row .rec { color: var(--muted); font-size: .92rem; white-space: nowrap; }
-  .row .big { font: 900 2.2rem/1 var(--gothic); color: var(--c, var(--gold-hi)); min-width: 2.4ch; text-align: right; text-shadow: 0 2px 0 #000; }
-  .no-army { color: var(--muted); font-style: italic; }
-  .empty { padding: 1.6rem; text-align: center; color: var(--muted); font: italic 1.05rem var(--body); }
-
-  /* ---- ledger of engagements ---- */
-  .mx-wrap { overflow-x: auto; }
-  table.mx { border-collapse: separate; border-spacing: 3px; margin: .4rem auto; }
-  table.mx th { font: 700 1rem var(--gothic); padding: 0 .4rem; white-space: nowrap; text-align: right; }
-  table.mx thead th { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 5.8rem; vertical-align: bottom; }
-  table.mx td { width: 2.7rem; min-width: 2.7rem; height: 2.2rem; text-align: center; background: rgba(0,0,0,.4); border: 1px solid rgba(201,162,74,.15); font: 700 .92rem var(--body); }
-  table.mx td.self { background: repeating-linear-gradient(45deg, #17130d 0 3px, transparent 3px 7px); }
-  table.mx td.W { background: rgba(80,160,100,.22); color: #8fdca0; } table.mx td.L { background: rgba(190,60,50,.25); color: #f0958b; }
-  table.mx td.D { background: rgba(163,157,138,.18); } table.mx td.M { background: rgba(201,162,74,.2); }
-  .mx-note { text-align: center; color: var(--muted); font-style: italic; margin: 1rem 0 0; }
-
-  /* ---- chronicle ---- */
-  .feed { display: grid; }
-  .entry { display: grid; grid-template-columns: 5.2rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(201,162,74,.2); }
-  .entry:first-child { border-top: 1px solid rgba(201,162,74,.2); }
-  .entry .no { font: 900 1.9rem/1 var(--gothic); color: var(--gold); text-align: right; padding-top: .15rem; text-shadow: 0 2px 0 #000; }
-  .entry .line { font: 700 1.7rem/1.1 var(--gothic); color: var(--bone); }
-  .entry .line .vs { font: italic 400 1.05rem var(--body); color: var(--muted); margin: 0 .5rem; }
-  .entry .line .w { color: var(--c, var(--gold-hi)); }
-  .entry .meta { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
-  .entry .note { margin: .6rem 0 0; padding-left: 1rem; border-left: 3px solid var(--blood); font: italic 1.08rem/1.4 var(--body); color: #cfc5a8; max-width: 62ch; }
-
-  .rules { padding: 1.2rem 1.6rem 1.4rem; }
-  table.rt { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
-  table.rt th, table.rt td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid rgba(201,162,74,.22); }
-  table.rt thead th { font: 700 1.05rem var(--gothic); color: var(--gold); }
-  table.rt tbody th { font: 700 1.2rem var(--gothic); color: var(--bone); white-space: nowrap; }
-  .rules p { margin: .7rem 0 0; max-width: 70ch; color: #cfc5a8; }
-  .rules p b { color: var(--gold-hi); font-family: var(--gothic); font-size: 1.1rem; }
-  .how { margin-top: 4.5rem; text-align: center; }
-  .how h2 { margin: 0 0 .6rem; font: 700 2rem var(--gothic); color: var(--gold); }
-  .how p { margin: .4rem auto; max-width: 60ch; color: #cfc5a8; }
-  .how code { color: var(--gold-hi); border: 1px solid var(--gold-dim); padding: .05rem .45rem; background: #0e0c09; }
-
-  /* ---- dialog ---- */
-  dialog { border: 3px solid #0b0a08; color: var(--bone); padding: 0; width: min(660px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem);
-    background: linear-gradient(180deg, #2c271e, #17130d); box-shadow: inset 0 0 0 4px #17130d, inset 0 0 0 5px var(--gold-dim), 0 24px 60px rgba(0,0,0,.85); }
-  dialog::backdrop { background: rgba(4,3,2,.86); }
-  .dlg-head { padding: 1.7rem 2rem 1rem; position: relative; border-top: 8px solid var(--c, var(--muted)); }
-  .dlg-head h2 { margin: 0; font: 900 clamp(1.7rem, 6vw, 2.5rem)/1 var(--gothic); color: var(--gold-hi); max-width: 80%; }
-  .dlg-head p { margin: .3rem 0 0; color: var(--muted); }
-  .dlg-x { position: absolute; top: 1.2rem; right: 1.2rem; background: #0e0c09; color: var(--bone); border: 1px solid var(--gold-dim); padding: .25rem .9rem; cursor: pointer; font: 700 1.05rem var(--gothic); }
-  .dlg-body { padding: 0 2rem 1.8rem; overflow: auto; max-height: calc(100vh - 14rem); }
-  .dlg-body h3 { margin: 1.2rem 0 0; font: 700 1.4rem var(--gothic); color: var(--gold); }
-  .dlg-photo { width: 100%; max-height: 340px; object-fit: cover; display: block; border: 2px solid #0b0a08; outline: 1px solid var(--gold-dim); margin: .2rem 0 1rem; }
-  .stats { display: flex; gap: 2rem; margin: .4rem 0 1rem; }
-  .stats div b { display: block; font: 900 2.1rem/1 var(--gothic); color: var(--gold-hi); }
-  .stats div span { color: var(--muted); font-size: .88rem; }
-  .btn { display: inline-block; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1204; font: 700 1.15rem var(--gothic); text-decoration: none; padding: .35rem 1.3rem; border: 1px solid #5a4413; }
-  .chars { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; }
-  .chars span { border: 1px solid var(--gold-dim); padding: .1rem .6rem; background: rgba(0,0,0,.3); }
-  .hist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .4rem; }
-  .hist li { display: flex; justify-content: space-between; gap: 1rem; background: rgba(0,0,0,.3); border: 1px solid rgba(201,162,74,.2); padding: .5rem .8rem; }
-  .hist .res { font: 900 1.3rem var(--gothic); }
-  .res.W { color: #8fdca0; } .res.L { color: #f0955f; } .res.D { color: var(--muted); }
-  .err { color: #f0958b; }
-
-  @media (max-width: 760px) {
-    .row { grid-template-columns: 2.2rem 4px 1fr auto; row-gap: .2rem; }
-    .row .thumb, .row .rec { display: none; }
-    .tablet { padding: .5rem .8rem; }
-    .entry { grid-template-columns: 3.4rem 1fr; gap: .6rem; }
-    .entry .line { font-size: 1.35rem; }
-    .pip { width: 1.5rem; height: 1.5rem; font-size: .7rem; }
-    .sill .sp { font-size: .78rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { .lit { transition: none; } html { scroll-behavior: auto; } }
-</style>
+<style>@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Barlow;font-style:italic;font-weight:400;font-display:swap;src:url("fonts/barlow-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url("fonts/barlow-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url("fonts/barlow-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:Grenze;font-style:normal;font-weight:700;font-display:swap;src:url("fonts/grenze-gotisch-latin-700-normal.woff2") format("woff2")}
+:root{color-scheme:dark;--bg:#0b1011;--panel:#151e1f;--panel2:#1b2525;--line:#34413c;--lineSoft:rgba(171,183,159,.15);--text:#e8e4d7;--muted:#a0a99c;--dim:#748078;--bone:#e8e4d7;--gold:#c4a66a;--goldBright:#e0c78d;--red:#ad4e40;--defenders:#5b92ee;--invaders:#cc45b0;--raiders:#e07a30;--display:"Grenze",Georgia,serif;--body:"Barlow",Arial,sans-serif;--shadow:0 18px 48px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,rgba(109,135,111,.16),transparent 42%),radial-gradient(ellipse at 100% 40%,rgba(117,70,49,.08),transparent 30%),linear-gradient(180deg,#0b1011 0%,#0e1415 56%,#0b1011 100%);color:var(--text);font:400 16px/1.5 var(--body);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;background-image:linear-gradient(rgba(176,190,169,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(176,190,169,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 88%)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--goldBright);outline-offset:3px}::selection{background:rgba(196,166,106,.35);color:#fff}
+.topbar{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(18px,4vw,64px);background:rgba(9,14,15,.91);backdrop-filter:blur(16px);border-bottom:1px solid rgba(191,174,130,.18)}
+.brand{display:flex;align-items:center;gap:13px;min-width:250px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid #816a43;background:linear-gradient(145deg,#27302b,#111817);box-shadow:inset 0 0 0 3px rgba(0,0,0,.3);color:var(--goldBright)}.brand-mark svg{width:27px;height:27px}.brand-copy{display:flex;flex-direction:column;line-height:1.05}.brand-copy strong{font-size:13px;letter-spacing:.19em;font-weight:700;color:var(--bone)}.brand-copy span{margin-top:5px;font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.7vw,36px)}.main-nav a{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#aeb7ac;transition:color .2s}.main-nav a:hover{color:var(--goldBright)}
+.top-state{display:flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid var(--line);background:#111918;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}.state-light{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px currentColor}.top-state.active .state-light{background:#81b783;color:#81b783}.top-state.complete .state-light{background:var(--goldBright);color:var(--goldBright)}
+.shell{position:relative;z-index:1;width:min(1440px,100%);margin:0 auto;padding:34px clamp(18px,4vw,64px) 70px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);min-height:380px;overflow:hidden;border:1px solid #3c4941;background:linear-gradient(105deg,rgba(24,34,32,.98) 0%,rgba(18,27,27,.97) 55%,rgba(15,23,24,.92) 100%);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 65%,rgba(0,0,0,.2)),repeating-linear-gradient(135deg,transparent 0 11px,rgba(216,201,164,.018) 11px 12px)}
+.hero-copy{position:relative;z-index:2;padding:clamp(32px,5vw,68px) clamp(26px,5vw,68px);display:flex;align-items:flex-start;flex-direction:column;justify-content:center}.eyebrow,.section-index,.micro-label{font-size:10px;line-height:1.3;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.eyebrow{display:flex;align-items:center;gap:10px;color:#c9c1a8}.live-dot{width:7px;height:7px;border-radius:50%;background:#88a982;box-shadow:0 0 12px rgba(136,169,130,.8)}
+.hero h1{margin:20px 0 4px;max-width:740px;font:700 clamp(48px,7.3vw,100px)/.84 var(--display);letter-spacing:-.025em;text-transform:uppercase;color:#ece7d8;text-shadow:0 4px 22px rgba(0,0,0,.45)}#subtitle{margin:18px 0 0;max-width:54ch;color:#aeb8aa;font-size:16px}.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(196,166,106,.25);width:min(520px,100%)}.hero-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}.event{color:#c9c1a8;font-size:12px;letter-spacing:.07em}.event b{font-size:15px;color:var(--goldBright);margin-right:7px}
+.hero-map{position:relative;min-height:340px;overflow:hidden;border-left:1px solid rgba(196,166,106,.16);background:radial-gradient(ellipse at 52% 48%,rgba(93,116,94,.2),transparent 55%),linear-gradient(135deg,rgba(13,21,21,.1),rgba(6,11,12,.45))}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(188,197,174,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(188,197,174,.11) 1px,transparent 1px);background-size:34px 34px;opacity:.32;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 83%)}
+.map-art{position:absolute;inset:8% 4%;width:92%;height:84%;opacity:.93}.map-art .route{fill:none;stroke:#bca875;stroke-width:1.3;stroke-dasharray:5 7;opacity:.7}.map-art .route-red{fill:none;stroke:#b15a4b;stroke-width:1.6;stroke-dasharray:3 6;opacity:.82}.map-art .sector{fill:rgba(100,123,101,.07);stroke:rgba(189,179,140,.26);stroke-width:1.15}.map-art .sector-hot{fill:rgba(150,67,53,.11);stroke:rgba(183,93,70,.52)}.map-art .node{fill:#d7c18a;stroke:#1b2420;stroke-width:3}.map-art .node-red{fill:#c36a56;stroke:#211916;stroke-width:3}.map-art .orbit{fill:none;stroke:rgba(206,195,158,.22);stroke-width:1;stroke-dasharray:2 7}.map-art text{font:700 9px var(--body);letter-spacing:2px;fill:#a8b09e}.map-art .coord{font:10px var(--body);fill:#777f73;letter-spacing:1px}
+.map-readout{position:absolute;right:22px;bottom:20px;left:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}.map-caption{display:flex;flex-direction:column;gap:4px}.map-caption span{font-size:9px;letter-spacing:.18em;color:#aeb8a4;text-transform:uppercase}.map-caption strong{font:700 23px/1 var(--display);letter-spacing:.04em;color:#e0d6bc;text-transform:uppercase}.map-caption small{color:#899487;font-size:11px}.map-coords{text-align:right;color:#818a7d;font-size:9px;letter-spacing:.14em;line-height:1.8}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:16px 0 45px;border:1px solid var(--line);background:var(--line);box-shadow:var(--shadow)}.metric{min-height:99px;padding:18px 22px;background:linear-gradient(145deg,#172121,#111819)}.metric label{display:block;color:var(--dim);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.metric strong{display:block;margin-top:7px;font:700 30px/.95 var(--display);color:var(--bone)}.metric small{display:block;margin-top:5px;color:#829084;font-size:11px}
+.section{margin-top:48px}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 0 20px}.section-title-wrap{display:flex;align-items:flex-start;gap:15px}.section-index{padding-top:6px;color:#9a8256}.section-head h2{margin:0;font:700 clamp(25px,3vw,36px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;color:#e6e0ce}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.section-tag{padding:6px 9px;border:1px solid var(--line);color:#a4ad9e;background:rgba(17,25,24,.75);font-size:9px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.phase-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 15px;margin-bottom:14px;border:1px solid var(--line);background:rgba(17,25,24,.86)}.toolbar-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.tabs{display:flex;flex-wrap:wrap;gap:6px}.tab,.chip{border:1px solid #35433b;background:#111918;padding:7px 12px;color:#aab3a6;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}.tab:hover,.chip:hover{border-color:#8f7950;color:var(--goldBright)}.tab[aria-pressed=true],.chip[aria-pressed=true]{background:#5a4b31;border-color:#9d8250;color:#f0dfb6;box-shadow:inset 0 0 15px rgba(222,191,128,.1)}
+.front{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.lancet{min-width:0;margin:0}.win{position:relative;display:flex;flex-direction:column;gap:12px;width:100%;min-height:210px;text-align:left;padding:20px 21px 17px;border:1px solid #34413a;background:linear-gradient(145deg,#192321,#111918);cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}.win:before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--c)}.win:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,color-mix(in srgb,var(--c) 10%,transparent),transparent 45%)}.win:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 70%,#45544a)}.win[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 0 22px color-mix(in srgb,var(--c) 10%,transparent)}.lancet.dim .win{opacity:.48}
+.front-card-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between}.al-code{display:flex;align-items:center;gap:8px;color:#a4afa0;font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.al-code i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}.pts{font:700 37px/.9 var(--display);color:var(--bone);letter-spacing:.01em}.alliance-name{position:relative;z-index:1;font:700 27px/1 var(--display);text-transform:uppercase;color:#e8e2d1}.alliance-meta{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:9px;color:#929e91;font-size:11px}.alliance-meta strong{color:#d8c99f;font-weight:600}.progress-track{position:relative;z-index:1;height:5px;margin-top:2px;background:#0a100f;border:1px solid rgba(255,255,255,.04);overflow:hidden}.lit{display:block;width:0;height:100%;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent);transition:width .8s ease}.phase-pips{position:relative;z-index:1;display:flex;gap:7px;margin-top:auto}.pip{display:grid;place-items:center;width:24px;height:24px;border:1px solid #39443a;background:#111817;color:#7f8b7e;font-size:9px;font-weight:700}.pip.won{border-color:#8e7748;background:#5a4a2d;color:#f0dbab}.front-note{margin:13px 2px 0;color:#929d90;font-size:12px;font-style:italic}
+.phase-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phase-card{position:relative;min-width:0;padding:19px 18px 16px;border:1px solid var(--line);background:linear-gradient(145deg,#172120,#111818);overflow:hidden}.phase-card.current{border-color:#8e774d;box-shadow:inset 0 0 0 1px rgba(196,166,106,.14)}.phase-card.complete{background:linear-gradient(145deg,#1b2821,#121b18)}.phase-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.phase-number{font:700 25px/.9 var(--display);color:#7a846f}.phase-status{padding:4px 7px;border:1px solid #3c4b41;color:#a7b19f;font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.phase-card.current .phase-status{border-color:#8e774d;color:#dec58b}.phase-card.complete .phase-status{border-color:#557258;color:#9bb69b}.phase-card h3{margin:16px 0 5px;font:700 25px/1 var(--display);text-transform:uppercase;color:#e5dfcd}.phase-card .sizes{min-height:34px;margin:0;color:#9da697;font-size:11px;line-height:1.5}.phase-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--lineSoft)}.phase-stats strong{display:block;font:700 23px/1 var(--display);color:#e3d9c1}.phase-stats span{display:block;margin-top:4px;color:#899487;font-size:10px}.phase-progress{height:4px;margin-top:14px;background:#0a100f;overflow:hidden}.phase-progress span{display:block;height:100%;background:#8f7a50}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.controls .grow{flex:1 1 230px;max-width:380px;margin-left:auto}input[type=search],select{width:100%;padding:9px 12px;border:1px solid #3a4941;background:#101817;color:var(--bone);font-size:13px}select{width:auto;min-width:140px}input::placeholder{color:#768176}
+.order-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:15px;align-items:start}.order-panel,.side-panel,.tablet{border:1px solid var(--line);background:linear-gradient(155deg,rgba(25,35,33,.96),rgba(15,22,22,.98));box-shadow:var(--shadow)}.order-panel{padding:7px 18px}.row{display:grid;grid-template-columns:30px 4px 70px minmax(0,1fr) 145px 62px;gap:12px;align-items:center;width:100%;padding:14px 5px;text-align:left;border:0;border-bottom:1px solid var(--lineSoft);background:transparent;cursor:pointer;transition:background .18s}.row:last-child{border-bottom:0}.row:hover{background:rgba(196,166,106,.055)}.rank{color:#687367;font:700 19px var(--display);text-align:right}.sigil{height:40px;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 25%,transparent)}.thumb{width:67px;height:49px;object-fit:cover;border:1px solid #66705f;background:#0a100f}.nm{min-width:0}.nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e7e0d0;font:700 19px/1.1 var(--display)}.nm small{display:block;margin-top:4px;color:#99a395;font-size:11px}.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.pill{padding:3px 6px;border:1px solid #766343;color:#ceb783;font-size:9px;letter-spacing:.06em;text-transform:uppercase}.row .rec{color:#91a090;font-size:11px;text-align:right;white-space:nowrap}.row .big{color:var(--goldBright);font:700 25px/1 var(--display);text-align:right}
+.side-panel{padding:19px}.side-panel h3{margin:0 0 13px;color:#e4dcc9;font:700 21px/1 var(--display);text-transform:uppercase}.side-panel p{margin:0;color:#9aa495;font-size:12px}.side-stat{padding:11px 0;border-top:1px solid var(--lineSoft)}.side-stat:first-of-type{border-top:0}.side-stat strong{display:block;color:#e0d4b4;font:700 23px/1 var(--display)}.side-stat span{display:block;margin-top:4px;color:#879285;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.tablet{padding:18px;overflow-x:auto}.mx-wrap{overflow-x:auto}.mx-note{text-align:center;color:#899587;font-size:11px;margin:14px 0 0}table.mx{border-collapse:separate;border-spacing:3px;margin:0 auto;width:max-content}table.mx th{padding:0 7px;color:#b9bcae;font-size:10px;white-space:nowrap;text-align:right}table.mx thead th{height:88px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;vertical-align:bottom}table.mx td{width:43px;min-width:43px;height:36px;text-align:center;border:1px solid rgba(201,162,106,.12);background:#111817;color:#a5ad9f;font-size:10px;font-weight:700}table.mx td.self{background:repeating-linear-gradient(45deg,#18201d 0 3px,transparent 3px 7px)}table.mx td.W{background:rgba(80,160,100,.2);color:#a5d1a9}table.mx td.L{background:rgba(190,60,50,.22);color:#e59a8e}table.mx td.D{background:rgba(163,157,138,.15)}table.mx td.M{background:rgba(201,162,74,.18);color:#e1c98d}
+.feed{display:grid;gap:0;border-top:1px solid var(--line)}.entry{display:grid;grid-template-columns:66px minmax(0,1fr);gap:17px;padding:18px 8px;border-bottom:1px solid var(--lineSoft)}.entry:hover{background:rgba(196,166,106,.025)}.entry .no{padding-top:2px;color:#8c7953;text-align:center;font:700 25px/1 var(--display)}.entry .line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#e6e0d1;font:700 21px/1.15 var(--display)}.entry .line .vs{color:#8f9a8d;font:italic 400 12px var(--body);margin:0 3px}.entry .line .w{color:var(--c,var(--goldBright))}.entry .meta{margin-top:6px;color:#929d90;font-size:11px;letter-spacing:.02em}.entry .note{max-width:70ch;margin:9px 0 0;padding-left:12px;border-left:2px solid #885044;color:#c9c0ad;font:italic 13px/1.45 var(--body)}
+.empty{padding:25px 18px;text-align:center;color:#929d90;font-size:13px;font-style:italic}.honors{display:flex;flex-wrap:wrap;gap:10px}.pennant{min-width:180px;flex:1 1 180px;padding:14px 16px;border:1px solid #51462f;background:linear-gradient(135deg,#28251b,#171b18)}.pennant.manual{border-color:#3e4841;background:linear-gradient(135deg,#202927,#151b1b)}.cloth{display:block}.sk{display:none}.pennant h3{margin:0;color:#e0c88c;font:700 19px var(--display)}.pennant .who{margin-top:5px;color:#e7e0d0;font-size:12px;font-weight:700}.pennant p{margin:4px 0 0;color:#9ba495;font-size:11px}
+.rules{padding:19px}.rt{width:100%;border-collapse:collapse;margin-bottom:16px}.rt th,.rt td{padding:10px 9px;border-bottom:1px solid var(--lineSoft);text-align:left;font-size:12px}.rt thead th{color:#c4a66a;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.rt tbody th{color:#e1d9c6;font:700 17px var(--display)}.rules p{margin:9px 0 0;color:#a7b09f;font-size:12px}.rules p b{color:#e1c88b;font:700 16px var(--display)}
+.join{margin-top:45px;padding:24px clamp(20px,4vw,38px);display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #4a4532;background:linear-gradient(110deg,#1d2824,#151e1e)}.join h2{margin:0;color:#e4dcc9;font:700 27px/1 var(--display);text-transform:uppercase}.join p{margin:6px 0 0;color:#a0aa9d;font-size:12px}.join code{padding:2px 6px;border:1px solid #56492e;background:#111815;color:#dfc68a;font-size:11px}.join-mark{color:#b5975b;font:700 34px var(--display);letter-spacing:.14em;white-space:nowrap}.footer{display:flex;justify-content:space-between;gap:18px;margin-top:24px;color:#69756b;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+dialog{width:min(680px,calc(100vw - 28px));max-height:calc(100vh - 36px);padding:0;border:1px solid #6c6041;background:linear-gradient(155deg,#202b28,#111817);color:var(--bone);box-shadow:0 24px 80px rgba(0,0,0,.8)}dialog::backdrop{background:rgba(3,6,6,.82);backdrop-filter:blur(4px)}.dlg-head{position:relative;padding:23px 25px 15px;border-top:5px solid var(--c,var(--gold))}.dlg-head h2{max-width:80%;margin:0;color:#e5d7b2;font:700 33px/1 var(--display)}.dlg-head p{margin:6px 0 0;color:#9ca697;font-size:12px}.dlg-x{position:absolute;top:17px;right:18px;padding:6px 11px;border:1px solid var(--line);background:#111918;color:#d9d0bb;cursor:pointer;font-size:11px;text-transform:uppercase}.dlg-body{max-height:calc(100vh - 140px);padding:0 25px 24px;overflow:auto}.dlg-body h3{margin:18px 0 8px;color:#d4bd85;font:700 21px var(--display)}.dlg-photo{display:block;width:100%;max-height:330px;margin:8px 0 14px;object-fit:cover;border:1px solid var(--line)}.stats{display:flex;gap:12px;margin:12px 0}.stats>div{flex:1;padding:14px;border:1px solid var(--line);background:#121a19}.stats b{display:block;color:#e4d4ae;font:700 28px var(--display)}.stats span{display:block;color:#96a092;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.btn{display:inline-block;padding:8px 12px;border:1px solid #776342;background:#4b422d;color:#e9d7ad;font-size:11px}.chars{display:flex;flex-wrap:wrap;gap:6px}.chars span{padding:5px 9px;border:1px solid var(--line);color:#bdc2b5;font-size:11px}.hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--lineSoft);color:#d5d1c3;font-size:12px}.res{color:#d9c18b;font-weight:700}.res.W{color:#9dcc9d}.res.L{color:#d98f82}.err{padding:22px;border:1px solid #874d44;background:#241716;color:#e2aaa0;text-align:center}
+@media(max-width:980px){.main-nav{gap:13px}.main-nav a{font-size:10px}.brand{min-width:190px}.hero{grid-template-columns:1fr 40%}.hero-map{min-height:320px}.order-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.side-panel h3{grid-column:1/-1}.side-panel p{grid-column:1/-1}.side-stat{padding:8px 0}}
+@media(max-width:720px){.topbar{height:auto;min-height:66px;padding:12px 17px;gap:12px}.brand{min-width:0}.brand-mark{width:35px;height:35px}.main-nav{display:none}.top-state{font-size:9px;padding:7px 9px}.shell{padding:18px 15px 42px}.hero{grid-template-columns:1fr}.hero-copy{padding:34px 25px 28px}.hero h1{font-size:clamp(54px,13vw,80px)}.hero-map{min-height:240px;border-left:0;border-top:1px solid rgba(196,166,106,.16)}.map-art{inset:3% 9%;width:82%;height:88%}.map-readout{bottom:14px;left:15px;right:15px}.metrics{grid-template-columns:repeat(2,1fr);margin-bottom:32px}.metric{min-height:83px;padding:13px 15px}.metric strong{font-size:26px}.section{margin-top:37px}.section-head{align-items:flex-start}.section-tag{display:none}.phase-toolbar{align-items:flex-start;flex-direction:column}.front{grid-template-columns:1fr}.win{min-height:185px}.phase-board{grid-template-columns:1fr}.phase-card{padding:16px}.phase-card h3{margin-top:11px}.controls .grow{max-width:none;margin-left:0}.controls{width:100%}.controls select{flex:0 0 auto}.order-panel{padding:4px 11px}.row{grid-template-columns:20px 3px minmax(0,1fr) 42px;gap:8px;padding:12px 1px}.row .thumb{display:none}.row .rec{display:none}.row .big{font-size:22px}.nm b{font-size:17px}.nm small{font-size:10px}.side-panel{grid-template-columns:1fr 1fr;padding:14px}.side-panel h3,.side-panel p{grid-column:1/-1}.entry{grid-template-columns:40px minmax(0,1fr);gap:9px;padding:14px 2px}.entry .no{font-size:20px}.entry .line{font-size:18px}.join{align-items:flex-start;flex-direction:column}.join-mark{font-size:25px}.footer{flex-direction:column}.dlg-body{padding:0 17px 18px}.dlg-head{padding:20px 18px 13px}.dlg-head h2{font-size:28px}.dlg-x{top:12px;right:12px}}
+@media(max-width:390px){.top-state{letter-spacing:.06em}.brand-copy strong{font-size:11px}.brand-copy span{font-size:8px}.metric{padding:12px}.section-head h2{font-size:25px}.row{grid-template-columns:18px 3px minmax(0,1fr) 38px}.nm b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style>
 </head>
 <body>
-<div class="wrap">
-  <header class="mast">
-    <div class="frieze" aria-hidden="true"></div>
-    <h1 id="title">Tyrannic War Crusade</h1>
-    <div class="rule" aria-hidden="true"><i></i></div>
-    <div class="event" id="event"></div>
-    <p id="subtitle"></p>
-  </header>
-
-  <main id="app"><p class="empty">Loading the war room&hellip;</p></main>
-
-  <section class="how">
-    <h2>Join the fight</h2>
-    <p>After every game, both players type <code>/report</code> in #after-action-report. When the two reports agree, the result lands here on its own.</p>
-    <p>Type <code>/army</code> in Discord to add your army name, your New Recruit list link, your named characters and a photo of your army.</p>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Tyrannic War Crusade command overview">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 27 8.5v8.2c0 6.2-4.5 10.3-11 12.5C9.5 27 5 22.9 5 16.7V8.5L16 2.8Z" stroke="currentColor" stroke-width="1.4"/><path d="m16 7 2.4 6.1 6.1 2.4-6.1 2.4-2.4 6.1-2.4-6.1-6.1-2.4 6.1-2.4L16 7Z" fill="currentColor"/><circle cx="16" cy="15.5" r="2.1" fill="#17201d"/></svg></span>
+    <span class="brand-copy"><strong>TYRANNIC WAR</strong><span>CRUSADE COMMAND</span></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="#campaign">Campaign</a><a href="#phase-control">Phases</a><a href="#order-of-battle">Warbands</a><a href="#battle-records">Battle record</a></nav>
+  <div class="top-state" id="command-status"><i class="state-light"></i><span>Establishing link</span></div>
+</header>
+<div class="shell" id="top">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> Strategic theatre / campaign command</div>
+      <h1 id="title">Tyrannic War<br>Crusade</h1>
+      <p id="subtitle">A live record of the war. Every confirmed engagement shifts the balance of the campaign.</p>
+      <div class="hero-foot"><span class="hero-kicker">Campaign dossier · Field intelligence</span><div class="event" id="event"></div></div>
+    </div>
+    <div class="hero-map" aria-label="Decorative strategic theatre schematic">
+      <div class="map-grid"></div>
+      <svg class="map-art" viewBox="0 0 540 340" role="img" aria-hidden="true">
+        <path class="orbit" d="M38 176C70 39 220 14 310 48s183 93 174 174S340 324 205 292 13 236 38 176Z"/>
+        <path class="sector" d="m95 87 112-42 83 32 42 82-54 94-123-10-79-64 19-92Z"/><path class="sector sector-hot" d="m284 76 93-25 92 69-7 112-75 65-104-44-13-96 14-81Z"/><path class="sector" d="m92 205 63-56 123 10 13 96-94 48-91-34-14-64Z"/>
+        <path class="route" d="M91 105 181 82 250 159 333 111 440 130"/><path class="route" d="m112 232 88-16 80 39 100-61 88 38"/><path class="route-red" d="m181 82 69 77 83-48 47 83-100 61"/><path class="route-red" d="m333 111 107 19-6 112"/><circle class="orbit" cx="270" cy="170" r="116"/>
+        <circle class="node" cx="91" cy="105" r="5"/><circle class="node" cx="181" cy="82" r="5"/><circle class="node" cx="250" cy="159" r="6"/><circle class="node-red" cx="333" cy="111" r="6"/><circle class="node-red" cx="440" cy="130" r="5"/><circle class="node" cx="112" cy="232" r="5"/><circle class="node" cx="200" cy="216" r="5"/><circle class="node-red" cx="280" cy="255" r="5"/><circle class="node" cx="380" cy="194" r="5"/><circle class="node-red" cx="434" cy="242" r="5"/>
+        <text x="66" y="73">SECTOR 01</text><text x="358" y="72">CONTACT ZONE</text><text x="49" y="271">REAR LINE</text><text x="370" y="291">FORWARD EDGE</text><text class="coord" x="18" y="18">GRID 04 / 17</text><text class="coord" x="453" y="326">THEATRE MAP / NOT TO SCALE</text>
+      </svg>
+      <div class="map-readout"><div class="map-caption"><span>Current field assessment</span><strong id="map-lead">No confirmed contact</strong><small id="map-note">Awaiting the first battle report.</small></div><div class="map-coords" id="map-phase">PHASE 01<br>OF 03</div></div>
+    </div>
   </section>
-  <div class="frieze" aria-hidden="true" style="margin-top:3rem"></div>
+  <section class="metrics" aria-label="Campaign statistics">
+    <div class="metric"><label>Confirmed engagements</label><strong id="metric-battles">—</strong><small>Verified battle reports</small></div>
+    <div class="metric"><label>Registered warbands</label><strong id="metric-warbands">—</strong><small>Commanders on the roster</small></div>
+    <div class="metric"><label>Combatant alliances</label><strong id="metric-alliances">—</strong><small>Active campaign factions</small></div>
+    <div class="metric"><label>Campaign phase</label><strong id="metric-phase">—</strong><small id="metric-phase-name">Strategic operations</small></div>
+  </section>
+  <main id="app"><p class="empty">Loading campaign intelligence…</p></main>
+  <section class="join"><div><h2>Report from the front</h2><p>After every game, both players submit <code>/report</code> in <code>#after-action-report</code>. When reports agree, the engagement is added here.</p><p>Use <code>/army</code> in Discord to add a warband, faction details, named characters, list link and army photograph.</p></div><div class="join-mark">FOR THE CRUSADE</div></section>
+  <footer class="footer"><span>Tyrannic War Crusade · Strategic command archive</span><span>Campaign intelligence updates from confirmed reports</span></footer>
 </div>
-
 <dialog id="dlg" aria-label="Warband details"></dialog>
-
 <script>
 
 
@@ -374,15 +219,21 @@ function roseSVG() {
 function buildFront() {
   const el = document.getElementById('front');
   el.innerHTML = cfg.alliances.map((a) => {
-    const pips = cfg.phases.map((p, i) => `<span class="pip ${S.phaseResults[i].winner === a ? 'won' : ''}" title="${esc(p.name)}: ${cfg.strategicPointsByPhase[i]} strategic point${cfg.strategicPointsByPhase[i] === 1 ? '' : 's'}">${roman(i + 1)}</span>`).join('');
-    return `<figure class="lancet" data-a="${esc(a)}" style="--c:${colorOf(a)}">
-      <button class="win" aria-pressed="false" aria-label="Filter to ${esc(a)}">
-        <span class="glass"><span class="lit"></span><span class="lead"></span><span class="pts" data-pts>0</span></span>
-      </button>
-      <figcaption class="sill"><h2>${esc(a)}</h2><div class="sp">${S.strategic[a]} strategic point${S.strategic[a] === 1 ? '' : 's'}</div><div class="pips">${pips}</div></figcaption>
-    </figure>`; }).join('');
+    const members = S.players.filter((p) => p.rec.alliance === a).length;
+    const pips = cfg.phases.map((p, j) => \`<span class="pip \${S.phaseResults[j].winner === a ? 'won' : ''}" title="\${esc(p.name)}: \${cfg.strategicPointsByPhase[j]} strategic point\${cfg.strategicPointsByPhase[j] === 1 ? '' : 's'}">\${roman(j + 1)}</span>\`).join('');
+    return \`<article class="lancet" data-a="\${esc(a)}" style="--c:\${colorOf(a)}">
+      <button class="win" aria-pressed="false" aria-label="Filter campaign view to \${esc(a)}">
+        <span class="front-card-head"><span class="al-code"><i></i> Alliance command</span><span class="pts" data-pts>0</span></span>
+        <span class="alliance-name">\${esc(a)}</span>
+        <span class="alliance-meta"><span>Strategic points <strong>\${S.strategic[a]}</strong></span><span>\${members} warband\${members === 1 ? '' : 's'}</span></span>
+        <span class="progress-track"><span class="lit"></span></span><span class="phase-pips">\${pips}</span>
+      </button></article>\`;
+  }).join('');
   el.querySelectorAll('.win').forEach((b) => b.addEventListener('click', () => {
-    const a = b.closest('.lancet').dataset.a; state.alliance = state.alliance === a ? null : a; update(); }));
+    const a = b.closest('.lancet').dataset.a;
+    state.alliance = state.alliance === a ? null : a;
+    update();
+  }));
 }
 function updateFront() {
   const el = document.getElementById('front');
@@ -390,23 +241,24 @@ function updateFront() {
   const vals = cfg.alliances.map((a) => shownTotal(a)), max = Math.max(...vals, 1);
   el.querySelectorAll('.lancet').forEach((f) => {
     const a = f.dataset.a, v = shownTotal(a), lit = f.querySelector('.lit');
-    const target = (v ? 14 + 80 * v / max : 6) + '%';
-    if (state.first && !reduce) { lit.style.height = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { lit.style.height = target; })); }
-    else lit.style.height = target;
+    const target = (v ? Math.max(4, 100 * v / max) : 0) + '%';
+    if (state.first && !reduce) { lit.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { lit.style.width = target; })); }
+    else lit.style.width = target;
     countTo(f.querySelector('[data-pts]'), v, state.first && !reduce);
     f.querySelector('.win').setAttribute('aria-pressed', state.alliance === a);
     f.classList.toggle('dim', !!state.alliance && state.alliance !== a);
   });
   const notes = [];
   S.phaseResults.forEach((r, i) => {
-    if (r.winner) notes.push(`${cfg.phases[i].name} went to ${r.winner}.`);
-    else if (r.tie) notes.push(`${cfg.phases[i].name} is tied, so the finale decides.`);
+    if (r.winner) notes.push(\`\${cfg.phases[i].name} was secured by \${r.winner}.\`);
+    else if (r.tie) notes.push(\`\${cfg.phases[i].name} remains deadlocked; the finale will decide it.\`);
   });
-  if (cfg.finaleWinner) notes.push(`${cfg.finaleWinner} won the finale.`);
+  if (cfg.finaleWinner) notes.push(\`\${cfg.finaleWinner} secured the finale.\`);
   const none = vals.every((v) => v === 0);
   document.getElementById('frontNote').textContent =
-    notes.join(' ') || (none ? 'No points yet. Each window fills with light as its alliance scores.' : 'Click a window to focus on one alliance.');
+    notes.join(' ') || (none ? 'No campaign points have been recorded. Confirmed battle reports will shift the balance above.' : 'Select an alliance to filter the campaign record.');
 }
+
 function countTo(el, to, animate) {
   const from = animate ? 0 : Number(el.textContent) || 0;
   if (from === to || !animate && el.dataset.v === String(to)) { el.textContent = to; return; }
@@ -635,38 +487,70 @@ function renderRules() {
     </div>`;
 }
 
-function update() { renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed(); state.first = false; }
-
-function shell() {
-  document.getElementById('app').innerHTML = `
-    <div class="tabs" id="tabs" role="group" aria-label="Phase"></div>
-    <div class="front" id="front"></div>
-    <p class="front-note" id="frontNote"></p>
-
-    <h2 class="sec">Commendations</h2>
-    <div class="honors" id="honors"></div>
-
-    <h2 class="sec">Muster roll</h2>
-    <div class="controls">
-      <div id="chips" style="display:contents"></div>
-      <div class="grow"><input type="search" id="q" placeholder="Search players, armies, factions" aria-label="Search"></div>
-      <select id="sort" aria-label="Sort"><option value="points">Most points</option><option value="name">Name</option></select>
-    </div>
-    <div class="tablet" id="bands"></div>
-
-    <h2 class="sec">Ledger of engagements</h2>
-    <div id="matrix"></div>
-
-    <h2 class="sec">Chronicle of the war</h2>
-    <div class="feed" id="feed"></div>
-
-    <h2 class="sec">How the war works</h2>
-    <div id="rules"></div>`;
-  document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderFeed(); });
-  document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); });
+function renderSituation() {
+  const battleCount = S.rows.length, warbands = S.players.length;
+  const firstOpen = cfg.phases.findIndex((p) => !p.complete);
+  const phaseIndexSafe = cfg.phases.length ? (firstOpen < 0 ? cfg.phases.length - 1 : firstOpen) : 0;
+  const phase = cfg.phases[phaseIndexSafe];
+  const totalPoints = cfg.alliances.map((a) => [a, S.totals[a].reduce((x, y) => x + y, 0)]);
+  const high = Math.max(0, ...totalPoints.map((x) => x[1]));
+  const leaders = totalPoints.filter((x) => x[1] === high && high > 0).map((x) => x[0]);
+  const lead = battleCount === 0 ? 'No confirmed contact' : leaders.length === 1 ? leaders[0] + ' in front' : leaders.length > 1 ? 'Campaign tied' : 'Front line forming';
+  const note = battleCount === 0 ? 'Awaiting the first battle report.' : \`\${battleCount} confirmed engagement\${battleCount === 1 ? '' : 's'} on record.\`;
+  const status = cfg.finaleWinner ? 'Campaign concluded' : battleCount ? 'Campaign underway' : 'Awaiting first report';
+  const statusEl = document.getElementById('command-status');
+  statusEl.className = 'top-state ' + (cfg.finaleWinner ? 'complete' : battleCount ? 'active' : '');
+  statusEl.querySelector('span').textContent = status;
+  document.getElementById('metric-battles').textContent = battleCount;
+  document.getElementById('metric-warbands').textContent = warbands;
+  document.getElementById('metric-alliances').textContent = cfg.alliances.length;
+  document.getElementById('metric-phase').textContent = cfg.phases.length ? String(phaseIndexSafe + 1).padStart(2, '0') + ' / ' + String(cfg.phases.length).padStart(2, '0') : '—';
+  document.getElementById('metric-phase-name').textContent = phase ? phase.name : 'No phases configured';
+  document.getElementById('map-lead').textContent = lead;
+  document.getElementById('map-note').textContent = note;
+  document.getElementById('map-phase').innerHTML = phase ? \`PHASE \${String(phaseIndexSafe + 1).padStart(2, '0')}<br>OF \${String(cfg.phases.length).padStart(2, '0')}\` : 'NO PHASE';
+}
+function renderPhaseBoard() {
+  const el = document.getElementById('phase-board');
+  el.innerHTML = cfg.phases.map((phase, i) => {
+    const battles = S.rows.filter((r) => r.phase === i).length;
+    const planned = Array.isArray(phase.sizes) ? phase.sizes.length : 0;
+    const complete = !!phase.complete;
+    const current = !complete && cfg.phases.findIndex((p) => !p.complete) === i;
+    const status = complete ? 'Secured / complete' : current ? 'Current operation' : 'Awaiting orders';
+    const progress = planned ? Math.min(100, battles / planned * 100) : 0;
+    const sizes = (phase.sizes || []).map((n) => Number(n).toLocaleString('en-US') + ' pts').join(' · ');
+    return \`<article class="phase-card \${complete ? 'complete' : ''} \${current ? 'current' : ''}">
+      <div class="phase-card-head"><span class="phase-number">0\${i + 1}</span><span class="phase-status">\${status}</span></div>
+      <h3>\${esc(phase.name)}</h3><p class="sizes">Scheduled battle sizes: \${esc(sizes || 'Not specified')}</p>
+      <div class="phase-stats"><div><strong>\${battles}\${planned ? ' / ' + planned : ''}</strong><span>Engagements recorded</span></div><div><strong>\${cfg.strategicPointsByPhase[i] || 0}</strong><span>Strategic points available</span></div></div>
+      <div class="phase-progress" aria-label="\${battles} of \${planned} scheduled engagements"><span style="width:\${progress}%"></span></div>
+    </article>\`;
+  }).join('');
 }
 
-(async () => {
+function update() { renderTabs(); renderChips(); updateFront(); renderBands(); renderFeed(); renderPhaseBoard(); state.first = false; }
+
+function shell() {
+  document.getElementById('app').innerHTML = \`
+    <section class="section" id="campaign">
+      <div class="section-head"><div class="section-title-wrap"><span class="section-index">01 /</span><div><h2>Alliance front lines</h2><p>Campaign points and strategic control by alliance.</p></div></div><span class="section-tag">Strategic overview</span></div>
+      <div class="phase-toolbar"><span class="toolbar-label">Filter campaign record</span><div class="tabs" id="tabs" role="group" aria-label="Campaign phase"></div></div>
+      <div class="front" id="front"></div><p class="front-note" id="frontNote"></p>
+    </section>
+    <section class="section" id="phase-control"><div class="section-head"><div class="section-title-wrap"><span class="section-index">02 /</span><div><h2>Campaign operations</h2><p>Phase schedule, confirmed engagements and strategic rewards.</p></div></div><span class="section-tag">Operational timeline</span></div><div class="phase-board" id="phase-board"></div></section>
+    <section class="section" id="order-of-battle">
+      <div class="section-head"><div class="section-title-wrap"><span class="section-index">03 /</span><div><h2>Order of battle</h2><p>Registered commanders, their warbands and campaign records.</p></div></div><span class="section-tag">Warband registry</span></div>
+      <div class="controls"><div id="chips" style="display:contents"></div><div class="grow"><input type="search" id="q" placeholder="Search commanders, warbands or factions" aria-label="Search warbands"></div><select id="sort" aria-label="Sort warbands"><option value="points">Most campaign points</option><option value="name">Commander name</option></select></div>
+      <div class="order-layout" style="margin-top:14px"><div class="order-panel" id="bands"></div><aside class="side-panel"><h3>Command summary</h3><p>Alliance strength is calculated from registered warbands and confirmed battle reports. Select a warband to inspect its record.</p><div class="side-stat"><strong id="side-roster">0</strong><span>Registered warbands</span></div><div class="side-stat"><strong id="side-alliances">0</strong><span>Campaign alliances</span></div><div class="side-stat"><strong id="side-battles">0</strong><span>Confirmed engagements</span></div></aside></div>
+    </section>
+    <section class="section" id="battle-records"><div class="section-head"><div class="section-title-wrap"><span class="section-index">04 /</span><div><h2>Engagement record</h2><p>Confirmed battle reports in campaign order.</p></div></div><span class="section-tag">After-action archive</span></div><div class="feed" id="feed"></div></section>
+    <section class="section" id="rivalries"><div class="section-head"><div class="section-title-wrap"><span class="section-index">05 /</span><div><h2>Rivalry ledger</h2><p>Head-to-head records between registered commanders.</p></div></div><span class="section-tag">Matchup intelligence</span></div><div id="matrix"></div></section>
+    <section class="section" id="commendations"><div class="section-head"><div class="section-title-wrap"><span class="section-index">06 /</span><div><h2>Campaign honours</h2><p>Commendations earned in the field and awards issued by command.</p></div></div><span class="section-tag">Honours and citations</span></div><div class="honors" id="honors"></div></section>
+    <section class="section" id="doctrine"><div class="section-head"><div class="section-title-wrap"><span class="section-index">07 /</span><div><h2>Campaign doctrine</h2><p>Scoring, phase structure and strategic victory conditions.</p></div></div><span class="section-tag">Rules of engagement</span></div><div id="rules"></div></section>\`;
+  document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; renderBands(); renderFeed(); });
+  document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; renderBands(); });
+}(async () => {
   try {
     const [c, r, m, a, camp] = await Promise.all([
       getJSON('data/config.json'), getJSON('data/roster.json', []),
@@ -686,7 +570,10 @@ function shell() {
     
     document.documentElement.style.setProperty('--arch', archPolygon());
     
-    shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); renderRules(); update();
+    shell(); buildFront(); renderEvent(); renderHonors(); renderMatrix(); renderRules(); renderPhaseBoard(); renderSituation(); update();
+    document.getElementById('side-roster').textContent = S.players.length;
+    document.getElementById('side-alliances').textContent = cfg.alliances.length;
+    document.getElementById('side-battles').textContent = S.rows.length;
   } catch (e) {
     console.error(e);
     document.getElementById('app').innerHTML =
